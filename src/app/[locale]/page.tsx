@@ -1,9 +1,49 @@
+import type {Metadata} from 'next';
 import {getTranslations} from 'next-intl/server';
-import {Button} from '@/components/ui/button';
-import {Container} from '@/components/layout/container';
-import {FadeIn} from '@/components/animations/fade-in';
+import {HeroSection} from '@/app/[locale]/components/home/hero-section';
+import {BinokularInActionSection} from '@/app/[locale]/components/home/action-section';
+import {FeaturesSection} from '@/app/[locale]/components/home/features-section';
+import {ClientLogosSection} from '@/app/[locale]/components/home/client-logos-section';
+import {PerformanceSection} from '@/app/[locale]/components/home/performance-section';
+import {TestimonialsSection, ContactCtaSection, InsightsSection} from '@/app/[locale]/components/home/trust-sections';
+import {FaqSection} from '@/app/[locale]/components/home/faq-section';
+import {FloatingActions} from '@/components/ui/floating-actions';
+import {homeFaqKeys} from '@/data/home';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('metadata');
+  return {
+    title: t('title'),
+    description: t('description'),
+    openGraph: {title: t('title'), description: t('description'), type: 'website'},
+  };
+}
 
 export default async function HomePage() {
-  const t = await getTranslations('home');
-  return <Container className="flex min-h-[70vh] items-center py-20"><FadeIn className="mx-auto max-w-3xl text-center"><p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Binokular</p><h1 className="font-heading text-balance text-4xl font-bold tracking-tight sm:text-6xl">{t('title')}</h1><p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted-foreground">{t('description')}</p><Button className="mt-8">{t('cta')}</Button></FadeIn></Container>;
+  const t = await getTranslations('home.faq');
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqKeys.map((key) => ({
+      '@type': 'Question',
+      name: t(`items.${key}.question`),
+      acceptedAnswer: {'@type': 'Answer', text: t(`items.${key}.answer`)},
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(faqSchema).replace(/</g, '\\u003c')}} />
+      <HeroSection />
+      <BinokularInActionSection />
+      <FeaturesSection />
+      <PerformanceSection />
+      <ClientLogosSection />
+      <TestimonialsSection />
+      <ContactCtaSection />
+      <InsightsSection />
+      <FaqSection />
+      <FloatingActions />
+    </>
+  );
 }

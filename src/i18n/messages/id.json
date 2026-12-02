@@ -1,1 +1,351 @@
-{"metadata":{"title":"Aplikasi Web Modern","description":"Dibangun menggunakan Next.js dan teknologi modern."},"navigation":{"home":"Beranda","about":"Tentang","contact":"Kontak"},"home":{"title":"Bangun Sesuatu yang Luar Biasa","description":"Aplikasi modern dengan arsitektur yang scalable.","cta":"Mulai sekarang"},"footer":{"copyright":"© {year} Binokular. Hak cipta dilindungi."}}
+{
+  "metadata": {
+    "title": "Binokular | Intelijen Media",
+    "description": "Pahami percakapan, temukan insight, dan ambil keputusan dengan percaya diri bersama Binokular."
+  },
+  "navigation": {
+    "mainNavigation": "Navigasi utama",
+    "home": "Beranda",
+    "product": "Produk",
+    "solutions": "Solusi",
+    "insight": "Insight",
+    "about": "Tentang Kami",
+    "contact": "Kontak",
+    "contactUs": "Hubungi Kami"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "INTELIJEN MEDIA & ANALITIK",
+      "titleLead": "Temukan Kekuatan",
+      "titleAccent": "Intelijen Media.",
+      "titleSecond": "Ubah Data menjadi Keputusan yang Lebih Tepat.",
+      "description": "Pantau berita dan media sosial, pahami arti percakapan publik bagi bisnis Anda, lalu bertindak sebelum isu berkembang. AI menghadirkan kecepatan. Analis kami membantu menentukan langkah.",
+      "notifications": {
+        "newsTrending": "Berita sedang tren",
+        "socialVolume": "Percakapan sosial meningkat",
+        "earlyWarning": "Peringatan dini terdeteksi",
+        "audienceInsight": "Insight audiens diperbarui",
+        "sentimentShift": "Perubahan sentimen terdeteksi",
+        "mediaMonitoring": "Pemberitaan media terpantau"
+      },
+      "slides": {
+        "1": {
+          "name": "Binokular",
+          "titleLead": "Ubah percakapan menjadi",
+          "titleAccent": "insight yang jernih.",
+          "titleSecond": "Ambil keputusan dengan yakin.",
+          "description": "Pantau pemberitaan dan percakapan publik dari seluruh kanal, lalu ubah menjadi insight yang siap dipakai."
+        },
+        "2": {
+          "name": "Newstensity",
+          "titleLead": "Ukur intensitas berita",
+          "titleAccent": "baca arah isu.",
+          "titleSecond": "Temukan yang sedang naik.",
+          "description": "Lihat isu yang berkembang, siapa yang dibicarakan, dan bagaimana tone pemberitaannya."
+        },
+        "3": {
+          "name": "Socindex",
+          "titleLead": "Ukur performa",
+          "titleAccent": "media sosial.",
+          "titleSecond": "Bandingkan dengan terarah.",
+          "description": "Benchmark akun Anda dengan kompetitor melalui engagement, jangkauan, dan pertumbuhan."
+        },
+        "4": {
+          "name": "Jangkara",
+          "titleLead": "Deteksi isu lebih dini",
+          "titleAccent": "jaga kestabilan.",
+          "titleSecond": "Siap merespons saat krisis.",
+          "description": "Dapatkan peringatan dini isu dan krisis, lengkap dengan peta penyebaran untuk respons lebih cepat."
+        }
+      },
+      "primaryCta": "Berlangganan Sekarang",
+      "secondaryCta": "Jelajahi Platform",
+      "visualLabel": "Dukungan AI, selalu aktif",
+      "visualTitle": "Temukan cerita di balik setiap sinyal.",
+      "visualDescription": "Satu tampilan untuk memahami performa media, sentimen publik, dan tren yang berkembang.",
+      "statSources": "sumber media",
+      "statMonitoring": "pemantauan",
+      "dashboardTitle": "Ringkasan performa media",
+      "dashboardMentions": "Penyebutan",
+      "dashboardSentiment": "Sentimen positif",
+      "dashboardReach": "Potensi jangkauan",
+      "dashboardTrend": "Tren percakapan",
+      "chartLabel": "Tren percakapan dan sentimen selama tujuh hari",
+      "positive": "Positif",
+      "neutral": "Netral",
+      "liveStatus": "Memantau brand Anda secara real time",
+      "dashboardAlt": "Pratinjau dasbor intelijen media"
+    },
+    "clients": {
+      "eyebrow": "DIPERCAYA ORGANISASI TERKEMUKA",
+      "title": "Dipercaya Organisasi Terkemuka",
+      "description": "Kami membantu organisasi lintas industri mengubah intelijen media menjadi insight bisnis yang bermakna.",
+      "clientNumber": "Logo klien {number}",
+      "logoRegion": "Logo organisasi klien"
+    },
+    "performance": {
+      "eyebrow": "MAKNA DI BALIK DATA",
+      "sectionTitle": "Ubah Pemberitaan menjadi Keputusan",
+      "newsTitle": "Performa Pemberitaan",
+      "socialTitle": "Performa Media Sosial",
+      "newsOption": "Berita",
+      "mediaOption": "Media Sosial",
+      "filterLabel": "Pilih tampilan yang ingin Anda lihat",
+      "topicLabel": "Pilih topik",
+      "topics": {
+        "newsPolitics": "Politik & kebijakan publik",
+        "newsEconomy": "Bisnis & ekonomi",
+        "newsTechnology": "Sains & teknologi",
+        "newsPublicPolicy": "Hukum & regulasi",
+        "mediaBrand": "Percakapan tentang brand",
+        "mediaCampaign": "Performa kampanye",
+        "mediaAudience": "Sentimen audiens",
+        "mediaCompetitor": "Penyebutan kompetitor"
+      },
+      "filter": "7 hari terakhir",
+      "newsChart": "Tren sentimen",
+      "socialChart": "Sentimen per platform",
+      "wordCloud": "Topik percakapan yang sedang tren",
+      "positive": "Positif",
+      "neutral": "Netral",
+      "negative": "Negatif",
+      "summaryTitle": "Ringkasan AI",
+      "newsSummary": "Pemberitaan meningkat di awal dan akhir minggu, terutama karena laporan tentang keterlambatan layanan. Jika berlanjut, kepercayaan pelanggan dapat terdampak. Rekomendasi: sampaikan klarifikasi dalam 48 jam.",
+      "socialSummary": "Pahami perubahan percakapan di media sosial dan narasi yang perlu mendapat perhatian tim Anda.",
+      "description": "Lihat bagaimana percakapan membentuk persepsi terhadap brand, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin."
+    },
+    "impact": {
+      "eyebrow": "Binokular dalam aksi",
+      "title": "Dari insight menuju dampak: tentukan langkah berikutnya.",
+      "description": "Ubah aktivitas media yang kompleks menjadi arahan praktis bagi tim Anda.",
+      "label": "Kendalikan pasar",
+      "cardTitle": "Pahami percakapan dengan pemantauan media berbasis AI",
+      "cardDescription": "Selama lebih dari satu dekade, Binokular membantu tim memantau media dengan konteks dan kejelasan untuk bertindak dengan yakin.",
+      "capabilities": {
+        "nlp": "Pemrosesan bahasa alami",
+        "predictive": "Analitik prediktif",
+        "automation": "Analisis otomatis",
+        "recommendations": "Rekomendasi cerdas",
+        "anomaly": "Deteksi anomali"
+      },
+      "sentiment": "Sentimen audiens",
+      "monitoringStatus": "Lanskap media Anda sudah diperbarui"
+    },
+    "tools": {
+      "eyebrow": "Fitur kami",
+      "title": "Jelajahi perangkat Binokular",
+      "description": "Perpaduan AI cerdas dan insight dari para ahli.",
+      "learnMore": "Pelajari lebih lanjut",
+      "social": {
+        "title": "Pemantauan media sosial",
+        "description": "Pahami sentimen audiens dan lindungi brand Anda di berbagai platform penting."
+      },
+      "news": {
+        "title": "Pemantauan berita",
+        "description": "Pantau brand Anda melalui berita online, TV, radio, dan ribuan sumber tepercaya."
+      },
+      "research": {
+        "title": "Riset digital",
+        "description": "Temukan pola dalam percakapan publik dan ubah menjadi riset yang bermanfaat."
+      },
+      "compass": {
+        "title": "Kompas politik",
+        "description": "Ikuti isu publik, percakapan kebijakan, dan perubahan sentimen politik."
+      }
+    },
+    "testimonials": {
+      "eyebrow": "TESTIMONI",
+      "title": "Kata Klien Kami",
+      "description": "Lihat bagaimana organisasi menggunakan solusi intelijen media Binokular untuk memperoleh insight dan mengambil keputusan dengan lebih baik.",
+      "clientCount": "Perusahaan menggunakan Binokular",
+      "featuredQuote": "Binokular membantu tim kami memahami percakapan dengan cepat dan merespons dengan informasi yang tepat.",
+      "featuredName": "Tim komunikasi",
+      "featuredRole": "Klien perusahaan",
+      "quoteOne": "Insight yang diberikan jelas, tepat waktu, dan mudah dibagikan kepada tim.",
+      "quoteTwo": "Kami dapat melihat hal yang penting dan bertindak sebelum masalah kecil menjadi besar.",
+      "secondName": "Tim hubungan masyarakat",
+      "secondRole": "Klien Binokular",
+      "items": {
+        "one": {
+          "quote": "Layanan kepada pengguna sangat responsif dalam membantu memenuhi kebutuhan kami.",
+          "name": "PT Taman Wisata Candi Borobudur, Prambanan dan Ratu Boko"
+        },
+        "two": {
+          "quote": "Layanan kepada pengguna sangat responsif dalam membantu memenuhi kebutuhan kami.",
+          "name": "PT Nusantara Logistik Prima"
+        },
+        "three": {
+          "quote": "Layanan kepada pengguna sangat responsif dalam membantu memenuhi kebutuhan kami.",
+          "name": "PT Nusantara Logistik Prima"
+        }
+      }
+    },
+    "products": {
+      "eyebrow": "Produk kami",
+      "title": "Perangkat yang mendukung bisnis Anda.",
+      "description": "Rangkaian solusi untuk pemantauan media, riset, dan intelijen."
+    },
+    "contactCta": {
+      "eyebrow": "MULAI BERKOLABORASI",
+      "title": "Buka Potensi Intelijen Media.",
+      "description": "Lihat bagaimana organisasi menggunakan solusi intelijen media Binokular untuk mendapatkan insight dan mengambil keputusan yang lebih baik.",
+      "join": "Gabung Sekarang",
+      "phoneTitle": "Ringkasan media",
+      "phoneStatus": "Insight dalam genggaman",
+      "phoneScreensAlt": "Tampilan mobile Binokular Socindex dan Newstensity"
+    },
+    "insights": {
+      "eyebrow": "INSIGHT",
+      "title": "Analisis Terbaru",
+      "all": "Lihat semua insight",
+      "featureVisual": "Intelijen media / 2025",
+      "featuredTag": "BARU",
+      "featuredCategory": "Hukum & Politik",
+      "featuredTitle": "UU Perampasan Aset dan Kesenjangan Kepercayaan di Ruang Digital",
+      "featuredDescription": "DPR mengesahkan UU Perampasan Aset pada 19 November 2026. Di ruang digital, publik merespons dengan curiga, bukan apresiasi. Kami menelusuri penyebab kesenjangan kepercayaan itu.",
+      "featuredMeta": "Tim Analis Binokular · 20 Nov 2026 · 6 menit baca",
+      "article1Title": "Membaca sinyal dalam pemberitaan media",
+      "article2Title": "Memahami audiens digital dengan lebih tajam",
+      "article3Title": "Membangun alur kerja pemantauan media yang efektif",
+      "read": "Baca Analisis",
+      "byline": "Analisis Binokular",
+      "article": {
+        "one": {
+          "category": "Sains & Teknologi",
+          "title": "Apa Itu Media Monitoring? Pengertian, Cara Kerja, dan Manfaatnya",
+          "date": "27 Nov 2026",
+          "description": "Cara brand dan institusi memantau berita serta percakapan sosial, lalu mengubahnya menjadi keputusan.",
+          "mentions": "9,6K percakapan",
+          "readTime": "7 menit baca"
+        },
+        "two": {
+          "category": "Sains & Teknologi",
+          "title": "Dampak AI Agent dan Vibe Coding bagi Bisnis di Indonesia",
+          "date": "6 Nov 2026",
+          "description": "Pembuatan aplikasi lewat percakapan dengan AI berkembang pesat. Apa artinya bagi bisnis lokal?",
+          "mentions": "7,3K percakapan",
+          "readTime": "6 menit baca"
+        },
+        "three": {
+          "category": "Hukum & Politik",
+          "title": "Temuan ICW tentang Raffi Ahmad: Apa yang Dipertanyakan Warganet?",
+          "date": "13 Nov 2026",
+          "description": "ICW menyoroti kontrak jasa influencer. Ini pertanyaan yang terus muncul dari warganet.",
+          "mentions": "24,7K percakapan",
+          "readTime": "5 menit baca"
+        }
+      }
+    },
+    "floating": {
+      "groupLabel": "Tautan kontak cepat",
+      "testimonials": "Baca testimoni klien",
+      "whatsapp": "Hubungi Binokular melalui WhatsApp"
+    },
+    "action": {
+      "eyebrow": "BINOKULAR DALAM AKSI",
+      "title": "Dari Insight ke Dampak: Kendalikan Pasar, Perjelas Keputusan",
+      "description": "Angka memberi tahu apa yang terjadi. Kami membantu memahami artinya bagi bisnis Anda dan langkah berikutnya.",
+      "cases": {
+        "campaignManagers": {
+          "title": "Semua orang membicarakan AI. Namun, apakah AI cukup untuk menyelesaikan masalah Anda?",
+          "description": "Kami berfokus pada dampak, bukan sekadar angka. Sentimen dalam laporan hanyalah angka sampai seseorang menjelaskan artinya bagi bisnis Anda. AI mempercepat analisis, dan para ahli kami membantu menentukan keputusan yang tepat.",
+          "points": {
+            "aiLabeling": "Label AI diverifikasi manusia",
+            "businessImpact": "Dampak, bukan sekadar sentimen",
+            "earlyWarning": "Peringatan dini isu",
+            "expertRecommendations": "Rekomendasi ahli",
+            "independentReview": "Sudut pandang independen"
+          },
+          "imageAlt": "Dasbor intelijen media berbantuan AI",
+          "navTitle": "Manajer Kampanye"
+        },
+        "socialStrategists": {
+          "title": "Ubah asumsi menjadi insight dan tentukan keputusan yang tepat",
+          "description": "Saat satu unggahan dapat memengaruhi brand, Anda membutuhkan lebih dari sekadar asumsi. Pahami arti percakapan media dan sosial untuk langkah berikutnya.",
+          "points": {
+            "audienceSentiment": "Pahami sentimen audiens",
+            "trendingTopics": "Temukan topik yang mulai berkembang",
+            "shareOfVoice": "Pantau porsi percakapan brand",
+            "competitorBenchmark": "Bandingkan dengan kompetitor"
+          },
+          "imageAlt": "Grafik analisis sentimen audiens",
+          "navTitle": "Strategi Media Sosial"
+        },
+        "digitalMarketers": {
+          "title": "Ketahui pesan berikutnya dan kanal yang tepat",
+          "description": "Lihat narasi dan kanal yang menggerakkan audiens agar setiap kampanye dimulai dari bukti, bukan dugaan.",
+          "points": {
+            "campaignPerformance": "Ukur performa kampanye",
+            "bestChannel": "Temukan kanal yang paling efektif",
+            "audienceSegment": "Jangkau segmen audiens yang tepat",
+            "contentTiming": "Tentukan waktu publikasi yang tepat"
+          },
+          "imageAlt": "Word cloud percakapan audiens digital",
+          "navTitle": "Pemasar Digital"
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "FITUR KAMI",
+      "title": "Jelajahi Solusi Intelijen Media Kami",
+      "description": "Perangkat yang menunjukkan bukan hanya apa yang dikatakan media, tetapi juga artinya bagi bisnis Anda.",
+      "moreInformation": "Informasi Lebih Lanjut",
+      "slides": {
+        "social": {
+          "title": "Pemantauan Media Sosial",
+          "description": "Pahami lebih dari sekadar positif dan negatif. Lihat respons audiens terhadap narasi tentang brand dan kompetitor Anda."
+        },
+        "news": {
+          "title": "Pemantauan Berita",
+          "description": "Ikuti siklus berita, pahami isu yang berkembang, dan lihat pengaruh pemberitaan terhadap brand Anda."
+        },
+        "research": {
+          "title": "Riset Digital",
+          "description": "Temukan pola dalam percakapan publik dan ubah menjadi insight yang bermanfaat bagi organisasi."
+        },
+        "crisis": {
+          "title": "Intelijen Krisis",
+          "description": "Deteksi isu yang berkembang lebih awal dan bantu tim merespons dengan konteks yang tepat."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Jawaban Sebelum Anda Memutuskan",
+      "description": "Semua yang perlu Anda ketahui tentang Binokular dan cara kerja pemantauan media.",
+      "contactTitle": "Masih Ada Pertanyaan?",
+      "contactDescription": "Tim kami siap membantu menemukan solusi intelijen media yang tepat bagi organisasi Anda.",
+      "whatsapp": "WhatsApp",
+      "email": "Kirim Email",
+      "items": {
+        "one": {
+          "question": "Apa itu Binokular?",
+          "answer": "Binokular adalah platform intelijen media yang menyaring dan memantau informasi dari berita online serta media sosial agar Anda dapat mengelola isu lebih awal."
+        },
+        "two": {
+          "question": "Apa perbedaan pemantauan media dengan pemantauan media sosial?",
+          "answer": "Pemantauan media mencakup berita dan media publik lainnya, sedangkan pemantauan media sosial berfokus pada percakapan, audiens, dan tren di platform sosial."
+        },
+        "three": {
+          "question": "Untuk siapa Binokular dibuat?",
+          "answer": "Binokular membantu organisasi, tim komunikasi, pemasar, peneliti, dan lembaga publik memahami percakapan media."
+        },
+        "four": {
+          "question": "Berapa banyak produk yang ditawarkan Binokular?",
+          "answer": "Binokular menyediakan rangkaian produk untuk pemantauan, riset, analitik, dan deteksi isu dini."
+        },
+        "five": {
+          "question": "Berapa banyak perusahaan menggunakan Binokular?",
+          "answer": "Lebih dari 300 perusahaan menggunakan Binokular untuk mengubah pemberitaan dan percakapan publik menjadi insight yang bermanfaat."
+        }
+      }
+    }
+  },
+  "footer": {
+    "description": "Binokular membantu organisasi memantau media online dan percakapan sosial agar tim dapat memahami isu dan mengambil tindakan dengan jelas.",
+    "jakartaOffice": "Kantor Jakarta",
+    "yogyakartaOffice": "Kantor Yogyakarta",
+    "maps": "Google Maps",
+    "copyright": "© {year} Binokular. Hak cipta dilindungi."
+  }
+}

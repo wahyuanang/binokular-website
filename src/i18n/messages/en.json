@@ -1,1 +1,351 @@
-{"metadata":{"title":"Modern Web Application","description":"Built with Next.js and modern technologies."},"navigation":{"home":"Home","about":"About","contact":"Contact"},"home":{"title":"Build Something Amazing","description":"A modern application built with scalable architecture.","cta":"Get started"},"footer":{"copyright":"© {year} Binokular. All rights reserved."}}
+{
+  "metadata": {
+    "title": "Binokular | Media Intelligence",
+    "description": "Understand conversations, uncover insight, and make confident decisions with Binokular."
+  },
+  "navigation": {
+    "mainNavigation": "Main navigation",
+    "home": "Home",
+    "product": "Product",
+    "solutions": "Solutions",
+    "insight": "Insight",
+    "about": "About us",
+    "contact": "Contact",
+    "contactUs": "Contact us"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "MEDIA INTELLIGENCE & ANALYTICS",
+      "titleLead": "Discover the Power of",
+      "titleAccent": "Media Intelligence.",
+      "titleSecond": "Turn Data into Smarter Decisions.",
+      "description": "Monitor news and social media, understand what public conversation means for your business, and act before issues grow. AI brings the speed. Our analysts guide the decisions.",
+      "notifications": {
+        "newsTrending": "News trending now",
+        "socialVolume": "Social conversation is rising",
+        "earlyWarning": "Early warning detected",
+        "audienceInsight": "Audience insight updated",
+        "sentimentShift": "Sentiment shift detected",
+        "mediaMonitoring": "Media coverage monitored"
+      },
+      "slides": {
+        "1": {
+          "name": "Binokular",
+          "titleLead": "Turn conversations into",
+          "titleAccent": "clear insight.",
+          "titleSecond": "Make every decision count.",
+          "description": "Monitor news and public conversations across channels, then turn them into actionable insight."
+        },
+        "2": {
+          "name": "Newstensity",
+          "titleLead": "Measure news intensity",
+          "titleAccent": "read the issue.",
+          "titleSecond": "See what is gaining traction.",
+          "description": "See which issues are rising, who is being discussed, and how the coverage is trending."
+        },
+        "3": {
+          "name": "Socindex",
+          "titleLead": "Measure social media",
+          "titleAccent": "performance.",
+          "titleSecond": "Compare with confidence.",
+          "description": "Benchmark your accounts against competitors across engagement, reach, and growth."
+        },
+        "4": {
+          "name": "Jangkara",
+          "titleLead": "Spot issues earlier",
+          "titleAccent": "protect stability.",
+          "titleSecond": "Be ready when crises emerge.",
+          "description": "Get early warnings with issue spread maps so your team can respond faster."
+        }
+      },
+      "primaryCta": "Subscribe Now",
+      "secondaryCta": "Explore Platform",
+      "visualLabel": "AI support, always on",
+      "visualTitle": "See the story behind every signal.",
+      "visualDescription": "One clear view of your media performance, public sentiment, and emerging trends.",
+      "statSources": "media sources",
+      "statMonitoring": "monitoring",
+      "dashboardTitle": "Media performance overview",
+      "dashboardMentions": "Mentions",
+      "dashboardSentiment": "Positive sentiment",
+      "dashboardReach": "Potential reach",
+      "dashboardTrend": "Conversation trend",
+      "chartLabel": "Seven-day conversation and sentiment trend",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "liveStatus": "Monitoring your brand in real time",
+      "dashboardAlt": "Media intelligence dashboard preview"
+    },
+    "clients": {
+      "eyebrow": "TRUSTED BY LEADING ORGANIZATIONS",
+      "title": "Trusted by Leading Organizations",
+      "description": "We work with organizations across industries to turn media intelligence into meaningful business insights.",
+      "clientNumber": "Client logo {number}",
+      "logoRegion": "Client organization logos"
+    },
+    "performance": {
+      "eyebrow": "WHY IT MATTERS",
+      "sectionTitle": "Turn Coverage into Decisions",
+      "newsTitle": "News Performance",
+      "socialTitle": "Social Media Performance",
+      "newsOption": "News",
+      "mediaOption": "Social Media",
+      "filterLabel": "Choose what you want to see",
+      "topicLabel": "Choose a topic",
+      "topics": {
+        "newsPolitics": "Politics & public policy",
+        "newsEconomy": "Business & economy",
+        "newsTechnology": "Science & technology",
+        "newsPublicPolicy": "Law & regulation",
+        "mediaBrand": "Brand conversations",
+        "mediaCampaign": "Campaign performance",
+        "mediaAudience": "Audience sentiment",
+        "mediaCompetitor": "Competitor mentions"
+      },
+      "filter": "Last 7 days",
+      "newsChart": "Sentiment trend",
+      "socialChart": "Sentiment by platform",
+      "wordCloud": "Trending conversation topics",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "summaryTitle": "AI summary",
+      "newsSummary": "Coverage spiked at the start and end of this week, driven mostly by reports on service delays. If it continues, it may affect customer trust next month. Recommended: publish a clarification within 48 hours.",
+      "socialSummary": "See how conversations shift across social channels and which narratives need attention from your team.",
+      "description": "See how conversations shape perception of your brand, spot what needs action early, and decide your next move with confidence."
+    },
+    "impact": {
+      "eyebrow": "Binokular in action",
+      "title": "From insight to impact: make your next move clear.",
+      "description": "Turn complex media activity into practical direction for your team.",
+      "label": "Control your market",
+      "cardTitle": "Understand the conversation with AI-powered media monitoring",
+      "cardDescription": "For more than a decade, Binokular has helped teams monitor media with the context and clarity needed to act with confidence.",
+      "capabilities": {
+        "nlp": "Natural language processing",
+        "predictive": "Predictive analytics",
+        "automation": "Automated analysis",
+        "recommendations": "Smart recommendations",
+        "anomaly": "Anomaly detection"
+      },
+      "sentiment": "Audience sentiment",
+      "monitoringStatus": "Your media landscape is up to date"
+    },
+    "tools": {
+      "eyebrow": "Our features",
+      "title": "Discover Binokular tools",
+      "description": "Where intelligent AI meets expert insight.",
+      "learnMore": "Learn more",
+      "social": {
+        "title": "Social media monitoring",
+        "description": "Understand audience sentiment and protect your brand across the platforms that matter."
+      },
+      "news": {
+        "title": "News monitoring",
+        "description": "Track your brand across online news, TV, radio, and thousands of trusted sources."
+      },
+      "research": {
+        "title": "Digital research",
+        "description": "Find patterns in public conversations and turn them into useful research."
+      },
+      "compass": {
+        "title": "Political compass",
+        "description": "Follow public issues, policy conversations, and shifts in political sentiment."
+      }
+    },
+    "testimonials": {
+      "eyebrow": "TESTIMONIALS",
+      "title": "What Our Clients Say",
+      "description": "Discover how organizations use Binokular's media intelligence solutions to gain insights and make better-informed decisions.",
+      "clientCount": "Companies use Binokular",
+      "featuredQuote": "Binokular helps our team understand the conversation quickly and respond with the right information.",
+      "featuredName": "Communications team",
+      "featuredRole": "Enterprise client",
+      "quoteOne": "The insights are clear, timely, and easy to share with our team.",
+      "quoteTwo": "We can see what matters and act before a small issue becomes a bigger one.",
+      "secondName": "Public relations team",
+      "secondRole": "Binokular client",
+      "items": {
+        "one": {
+          "quote": "Their service for end users is very responsive in helping us with our needs.",
+          "name": "PT Taman Wisata Candi Borobudur, Prambanan dan Ratu Boko"
+        },
+        "two": {
+          "quote": "Their service for end users is very responsive in helping us with our needs.",
+          "name": "PT Nusantara Logistik Prima"
+        },
+        "three": {
+          "quote": "Their service for end users is very responsive in helping us with our needs.",
+          "name": "PT Nusantara Logistik Prima"
+        }
+      }
+    },
+    "products": {
+      "eyebrow": "Our products",
+      "title": "Tools that support your business.",
+      "description": "A connected suite for media monitoring, research, and intelligence."
+    },
+    "contactCta": {
+      "eyebrow": "START A CONVERSATION",
+      "title": "Unlock the Power of Media Intelligence.",
+      "description": "Discover how organizations use Binokular's media intelligence solutions to gain insights and make better-informed decisions.",
+      "join": "Join Now",
+      "phoneTitle": "Media overview",
+      "phoneStatus": "Insights on the go",
+      "phoneScreensAlt": "Binokular Socindex and Newstensity mobile dashboards"
+    },
+    "insights": {
+      "eyebrow": "INSIGHTS",
+      "title": "Latest Analysis",
+      "all": "View all insights",
+      "featureVisual": "Media intelligence / 2025",
+      "featuredTag": "NEW",
+      "featuredCategory": "Law & Politics",
+      "featuredTitle": "Indonesia’s Asset Forfeiture Law and the Trust Gap Online",
+      "featuredDescription": "The House passed the Asset Forfeiture Law on 19 November 2026. Online, the public answered with suspicion rather than applause. We traced where that trust gap comes from.",
+      "featuredMeta": "Binokular Analyst Team · Nov 20, 2026 · 6 min read",
+      "article1Title": "How to read the signals in your media coverage",
+      "article2Title": "Build a sharper view of your digital audience",
+      "article3Title": "What a strong media monitoring workflow looks like",
+      "read": "Read Analysis",
+      "byline": "Binokular Analysis",
+      "article": {
+        "one": {
+          "category": "Science & Technology",
+          "title": "What Is Media Monitoring? Definition, How It Works, and Benefits",
+          "date": "Nov 27, 2026",
+          "description": "How brands and institutions track news and social talk, then turn it into decisions.",
+          "mentions": "9.6K mentions",
+          "readTime": "7 min read"
+        },
+        "two": {
+          "category": "Science & Technology",
+          "title": "How AI Agents and Vibe Coding Affect Business in Indonesia",
+          "date": "Nov 6, 2026",
+          "description": "Building apps by talking to AI is spreading fast. What it means for local businesses.",
+          "mentions": "7.3K mentions",
+          "readTime": "6 min read"
+        },
+        "three": {
+          "category": "Law & Politics",
+          "title": "ICW’s Findings on Raffi Ahmad: What Are Netizens Questioning?",
+          "date": "Nov 13, 2026",
+          "description": "ICW flagged influencer service contracts. Here is what netizens kept asking about.",
+          "mentions": "24.7K mentions",
+          "readTime": "5 min read"
+        }
+      }
+    },
+    "floating": {
+      "groupLabel": "Quick contact links",
+      "testimonials": "Read client testimonials",
+      "whatsapp": "Contact Binokular on WhatsApp"
+    },
+    "action": {
+      "eyebrow": "BINOKULAR IN ACTION",
+      "title": "From Insight to Impact: Control Your Market, Clarify Your Decisions",
+      "description": "Numbers tell you what happened. We show you what it means for your business, and what to do next.",
+      "cases": {
+        "campaignManagers": {
+          "title": "Everybody talks about AI. But is it enough to solve your problem?",
+          "description": "While others talk about numbers, we talk about impact. Sentiment in a report is just a number until someone explains what it means for your business next month. AI gives you the fastest analysis, and our experts turn it into the right decision.",
+          "points": {
+            "aiLabeling": "AI labeling, human-verified",
+            "businessImpact": "Impact, not just sentiment",
+            "earlyWarning": "Early warning on issues",
+            "expertRecommendations": "Expert recommendations",
+            "independentReview": "Independent second opinion"
+          },
+          "imageAlt": "AI-assisted media intelligence dashboard",
+          "navTitle": "Campaign Managers"
+        },
+        "socialStrategists": {
+          "title": "Turn assumptions into insights and make the right decisions",
+          "description": "In an era where a single post can make or break your brand, you need more than assumptions. See what media and social conversations really mean for your next move.",
+          "points": {
+            "audienceSentiment": "Understand audience sentiment",
+            "trendingTopics": "Spot emerging topics",
+            "shareOfVoice": "Track share of voice",
+            "competitorBenchmark": "Benchmark competitors"
+          },
+          "imageAlt": "Audience sentiment analysis chart",
+          "navTitle": "Social Media Strategists"
+        },
+        "digitalMarketers": {
+          "title": "Know what to say next, and where",
+          "description": "See which narratives and channels move your audience, so every campaign starts from evidence, not guesswork.",
+          "points": {
+            "campaignPerformance": "Measure campaign performance",
+            "bestChannel": "Find the best channels",
+            "audienceSegment": "Reach the right audience segments",
+            "contentTiming": "Choose the right time to publish"
+          },
+          "imageAlt": "Digital audience conversation word cloud",
+          "navTitle": "Digital Marketers"
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "OUR FEATURES",
+      "title": "Explore Our Media Intelligence Solutions",
+      "description": "Tools that show not just what the media says, but what it means for your business.",
+      "moreInformation": "More Information",
+      "slides": {
+        "social": {
+          "title": "Social Media Monitoring",
+          "description": "Go beyond positive and negative. See how audiences really respond to the narratives around your brand, and what that means for you and your competitors."
+        },
+        "news": {
+          "title": "News Monitoring",
+          "description": "Follow the news cycle, understand the issues gaining traction, and see what coverage means for your brand."
+        },
+        "research": {
+          "title": "Digital Research",
+          "description": "Find patterns in public conversations and turn them into useful insight for your organization."
+        },
+        "crisis": {
+          "title": "Crisis Intelligence",
+          "description": "Spot emerging issues earlier and give your team the context to respond with confidence."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Answers Before You Decide",
+      "description": "Everything you need to know about Binokular and how media monitoring works.",
+      "contactTitle": "Still Have Questions?",
+      "contactDescription": "Our team is ready to help you find the right media intelligence solution for your organization.",
+      "whatsapp": "WhatsApp",
+      "email": "Email Us",
+      "items": {
+        "one": {
+          "question": "What is Binokular?",
+          "answer": "Binokular is an intelligent media platform that filters and monitors information from online news and social media, so you can manage issues early."
+        },
+        "two": {
+          "question": "How is media monitoring different from social media monitoring?",
+          "answer": "Media monitoring covers news and other public media, while social media monitoring focuses on conversations, audiences, and trends across social platforms."
+        },
+        "three": {
+          "question": "Who is Binokular for?",
+          "answer": "Binokular helps organizations, communications teams, marketers, researchers, and public institutions understand media conversations."
+        },
+        "four": {
+          "question": "How many products does Binokular offer?",
+          "answer": "Binokular offers a suite of media intelligence products for monitoring, research, analytics, and early issue detection."
+        },
+        "five": {
+          "question": "How many companies use Binokular?",
+          "answer": "More than 300 companies use Binokular to turn media coverage and public conversations into useful insight."
+        }
+      }
+    }
+  },
+  "footer": {
+    "description": "Binokular helps organizations monitor online media and social conversations so teams can understand issues and act with clarity.",
+    "jakartaOffice": "Jakarta office",
+    "yogyakartaOffice": "Yogyakarta office",
+    "maps": "Google Maps",
+    "copyright": "© {year} Binokular. All rights reserved."
+  }
+}
