@@ -13,7 +13,7 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
     if (reduceMotion || items.length < 2) return;
     const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % items.length), 6500);
     return () => window.clearInterval(timer);
-  }, [items.length, reduceMotion]);
+  }, [activeIndex, items.length, reduceMotion]);
 
   const featured = items[activeIndex];
   const supporting = items.filter((_, index) => index !== activeIndex);
@@ -30,10 +30,20 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
         </motion.article>
         <div className="grid gap-3 lg:grid-rows-2">
           {supporting.map((item, index) => (
-            <motion.article key={`${activeIndex}-${index}-${item.name}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08, duration: 0.4 }} className="flex min-h-[128px] flex-col justify-center rounded-[18px] border border-[#bdc1c9] bg-transparent px-4 py-4 sm:px-5 lg:min-h-0">
-              <blockquote className="text-xs leading-[1.45] text-[#161518] sm:text-sm">{item.quote}</blockquote>
+            <motion.button
+              key={`${activeIndex}-${index}-${item.name}`}
+              type="button"
+              onClick={() => setActiveIndex(items.indexOf(item))}
+              aria-label={`Feature testimonial from ${item.name}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              className="flex min-h-[128px] cursor-pointer flex-col justify-center rounded-[18px] border border-[#bdc1c9] bg-transparent px-4 py-4 text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 lg:min-h-0"
+            >
+              <span className="text-xs leading-[1.45] text-[#161518] sm:text-sm">{item.quote}</span>
               <div className="mt-3 border-t border-primary/60 pt-3"><p className="text-[11px] font-medium text-[#161518] sm:text-xs">{item.name}</p></div>
-            </motion.article>
+            </motion.button>
           ))}
         </div>
       </div>

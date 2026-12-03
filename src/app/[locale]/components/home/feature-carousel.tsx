@@ -105,7 +105,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
                     homeFeatureData.length,
                 )
               }
-              className="grid size-9 place-items-center rounded-[10px] border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft className="size-4" />
             </button>
@@ -115,7 +115,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               onClick={() =>
                 setActiveIndex((activeIndex + 1) % homeFeatureData.length)
               }
-              className="grid size-9 place-items-center rounded-[10px] border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowRight className="size-4" />
             </button>

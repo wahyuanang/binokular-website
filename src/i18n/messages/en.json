@@ -104,8 +104,8 @@
       },
       "filter": "Last 7 days",
       "newsChart": "Sentiment trend",
-      "socialChart": "Sentiment by platform",
-      "wordCloud": "Trending conversation topics",
+      "socialChart": "Sentiment Trend Chart",
+      "wordCloud": "Word Cloud",
       "positive": "Positive",
       "neutral": "Neutral",
       "negative": "Negative",
@@ -171,12 +171,12 @@
           "name": "PT Taman Wisata Candi Borobudur, Prambanan dan Ratu Boko"
         },
         "two": {
-          "quote": "Their service for end users is very responsive in helping us with our needs.",
+          "quote": "The insights are clear, timely, and easy to share with our team.",
           "name": "PT Nusantara Logistik Prima"
         },
         "three": {
-          "quote": "Their service for end users is very responsive in helping us with our needs.",
-          "name": "PT Nusantara Logistik Prima"
+          "quote": "We can see what matters and act before a small issue becomes a bigger one.",
+          "name": "Public relations team"
         }
       }
     },

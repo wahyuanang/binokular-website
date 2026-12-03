@@ -91,7 +91,7 @@ export function ActionUseCases({
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.12}}
               transition={{duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}
-              className={`scroll-mt-28 rounded-[24px] border bg-white p-6 transition-colors duration-500 sm:p-8 ${isActive ? 'border-[#efc7c9]' : 'border-[#ebebeb]'}`}
+              className={`scroll-mt-28 rounded-3xl border bg-white p-6 transition-colors duration-500 sm:p-8 ${isActive ? 'border-[#efc7c9]' : 'border-[#ebebeb]'}`}
             >
               <p className="text-sm font-semibold text-primary">{item.number}</p>
               <h3 className="mt-4 font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-[30px]">{item.title}</h3>

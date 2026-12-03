@@ -104,7 +104,7 @@
       },
       "filter": "7 hari terakhir",
       "newsChart": "Tren sentimen",
-      "socialChart": "Sentimen per platform",
+      "socialChart": "Grafik Tren Sentimen Media Sosial",
       "wordCloud": "Topik percakapan yang sedang tren",
       "positive": "Positif",
       "neutral": "Netral",
@@ -171,12 +171,12 @@
           "name": "PT Taman Wisata Candi Borobudur, Prambanan dan Ratu Boko"
         },
         "two": {
-          "quote": "Layanan kepada pengguna sangat responsif dalam membantu memenuhi kebutuhan kami.",
+          "quote": "Insight yang diberikan jelas, tepat waktu, dan mudah dibagikan kepada tim.",
           "name": "PT Nusantara Logistik Prima"
         },
         "three": {
-          "quote": "Layanan kepada pengguna sangat responsif dalam membantu memenuhi kebutuhan kami.",
-          "name": "PT Nusantara Logistik Prima"
+          "quote": "Kami dapat melihat hal yang penting dan bertindak sebelum masalah kecil menjadi besar.",
+          "name": "Tim hubungan masyarakat"
         }
       }
     },

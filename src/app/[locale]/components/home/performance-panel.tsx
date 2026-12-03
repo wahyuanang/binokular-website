@@ -101,7 +101,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-2xl bg-[#f8f8f9] p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
-          <h4 className="mb-4 text-xs font-semibold text-[#260b09]">
+          <h4 className="mb-4 text-sm font-bold text-[#260b09]">
             {isMedia ? copy.mediaChart : copy.newsChart} | {selectedTopic}
           </h4>
           <div className="flex items-center gap-3">
@@ -150,7 +150,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
         </div>
 
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
-          <h4 className="mb-4 text-xs font-semibold text-[#260b09]">
+          <h4 className="mb-4 text-sm font-bold text-[#260b09]">
             {copy.wordCloud}
           </h4>
           <div className="relative h-[195px] w-full overflow-hidden rounded-lg">
