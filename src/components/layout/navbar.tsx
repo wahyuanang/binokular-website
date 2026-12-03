@@ -9,7 +9,7 @@ import {NavbarMenu} from './navbar-menu';
 
 const navItems = [
   {key: 'home', href: '/', children: []},
-  {key: 'solutions', href: '/solutions', children: [['News Monitoring', '/solutions'], ['Social Media Monitoring', '/solutions'], ['Digital Research', '/solutions']]},
+  {key: 'solutions', href: '/solutions', children: [['News Monitoring', '/solutions/news-monitoring'], ['Social Media Monitoring', '/solutions/social-media-monitoring'], ['Digital Research', '/solutions/digital-research']]},
   {key: 'product', href: '/product', children: [['Bino Premium', '/product'], ['Newstensity', '/product/newstensity'], ['Socindex', '/product/socindex'], ['Jangkara', '/product/jangkara']]},
   {key: 'insight', href: '/insight', children: [['Analysis', '/insight/analysis'], ['Press Release', '/insight/press-release']]},
   {key: 'about', href: '/about-us', children: [['About Us', '/about-us'], ['Client', '/about-us/client'], ['Career', '/about-us/career']]},

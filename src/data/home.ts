@@ -9,7 +9,7 @@ export const homeUseCases = [
     number: '02',
     key: 'socialStrategists',
     points: ['audienceSentiment', 'trendingTopics', 'shareOfVoice', 'competitorBenchmark'],
-    image: '/images/home/sentiment-chart.svg',
+    image: '/images/elements/sentiment-chart.svg',
   },
   {
     number: '03',
@@ -27,18 +27,18 @@ export const homeFeatureData = [
 ] as const;
 
 export const homePartners = [
-  {name: 'The Body Shop', image: '/images/The-Body-Shop.png'},
-  {name: 'Pertamina', image: '/images/pertamina.png'},
-  {name: 'Gojek', image: '/images/gojek.png'},
-  {name: 'PT SMI', image: '/images/PT-SMI.png'},
-  {name: 'Toyota', image: '/images/toyota.png'},
-  {name: 'XL Axiata', image: '/images/xl-axiata.png'},
-  {name: 'ACSET', image: '/images/acset.png'},
-  {name: 'Astra', image: '/images/astra.png'},
-  {name: 'Angkasa Pura', image: '/images/Angkasapura.png'},
-  {name: 'Tiga Roda', image: '/images/tigaroda.png'},
-  {name: 'PT Smelting', image: '/images/PT.smelting.png'},
-  {name: 'Traveloka', image: '/images/traveloka.png'},
+  {name: 'The Body Shop', image: '/images/logos/The-Body-Shop.png'},
+  {name: 'Pertamina', image: '/images/logos/pertamina.png'},
+  {name: 'Gojek', image: '/images/logos/gojek.png'},
+  {name: 'PT SMI', image: '/images/logos/PT-SMI.png'},
+  {name: 'Toyota', image: '/images/logos/toyota.png'},
+  {name: 'XL Axiata', image: '/images/logos/xl-axiata.png'},
+  {name: 'ACSET', image: '/images/logos/acset.png'},
+  {name: 'Astra', image: '/images/logos/astra.png'},
+  {name: 'Angkasa Pura', image: '/images/logos/Angkasapura.png'},
+  {name: 'Tiga Roda', image: '/images/logos/tigaroda.png'},
+  {name: 'PT Smelting', image: '/images/logos/PT.smelting.png'},
+  {name: 'Traveloka', image: '/images/logos/traveloka.png'},
 ] as const;
 
 export const homeTestimonialKeys = ['one', 'two', 'three'] as const;

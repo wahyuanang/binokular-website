@@ -1,6 +1,7 @@
-import {Facebook, Instagram, Linkedin, MapPin, Music2, Phone, ArrowRight, MessageCircle} from 'lucide-react';
+import {Facebook, Instagram, Linkedin, MapPin, Music2, Phone, ArrowRight} from 'lucide-react';
 import {getTranslations} from 'next-intl/server';
 import {Container} from './container';
+import {WhatsAppIcon} from '@/components/ui/whatsapp-icon';
 
 const offices = [
   {
@@ -43,16 +44,16 @@ export async function Footer() {
           {offices.map((office) => (
             <address key={office.key} className="min-h-[334px] rounded-[24px] border border-white/[0.09] bg-[linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))] p-6 sm:p-7 not-italic backdrop-blur-sm">
               <h3 className="text-lg font-semibold">{t(`${office.key}Office`)}</h3>
-              <div className="mt-4 flex gap-3 text-sm leading-5 text-white/65">
-                <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-primary text-white"><MapPin className="size-4" aria-hidden="true" /></span>
+              <div className="mt-4 flex items-start gap-4 text-sm leading-5 text-white/65">
+                <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white"><MapPin className="size-6 fill-white [&_circle]:fill-primary [&_circle]:stroke-primary" aria-hidden="true" /></span>
                 <p>{office.address}</p>
               </div>
-              <a href={office.phoneLink} className="mt-3 flex w-fit items-center gap-3 text-sm text-white transition-colors hover:text-white">
-                <span className="grid size-8 place-items-center rounded-[10px] bg-primary text-white"><Phone className="size-4" aria-hidden="true" /></span> {office.phone}
+              <a href={office.phoneLink} className="mt-3 flex w-fit items-center gap-4 text-sm text-white transition-colors hover:text-white">
+                <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white"><Phone className="size-6 fill-current" aria-hidden="true" /></span> {office.phone}
               </a>
               {office.key === 'jakarta' ? (
-                <a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-3 text-sm text-white transition-colors hover:text-white">
-                  <span className="grid size-8 place-items-center rounded-[10px] bg-primary text-white"><MessageCircle className="size-4" /></span>
+                <a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-4 text-sm text-white transition-colors hover:text-white">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white"><WhatsAppIcon className="size-7" /></span>
                   0812 2511 8856
                 </a>
               ) : null}

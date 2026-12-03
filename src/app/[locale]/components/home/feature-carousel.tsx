@@ -15,25 +15,25 @@ type FeatureCarouselProps = {
 const socialIcons = [
   {
     name: "TikTok",
-    src: "/images/home/social-tiktok.svg",
+    src: "/images/elements/social-tiktok.svg",
     width: 24,
     height: 24,
   },
   {
     name: "YouTube",
-    src: "/images/home/social-youtube.svg",
+    src: "/images/elements/social-youtube.svg",
     width: 16,
     height: 16,
   },
   {
     name: "Instagram",
-    src: "/images/home/social-instagram.svg",
+    src: "/images/elements/social-instagram.svg",
     width: 20,
     height: 20,
   },
   {
     name: "Facebook",
-    src: "/images/home/social-facebook.svg",
+    src: "/images/elements/social-facebook.svg",
     width: 20,
     height: 20,
   },
@@ -105,7 +105,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
                     homeFeatureData.length,
                 )
               }
-              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-9 place-items-center rounded-[10px] border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft className="size-4" />
             </button>
@@ -115,7 +115,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               onClick={() =>
                 setActiveIndex((activeIndex + 1) % homeFeatureData.length)
               }
-              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-9 place-items-center rounded-[10px] border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowRight className="size-4" />
             </button>

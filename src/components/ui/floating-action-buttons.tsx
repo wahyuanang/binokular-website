@@ -1,7 +1,8 @@
 'use client';
 
-import {MessageCircle, Quote} from 'lucide-react';
+import {Quote} from 'lucide-react';
 import {motion, useReducedMotion} from 'motion/react';
+import {WhatsAppIcon} from './whatsapp-icon';
 
 export function FloatingActionButtons({
   groupLabel,
@@ -40,13 +41,13 @@ export function FloatingActionButtons({
         rel="noreferrer"
         aria-label={whatsappLabel}
         title={whatsappLabel}
-        className="relative flex size-13 items-center justify-center rounded-2xl border border-border bg-white text-[#25a75a] shadow-lg"
+        className="relative flex size-14 items-center justify-center rounded-2xl border border-border bg-white text-[#25a75a] shadow-lg"
         whileHover={reducedMotion ? undefined : {y: -3, scale: 1.07}}
         whileTap={reducedMotion ? undefined : {scale: 0.96}}
         transition={{type: 'spring', stiffness: 420, damping: 24}}
       >
         {!reducedMotion && <motion.span className="absolute inset-0 rounded-2xl border border-[#25a75a]/50" animate={{scale: [1, 1.18], opacity: [0.45, 0]}} transition={{duration: 1.8, repeat: Infinity, ease: 'easeOut'}} aria-hidden="true" />}
-        <MessageCircle className="relative size-5" aria-hidden="true" />
+        <WhatsAppIcon className="relative size-8" />
       </motion.a>
     </motion.aside>
   );

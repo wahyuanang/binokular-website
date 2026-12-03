@@ -20,8 +20,8 @@ export async function FaqSection() {
               <h3 className="font-heading text-2xl font-semibold">{t('contactTitle')}</h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/80">{t('contactDescription')}</p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#2a1617] transition-colors hover:bg-[#f9e9e9]">{t('whatsapp')} <MessageCircle className="size-4 text-[#399659]" aria-hidden="true" /></a>
-                <a href="mailto:hello@binokular.net" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#2a1617] transition-colors hover:bg-[#f9e9e9]">{t('email')} <Mail className="size-4 text-primary" aria-hidden="true" /></a>
+                <a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 text-sm font-medium text-[#2a1617] transition-colors hover:bg-[#f9e9e9]">{t('whatsapp')} <MessageCircle className="size-4 text-[#399659]" aria-hidden="true" /></a>
+                <a href="mailto:hello@binokular.net" className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 text-sm font-medium text-[#2a1617] transition-colors hover:bg-[#f9e9e9]">{t('email')} <Mail className="size-4 text-primary" aria-hidden="true" /></a>
               </div>
             </div>
           </div>
