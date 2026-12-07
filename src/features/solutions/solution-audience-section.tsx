@@ -1,0 +1,45 @@
+import { Container } from "@/components/layout/container";
+import type { SolutionContent } from "@/types/solution";
+import { SolutionEyebrow } from "./solution-eyebrow";
+import { solutionIcons } from "./solution-icons";
+
+export function SolutionAudienceSection({ content }: { content: SolutionContent }) {
+  return (
+    <section className="bg-[#f4f4f6] py-16 sm:py-20">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
+          <div>
+            <SolutionEyebrow>{content.details.sections.whoItsFor}</SolutionEyebrow>
+            <h2 className="mt-4 max-w-sm text-4xl font-bold leading-tight tracking-tight text-[#35100f]">
+              {content.details.sections.audienceTitle}
+            </h2>
+            <p className="mt-4 max-w-sm text-primary">
+              {content.details.sections.audienceDescription}
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {content.details.audiences.map(({ title, description, icon }) => {
+              const Icon = solutionIcons[icon];
+              return (
+                <article
+                  key={title}
+                  className="flex gap-4 rounded-2xl bg-white p-5 shadow-sm"
+                >
+                  <span className="h-fit rounded-xl bg-primary p-3 text-white">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-semibold text-[#35100f]">{title}</h3>
+                    <p className="mt-1 text-sm leading-5 text-muted-foreground">
+                      {description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

@@ -1,7 +1,18 @@
+import type {Metadata} from 'next';
+import {setRequestLocale} from 'next-intl/server';
 import {PageScaffold} from '@/components/layout/page-scaffold';
+import {placeholderPages} from '@/data/placeholder-pages';
+import {buildMetadata} from '@/lib/seo';
 
-export const metadata = {title: 'Request a Trial | Binokular'};
+const page = placeholderPages.trial;
 
-export default function TrialSubmissionPage() {
-  return <PageScaffold eyebrow="Request a Trial" title="See Binokular in action" description="The trial submission page is ready for the request form and trial follow-up details." />;
+export async function generateMetadata({params}: PageProps<'/[locale]/trial-submission'>): Promise<Metadata> {
+  const {locale} = await params;
+  return buildMetadata({locale, path: '/trial-submission', title: page.metaTitle});
+}
+
+export default async function TrialSubmissionPage({params}: PageProps<'/[locale]/trial-submission'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  return <PageScaffold eyebrow={page.eyebrow} title={page.title} description={page.description} />;
 }

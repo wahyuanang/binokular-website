@@ -1,25 +1,27 @@
 import type {Metadata} from 'next';
-import {getTranslations} from 'next-intl/server';
-import {HeroSection} from '@/app/[locale]/components/home/hero-section';
-import {BinokularInActionSection} from '@/app/[locale]/components/home/action-section';
-import {FeaturesSection} from '@/app/[locale]/components/home/features-section';
-import {ClientLogosSection} from '@/app/[locale]/components/home/client-logos-section';
-import {PerformanceSection} from '@/app/[locale]/components/home/performance-section';
-import {TestimonialsSection, ContactCtaSection, InsightsSection} from '@/app/[locale]/components/home/trust-sections';
-import {FaqSection} from '@/app/[locale]/components/home/faq-section';
-import {FloatingActions} from '@/components/ui/floating-actions';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {HeroSection} from '@/features/home/hero-section';
+import {BinokularInActionSection} from '@/features/home/action-section';
+import {FeaturesSection} from '@/features/home/features-section';
+import {ClientLogosSection} from '@/features/home/client-logos-section';
+import {PerformanceSection} from '@/features/home/performance-section';
+import {TestimonialsSection} from '@/components/sections/testimonials-section';
+import {ContactCtaSection} from '@/features/home/contact-cta-section';
+import {InsightsSection} from '@/features/home/insights-section';
+import {FaqSection} from '@/features/home/faq-section';
+import {FloatingActions} from '@/components/layout/floating-actions';
 import {homeFaqKeys} from '@/data/home';
+import {buildMetadata} from '@/lib/seo';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('metadata');
-  return {
-    title: t('title'),
-    description: t('description'),
-    openGraph: {title: t('title'), description: t('description'), type: 'website'},
-  };
+export async function generateMetadata({params}: PageProps<'/[locale]'>): Promise<Metadata> {
+  const {locale} = await params;
+  const t = await getTranslations({locale, namespace: 'metadata'});
+  return buildMetadata({locale, title: t('title'), description: t('description')});
 }
 
-export default async function HomePage() {
+export default async function HomePage({params}: PageProps<'/[locale]'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
   const t = await getTranslations('home.faq');
   const faqSchema = {
     '@context': 'https://schema.org',

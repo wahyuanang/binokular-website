@@ -26,18 +26,26 @@ export const homeFeatureData = [
   {key: 'crisis', product: 'Jangkara'},
 ] as const;
 
+/** Platform icons shown on the Socindex slide of the feature carousel. */
+export const homeSocialIcons = [
+  {name: 'TikTok', src: '/images/elements/social-tiktok.svg', width: 24, height: 24},
+  {name: 'YouTube', src: '/images/elements/social-youtube.svg', width: 16, height: 16},
+  {name: 'Instagram', src: '/images/elements/social-instagram.svg', width: 20, height: 20},
+  {name: 'Facebook', src: '/images/elements/social-facebook.svg', width: 20, height: 20},
+] as const;
+
 export const homePartners = [
-  {name: 'The Body Shop', image: '/images/logos/The-Body-Shop.png'},
+  {name: 'The Body Shop', image: '/images/logos/the-body-shop.png'},
   {name: 'Pertamina', image: '/images/logos/pertamina.png'},
   {name: 'Gojek', image: '/images/logos/gojek.png'},
-  {name: 'PT SMI', image: '/images/logos/PT-SMI.png'},
+  {name: 'PT SMI', image: '/images/logos/pt-smi.png'},
   {name: 'Toyota', image: '/images/logos/toyota.png'},
   {name: 'XL Axiata', image: '/images/logos/xl-axiata.png'},
   {name: 'ACSET', image: '/images/logos/acset.png'},
   {name: 'Astra', image: '/images/logos/astra.png'},
-  {name: 'Angkasa Pura', image: '/images/logos/Angkasapura.png'},
+  {name: 'Angkasa Pura', image: '/images/logos/angkasa-pura.png'},
   {name: 'Tiga Roda', image: '/images/logos/tigaroda.png'},
-  {name: 'PT Smelting', image: '/images/logos/PT.smelting.png'},
+  {name: 'PT Smelting', image: '/images/logos/pt-smelting.png'},
   {name: 'Traveloka', image: '/images/logos/traveloka.png'},
 ] as const;
 

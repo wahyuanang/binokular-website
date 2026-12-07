@@ -1,7 +1,18 @@
+import type {Metadata} from 'next';
+import {setRequestLocale} from 'next-intl/server';
 import {PageScaffold} from '@/components/layout/page-scaffold';
+import {placeholderPages} from '@/data/placeholder-pages';
+import {buildMetadata} from '@/lib/seo';
 
-export const metadata = {title: 'Clients | Binokular'};
+const page = placeholderPages.clients;
 
-export default function ClientPage() {
-  return <PageScaffold eyebrow="Our Clients" title="Trusted by teams across industries" description="A dedicated space for client stories, testimonials, and the organizations working with Binokular." />;
+export async function generateMetadata({params}: PageProps<'/[locale]/about-us/client'>): Promise<Metadata> {
+  const {locale} = await params;
+  return buildMetadata({locale, path: '/about-us/client', title: page.metaTitle});
+}
+
+export default async function ClientPage({params}: PageProps<'/[locale]/about-us/client'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  return <PageScaffold eyebrow={page.eyebrow} title={page.title} description={page.description} />;
 }

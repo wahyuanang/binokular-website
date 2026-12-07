@@ -6,34 +6,20 @@ import {
   Music2,
   Phone,
   ArrowRight,
+  type LucideIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "./container";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { Button } from "@/components/ui/button";
+import { offices, socialLinks, type SocialPlatform } from "@/data/company";
 
-const offices = [
-  {
-    key: "jakarta",
-    address:
-      "Jalan H. Nudin No. 60, RT 005 RW 03, Lebak Bulus, Cilandak, Jakarta Selatan 12440.",
-    phone: "(021) 227 68255",
-    phoneLink: "tel:+622122768255",
-  },
-  {
-    key: "yogyakarta",
-    address:
-      "Jalan Matraman Ringinsari, RT 01 RW 49, Maguwoharjo, Depok, Sleman, Yogyakarta.",
-    phone: "(0274) 433 3958",
-    phoneLink: "tel:+622744333958",
-  },
-];
-
-const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/", Icon: Linkedin },
-  { label: "Instagram", href: "https://www.instagram.com/", Icon: Instagram },
-  { label: "Facebook", href: "https://www.facebook.com/", Icon: Facebook },
-  { label: "TikTok", href: "https://www.tiktok.com/", Icon: Music2 },
-];
+const socialIcons: Record<SocialPlatform, LucideIcon> = {
+  linkedin: Linkedin,
+  instagram: Instagram,
+  facebook: Facebook,
+  tiktok: Music2,
+};
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -79,7 +65,7 @@ export async function Footer() {
                 <p>{office.address}</p>
               </div>
               <a
-                href={office.phoneLink}
+                href={office.phoneHref}
                 className="mt-3 flex w-fit items-center gap-4 text-sm text-white transition-colors hover:text-white"
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white">
@@ -87,9 +73,9 @@ export async function Footer() {
                 </span>{" "}
                 {office.phone}
               </a>
-              {office.key === "jakarta" ? (
+              {office.whatsapp ? (
                 <a
-                  href="https://wa.me/6281225118856"
+                  href={office.whatsapp.href}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-3 flex items-center gap-4 text-sm text-white transition-colors hover:text-white"
@@ -97,25 +83,29 @@ export async function Footer() {
                   <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white">
                     <WhatsAppIcon className="size-7" />
                   </span>
-                  0812 2511 8856
+                  {office.whatsapp.label}
                 </a>
               ) : null}
-              <a
-                href="https://maps.google.com/"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 flex w-fit items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white hover:text-[#29272a]"
+              <Button
+                asChild
+                variant="outline-light"
+                size="sm"
+                className="mt-5 flex h-auto w-fit rounded-full border-white/25 px-4 py-2.5 text-xs hover:text-[#29272a] [&_svg]:size-3.5"
               >
-                {t("maps")}{" "}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
+                <a href={office.mapsHref} target="_blank" rel="noreferrer">
+                  {t("maps")}{" "}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </Button>
             </address>
           ))}
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs text-white/55">
           <p>{t("copyright", { year })}</p>
           <div className="flex gap-2.5">
-            {socials.map(({ label, href, Icon }) => (
+            {socialLinks.map(({ platform, label, href }) => {
+              const Icon = socialIcons[platform];
+              return (
               <a
                 key={label}
                 href={href}
@@ -126,7 +116,8 @@ export async function Footer() {
               >
                 <Icon className="size-4" aria-hidden="true" />
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </Container>

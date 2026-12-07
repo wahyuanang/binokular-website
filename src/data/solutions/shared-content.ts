@@ -1,4 +1,4 @@
-import type {SolutionContent} from '@/types/solution';
+import type {SolutionDetails} from '@/types/solution';
 
 export const solutionHeroElements = [
   {src: '/images/elements/element1.svg', position: 'top-left'},
@@ -7,7 +7,8 @@ export const solutionHeroElements = [
   {src: '/images/elements/element4.svg', position: 'bottom-right'},
 ] as const;
 
-export const solutionContent: SolutionContent = {
+/** Default details used by solutions that do not define their own. */
+export const defaultSolutionDetails: SolutionDetails = {
   metrics: [
     {value: '12,000+', label: 'news sources daily'},
     {value: 'Since 2010', label: 'news archive'},

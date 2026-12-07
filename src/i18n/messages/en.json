@@ -347,5 +347,37 @@
     "yogyakartaOffice": "Yogyakarta office",
     "maps": "Google Maps",
     "copyright": "© {year} Binokular. All rights reserved."
+  },
+  "product": {
+    "trustedBy": {
+      "line1": "Trusted by 300+ companies",
+      "line2": "across Indonesia"
+    },
+    "heroImageAlt": "{name} dashboard preview",
+    "eyebrow": {
+      "difference": "Why we're different",
+      "features": "Features",
+      "process": "How it works",
+      "audience": "Who it's for",
+      "family": "Binokular family"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    },
+    "family": {
+      "youAreHere": "You are here",
+      "explore": "Explore",
+      "currentlyViewing": "Currently viewing",
+      "exploreProduct": "Explore {name}"
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Binokular",
+    "eyebrow": "404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
   }
 }

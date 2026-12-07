@@ -1,0 +1,84 @@
+import { getTranslations } from "next-intl/server";
+import { Container } from "@/components/layout/container";
+import type { ProductContent } from "@/types/product";
+import { productFeatureIcons } from "./product-icons";
+
+type ProductFeaturesSectionProps = {
+  features: ProductContent["features"];
+};
+
+const sentimentBars = [
+  { key: "positive", barClassName: "w-[86%] bg-[#e8b6bb]" },
+  { key: "neutral", barClassName: "w-[61%] bg-white/45" },
+  { key: "negative", barClassName: "w-[39%] bg-primary" },
+] as const;
+
+export async function ProductFeaturesSection({ features }: ProductFeaturesSectionProps) {
+  const t = await getTranslations("product");
+
+  return (
+    <section className="bg-[#f6f6f7] py-16 sm:py-20 lg:py-24">
+      <Container>
+        <div className="mb-9 grid gap-5 md:grid-cols-2 md:items-end">
+          <div>
+            <span className="rounded-full border border-[#ddd] px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
+              {t("eyebrow.features")}
+            </span>
+            <h2 className="mt-5 max-w-lg font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              {features.title}
+            </h2>
+          </div>
+          <p className="max-w-lg text-sm leading-6 text-[#686868] md:justify-self-end">
+            {features.description}
+          </p>
+        </div>
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {features.cards.map((feature, index) => {
+            const Icon = productFeatureIcons[feature.icon];
+            const isLead = index === 0;
+            const isRed = feature.tone === "red";
+            return (
+              <article
+                key={feature.title}
+                className={`min-h-[190px] rounded-[20px] border border-[#ebebeb] p-6 sm:p-7 ${isLead ? "md:col-span-2 lg:col-span-2 lg:row-span-2 lg:min-h-[360px] bg-[#171517] text-white" : isRed ? "bg-primary text-white" : "bg-white text-[#1c1a1d]"}`}
+              >
+                <span
+                  className={`grid size-10 place-items-center rounded-xl ${isLead ? "bg-primary" : isRed ? "bg-white/15" : "bg-[#fae9ea] text-primary"}`}
+                >
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-heading text-lg font-semibold">{feature.title}</h3>
+                <p
+                  className={`mt-3 max-w-xl text-sm leading-5 ${isLead || isRed ? "text-white/70" : "text-[#777]"}`}
+                >
+                  {feature.description}
+                </p>
+                {feature.tags && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {feature.tags.map((tag) => (
+                      <span key={tag} className="rounded-full bg-[#f9e5e6] px-3 py-1 text-[10px] font-medium text-primary">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {isLead && (
+                  <div className="mt-7 grid max-w-md gap-3 text-xs text-white/65">
+                    {sentimentBars.map(({ key, barClassName }) => (
+                      <div key={key} className="flex items-center gap-4">
+                        <b className="w-12 font-medium">{t(`sentiment.${key}`)}</b>
+                        <span className="h-1.5 flex-1 rounded-full bg-white/10">
+                          <i className={`block h-full rounded-full ${barClassName}`} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
