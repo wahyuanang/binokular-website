@@ -1,13 +1,14 @@
 'use client';
 
 import {useEffect, useState} from 'react';
+import {useTranslations} from 'next-intl';
 
 type InsightArticleTocProps = {
   sections: ReadonlyArray<{id: string; title: string}>;
-  locale: string;
 };
 
-export function InsightArticleToc({sections, locale}: InsightArticleTocProps) {
+export function InsightArticleToc({sections}: InsightArticleTocProps) {
+  const t = useTranslations('insight');
   const [activeId, setActiveId] = useState(sections[0]?.id ?? '');
 
   useEffect(() => {
@@ -42,8 +43,8 @@ export function InsightArticleToc({sections, locale}: InsightArticleTocProps) {
   }, [sections]);
 
   return (
-    <nav aria-label={locale === 'id' ? 'Daftar isi artikel' : 'In this article'} className="rounded-[22px] border border-[#e6e6e7] bg-white p-5 sm:p-6">
-      <p className="mb-4 text-[10px] font-semibold uppercase tracking-wide text-[#999]">{locale === 'id' ? 'Dalam artikel ini' : 'In this article'}</p>
+    <nav aria-label={t('inThisArticle')} className="rounded-[22px] border border-palette-grey-light bg-white p-5 sm:p-6">
+      <p className="mb-4 text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('inThisArticle')}</p>
       <ol className="space-y-1">
         {sections.map(({id, title}) => {
           const active = activeId === id;
@@ -53,7 +54,7 @@ export function InsightArticleToc({sections, locale}: InsightArticleTocProps) {
                 href={`#${id}`}
                 aria-current={active ? 'location' : undefined}
                 onClick={() => setActiveId(id)}
-                className={`block border-l-2 py-2 pl-3 text-sm transition-colors ${active ? 'border-primary font-semibold text-primary' : 'border-[#eee] text-[#666] hover:border-primary/50 hover:text-primary'}`}
+                className={`block border-l-2 py-2 pl-3 text-sm transition-colors ${active ? 'border-primary font-semibold text-primary' : 'border-[#eee] text-content hover:border-primary/50 hover:text-primary'}`}
               >
                 {title}
               </a>

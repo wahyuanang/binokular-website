@@ -46,7 +46,7 @@ export function PaginationLink({
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : props.tabIndex}
       className={cn(
-        "grid size-10 place-items-center rounded-xl text-sm font-medium transition-colors hover:bg-[#f2f2f3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "grid size-10 place-items-center rounded-xl text-sm font-medium transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive && "bg-primary text-white hover:bg-primary-hover",
         disabled && "pointer-events-none opacity-40",
         className,
@@ -93,7 +93,7 @@ export function PaginationEllipsis() {
   return (
     <span
       aria-hidden="true"
-      className="grid size-10 place-items-center text-[#777]"
+      className="grid size-10 place-items-center text-content-muted"
     >
       <MoreHorizontal className="size-4" />
     </span>

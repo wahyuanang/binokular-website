@@ -11,7 +11,7 @@ export async function ContactCtaSection() {
   return (
     <section id="contact" className="scroll-mt-24 py-12 sm:py-16 lg:py-20">
       <Container>
-        <div className="relative isolate grid min-h-[328px] overflow-hidden rounded-2xl bg-[#171517] px-6 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_.8fr] lg:items-center lg:px-[4.5%]">
+        <div className="relative isolate grid min-h-[328px] overflow-hidden rounded-2xl bg-palette-grey-normal px-6 py-8 text-white sm:px-9 sm:py-10 lg:grid-cols-[1fr_.8fr] lg:items-center lg:px-[4.5%]">
           <div className="pointer-events-none absolute -left-24 top-1/4 -z-10 h-48 w-[48%] rounded-full bg-[#8c252a]/70 blur-[80px]" />
           <div className="max-w-[610px]">
             <h2 className="font-heading text-2xl font-semibold leading-[1.12] sm:text-[30px]">{t('title')}</h2>

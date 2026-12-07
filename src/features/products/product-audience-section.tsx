@@ -18,7 +18,7 @@ export async function ProductAudienceSection({ product, audience }: ProductAudie
   }));
 
   return (
-    <section className="bg-[#f6f6f7] py-16 sm:py-20 lg:py-24">
+    <section className="bg-surface-muted py-16 sm:py-20 lg:py-24">
       <Container>
         <ActionUseCases
           eyebrow={t("eyebrow.audience")}

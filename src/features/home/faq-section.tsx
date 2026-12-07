@@ -15,8 +15,8 @@ export async function FaqSection() {
           <div>
             <p className="w-fit rounded-full border border-[#d0d0d1] bg-white px-3 py-1.5 text-xs font-medium text-primary">{t('eyebrow')}</p>
             <h2 className="mt-4 max-w-xl font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{t('title')}</h2>
-            <p className="mt-3 max-w-lg text-sm leading-6 text-[#595959] sm:text-base">{t('description')}</p>
-            <div className="relative isolate mt-8 overflow-hidden rounded-[24px] bg-[#171517] px-6 py-7 text-center text-white sm:px-8 sm:py-10">
+            <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground sm:text-base">{t('description')}</p>
+            <div className="relative isolate mt-8 overflow-hidden rounded-[24px] bg-palette-grey-normal px-6 py-7 text-center text-white sm:px-8 sm:py-10">
               <div className="pointer-events-none absolute -left-24 top-1/3 -z-10 h-36 w-[75%] -translate-y-1/2 rounded-full bg-primary/70 blur-[60px]" />
               <h3 className="font-heading text-2xl font-semibold">{t('contactTitle')}</h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/80">{t('contactDescription')}</p>

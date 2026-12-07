@@ -21,7 +21,7 @@ const buttonVariants = cva(
         /** White button on dark/red backgrounds (e.g. "Join Us" in the contact CTA). */
         white: "bg-white text-primary hover:bg-white/90",
         /** White button with dark text on red backgrounds (FAQ contact buttons). */
-        light: "bg-white text-[#2a1617] hover:bg-[#f9e9e9]",
+        light: "bg-white text-[#2a1617] hover:bg-palette-red-light",
         /** Red outline on light backgrounds (secondary hero CTA). */
         "outline-primary": "border border-primary bg-white/70 text-primary hover:bg-primary/5",
         /** White outline on dark/red backgrounds. */

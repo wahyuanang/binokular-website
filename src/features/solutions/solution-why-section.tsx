@@ -58,7 +58,7 @@ export function SolutionWhySection({ content }: { content: SolutionContent }) {
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-semibold text-[#35100f]">{title}</h3>
+                    <h3 className="font-semibold text-brand-ink">{title}</h3>
                     <p className="mt-1 text-sm leading-5 text-muted-foreground">
                       {description}
                     </p>

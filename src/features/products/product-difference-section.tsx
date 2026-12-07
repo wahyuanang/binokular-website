@@ -18,11 +18,11 @@ export async function ProductDifferenceSection({ difference }: ProductDifference
   const lastLine = difference.headline.length - 1;
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#171517] py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden bg-palette-grey-normal py-16 text-white sm:py-20 lg:py-24">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(ellipse_at_bottom,rgba(135,27,34,.55),transparent_72%)]" />
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <span className="rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wide text-[#e9b6bb]">
+          <span className="rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wide text-brand-blush">
             {t("eyebrow.difference")}
           </span>
           <h2 className="mt-6 font-heading text-3xl font-bold leading-tight sm:text-4xl">
@@ -32,7 +32,7 @@ export async function ProductDifferenceSection({ difference }: ProductDifference
                 {line.accent && (
                   <>
                     {" "}
-                    <span className="text-[#e8b6bb]">{line.accent}</span>
+                    <span className="text-brand-blush">{line.accent}</span>
                   </>
                 )}
                 {index < lastLine && <br />}
@@ -49,7 +49,7 @@ export async function ProductDifferenceSection({ difference }: ProductDifference
             return (
               <article
                 key={value}
-                className={`rounded-[22px] border border-white/10 p-6 sm:p-7 ${index === 0 ? "bg-primary" : "bg-white/[.055]"}`}
+                className={`rounded-[22px] border border-white/10 p-6 sm:p-7 ${index === 0 ? "bg-primary" : "bg-white/5.5"}`}
               >
                 <span className="grid size-10 place-items-center rounded-xl bg-white/15">
                   <Icon className="size-5" aria-hidden="true" />

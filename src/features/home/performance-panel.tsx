@@ -60,7 +60,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
         </h3>
         <div className="flex flex-wrap items-center gap-3">
           <div
-            className="inline-flex rounded-xl bg-[#f4f4f5] p-1"
+            className="inline-flex rounded-xl bg-surface-muted p-1"
             role="group"
             aria-label={copy.filterLabel}
           >
@@ -100,13 +100,13 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl bg-[#f8f8f9] p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
+        <div className="rounded-2xl bg-surface-muted p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
           <h4 className="mb-4 text-sm font-bold text-[#260b09]">
             {isMedia ? copy.mediaChart : copy.newsChart} | {selectedTopic}
           </h4>
           <div className="flex items-center gap-3">
             <div
-              className="flex h-[158px] flex-col justify-between text-[10px] text-[#888]"
+              className="flex h-[158px] flex-col justify-between text-[10px] text-content-subtle"
               aria-hidden="true"
             >
               <span>100</span>
@@ -115,7 +115,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
               <span>0</span>
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex h-[140px] items-center border-b border-[#e4e4e4] bg-[linear-gradient(to_bottom,transparent_24%,#e7e7e7_24%,#e7e7e7_calc(24%+1px),transparent_calc(24%+1px),transparent_49%,#e7e7e7_49%,#e7e7e7_calc(49%+1px),transparent_calc(49%+1px),transparent_74%,#e7e7e7_74%,#e7e7e7_calc(74%+1px),transparent_calc(74%+1px))]">
+              <div className="flex h-[140px] items-center border-b border-palette-grey-light bg-[linear-gradient(to_bottom,transparent_24%,#e7e7e7_24%,#e7e7e7_calc(24%+1px),transparent_calc(24%+1px),transparent_49%,#e7e7e7_49%,#e7e7e7_calc(49%+1px),transparent_calc(49%+1px),transparent_74%,#e7e7e7_74%,#e7e7e7_calc(74%+1px),transparent_calc(74%+1px))]">
                 <Image
                   src="/images/elements/sentiment-chart.svg"
                   alt=""
@@ -124,7 +124,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
                   className="h-[88px] w-[314px] shrink-0"
                 />
               </div>
-              <div className="mt-2 flex justify-between text-[10px] text-[#888]">
+              <div className="mt-2 flex justify-between text-[10px] text-content-subtle">
                 {["Nov-1", "Nov-2", "Nov-3", "Nov-4", "Nov-5", "Nov-6"].map(
                   (day) => (
                     <span key={day}>{day}</span>
@@ -139,11 +139,11 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
               {copy.positive}
             </span>
             <span className="flex items-center gap-1">
-              <i className="size-3 rounded-sm bg-[#99979a]" />
+              <i className="size-3 rounded-sm bg-content-faint" />
               {copy.neutral}
             </span>
             <span className="flex items-center gap-1">
-              <i className="size-3 rounded-sm bg-[#b3222a]" />
+              <i className="size-3 rounded-sm bg-primary" />
               {copy.negative}
             </span>
           </div>
@@ -174,7 +174,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
           <p className="text-sm font-semibold text-primary">
             {copy.summaryTitle}
           </p>
-          <p className="mt-1 text-xs leading-6 text-[#595959] sm:text-sm">
+          <p className="mt-1 text-xs leading-6 text-muted-foreground sm:text-sm">
             {isMedia ? copy.mediaSummary : copy.newsSummary}
           </p>
         </div>

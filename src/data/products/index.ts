@@ -1,4 +1,4 @@
-import type {Locale} from '@/types';
+import {getLocalized} from '@/lib/locale';
 import type {Product, ProductContent, ProductSlug} from '@/types/product';
 import {binoPremium} from './bino-premium';
 import {jangkara} from './jangkara';
@@ -21,5 +21,5 @@ export function getProduct(slug: string): Product | undefined {
 
 /** Content for the requested locale, falling back to English. */
 export function getProductContent(product: Product, locale: string): ProductContent {
-  return product.content[locale as Locale] ?? product.content.en;
+  return getLocalized(product.content, locale);
 }

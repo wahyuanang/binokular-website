@@ -11,7 +11,8 @@
     "insight": "Insight",
     "about": "Tentang Kami",
     "contact": "Kontak",
-    "contactUs": "Hubungi Kami"
+    "contactUs": "Hubungi Kami",
+    "chooseLanguage": "Pilih bahasa, bahasa saat ini Indonesia"
   },
   "home": {
     "hero": {
@@ -379,5 +380,53 @@
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
     "backHome": "Kembali ke beranda"
+  },
+  "insight": {
+    "read": "Baca",
+    "readArticle": "Baca {title}",
+    "readAnalysis": "Baca Analisis",
+    "newBadge": "BARU",
+    "analysisBy": "Analisis Binokular",
+    "breadcrumb": "Navigasi halaman",
+    "share": "Bagikan",
+    "shareArticle": "Bagikan artikel",
+    "shareOn": "Bagikan ke {network}",
+    "copyLink": "Salin tautan",
+    "linkCopied": "Tautan tersalin",
+    "copied": "Tersalin",
+    "copyPrompt": "Salin tautan ini:",
+    "inThisArticle": "Dalam artikel ini",
+    "searchLabel": "Cari insight",
+    "searchPlaceholder": "Cari topik, brand, atau tokoh publik…",
+    "search": "Cari",
+    "trending": "Trending:",
+    "exploreTitle": "Jelajahi semua analisis",
+    "reportCount": "{count} laporan dalam topik pilihan.",
+    "sortBy": "Urutkan:",
+    "latest": "Terbaru",
+    "oldest": "Terlama",
+    "allCategories": "Semua",
+    "noResults": "Tidak ada analisis yang cocok.",
+    "showing": "Menampilkan {start}–{end} dari {total} analisis",
+    "tags": "Tag:",
+    "relatedTitle": "Analisis terkait",
+    "viewAll": "Lihat Semua Insight",
+    "requestDemo": "Minta Demo",
+    "talkToSales": "Hubungi Sales",
+    "totalMentions": "Total penyebutan",
+    "vsLastWeek": "▲ {growth} dari pekan lalu",
+    "peakPerDay": "Puncak: {value} penyebutan/hari",
+    "shareDialog": {
+      "title": "Bagikan analisis ini",
+      "shareTo": "Bagikan ke",
+      "copy": "Salin",
+      "copied": "Tersalin!",
+      "publicSentiment": "Sentimen publik · 7 hari"
+    },
+    "sentiment": {
+      "negative": "Negatif",
+      "neutral": "Netral",
+      "positive": "Positif"
+    }
   }
 }

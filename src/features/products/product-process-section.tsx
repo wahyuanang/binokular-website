@@ -13,7 +13,7 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
     <section className="py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="rounded-full border border-[#ddd] px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
+          <span className="rounded-full border border-line-strong px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
             {t("eyebrow.process")}
           </span>
           <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
@@ -25,7 +25,7 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
           {process.steps.map((step, stepIndex) => {
             const number = String(stepIndex + 1).padStart(2, "0");
             return (
-              <article key={number} className="rounded-[28px] bg-[#f6f6f7] p-6 sm:p-7">
+              <article key={number} className="rounded-[28px] bg-surface-muted p-6 sm:p-7">
                 <span className="mb-6 flex items-center gap-4">
                   <p className="grid size-12 place-items-center rounded-full bg-primary text-sm font-semibold text-white">
                     {number}
@@ -37,7 +37,7 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
                     {step.tags.map((tag, index) => (
                       <span
                         key={tag}
-                        className={`rounded-full px-3.5 py-1.5 text-xs ${index === 0 ? "bg-[#fbe8e9] text-primary" : "bg-[#f3f3f4] text-[#696969]"}`}
+                        className={`rounded-full px-3.5 py-1.5 text-xs ${index === 0 ? "bg-palette-red-light text-primary" : "bg-surface-muted text-content"}`}
                       >
                         {tag}
                       </span>
@@ -45,7 +45,7 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
                   </div>
                 </div>
                 <h3 className="font-heading text-xl font-semibold tracking-tight">{step.title}</h3>
-                <p className="mt-3 text-base leading-6 text-[#777]">{step.description}</p>
+                <p className="mt-3 text-base leading-6 text-content-muted">{step.description}</p>
               </article>
             );
           })}

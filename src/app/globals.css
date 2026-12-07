@@ -44,6 +44,20 @@
   --palette-white-dark-active: #737373;
   --palette-white-darker: #595959;
 
+  /* Content tokens: text, lines and surfaces used across pages.
+     Use these instead of raw hex values (`text-content-muted`, not `text-[#777]`). */
+  --heading: #211314;
+  --content-strong: #262326;
+  --content: #686568;
+  --content-muted: #777777;
+  --content-subtle: #888888;
+  --content-faint: var(--palette-white-dark-hover);
+  --line-strong: #dedde0;
+  --surface-muted: #f6f6f7;
+  --surface-blush: #fffafa;
+  --brand-blush: #e8b6bb;
+  --brand-ink: #35100f;
+
   /* Semantic light theme */
   --background: var(--palette-white-normal);
   --foreground: var(--palette-grey-normal);
@@ -166,6 +180,18 @@ html::-webkit-scrollbar {
   --color-palette-white-dark-hover: var(--palette-white-dark-hover);
   --color-palette-white-dark-active: var(--palette-white-dark-active);
   --color-palette-white-darker: var(--palette-white-darker);
+
+  --color-heading: var(--heading);
+  --color-content-strong: var(--content-strong);
+  --color-content: var(--content);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+  --color-content-faint: var(--content-faint);
+  --color-line-strong: var(--line-strong);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-blush: var(--surface-blush);
+  --color-brand-blush: var(--brand-blush);
+  --color-brand-ink: var(--brand-ink);
 
   --font-sans: "Inter Variable", sans-serif;
   --font-heading: "Manrope Variable", sans-serif;

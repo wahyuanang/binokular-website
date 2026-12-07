@@ -17,7 +17,7 @@ type ProductFeaturesSectionProps = {
 };
 
 const sentimentBars = [
-  { key: "positive", barClassName: "w-[86%] bg-[#e8b6bb]" },
+  { key: "positive", barClassName: "w-[86%] bg-brand-blush" },
   { key: "neutral", barClassName: "w-[61%] bg-white/45" },
   { key: "negative", barClassName: "w-[39%] bg-primary" },
 ] as const;
@@ -26,18 +26,18 @@ export async function ProductFeaturesSection({ features }: ProductFeaturesSectio
   const t = await getTranslations("product");
 
   return (
-    <section className="bg-[#f6f6f7] py-16 sm:py-20 lg:py-24">
+    <section className="bg-surface-muted py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="mb-9 grid gap-5 md:grid-cols-2 md:items-end">
           <div>
-            <span className="rounded-full border border-[#ddd] px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
+            <span className="rounded-full border border-line-strong px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
               {t("eyebrow.features")}
             </span>
             <h2 className="mt-5 max-w-lg font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
               {features.title}
             </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-[#686868] md:justify-self-end">
+          <p className="max-w-lg text-sm leading-6 text-content md:justify-self-end">
             {features.description}
           </p>
         </div>
@@ -49,23 +49,23 @@ export async function ProductFeaturesSection({ features }: ProductFeaturesSectio
             return (
               <article
                 key={feature.title}
-                className={`min-h-[190px] rounded-[20px] border border-[#ebebeb] p-6 sm:p-7 ${isLead ? "md:col-span-2 lg:col-span-2 lg:row-span-2 lg:min-h-[360px] bg-[#171517] text-white" : isRed ? "bg-primary text-white" : "bg-white text-[#1c1a1d]"}`}
+                className={`min-h-[190px] rounded-[20px] border border-palette-grey-light p-6 sm:p-7 ${isLead ? "md:col-span-2 lg:col-span-2 lg:row-span-2 lg:min-h-[360px] bg-palette-grey-normal text-white" : isRed ? "bg-primary text-white" : "bg-white text-[#1c1a1d]"}`}
               >
                 <span
-                  className={`grid size-10 place-items-center rounded-xl ${isLead ? "bg-primary" : isRed ? "bg-white/15" : "bg-[#fae9ea] text-primary"}`}
+                  className={`grid size-10 place-items-center rounded-xl ${isLead ? "bg-primary" : isRed ? "bg-white/15" : "bg-palette-red-light text-primary"}`}
                 >
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-semibold">{feature.title}</h3>
                 <p
-                  className={`mt-3 max-w-xl text-sm leading-5 ${isLead || isRed ? "text-white/70" : "text-[#777]"}`}
+                  className={`mt-3 max-w-xl text-sm leading-5 ${isLead || isRed ? "text-white/70" : "text-content-muted"}`}
                 >
                   {feature.description}
                 </p>
                 {feature.tags && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     {feature.tags.map((tag) => (
-                      <span key={tag} className="rounded-full bg-[#f9e5e6] px-3 py-1 text-[10px] font-medium text-primary">
+                      <span key={tag} className="rounded-full bg-palette-red-light px-3 py-1 text-[10px] font-medium text-primary">
                         {tag}
                       </span>
                     ))}

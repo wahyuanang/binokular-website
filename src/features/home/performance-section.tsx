@@ -33,7 +33,7 @@ export async function PerformanceSection() {
         <div className="mx-auto mb-9 max-w-3xl text-center">
           <p className="mx-auto w-fit rounded-full border border-[#d0d0d1] bg-white px-3 py-1.5 text-xs font-medium text-primary">{copy.eyebrow}</p>
           <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{copy.sectionTitle}</h2>
-          <p className="mt-3 text-sm leading-6 text-[#595959] sm:text-base">{copy.description}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{copy.description}</p>
         </div>
         <PerformancePanel copy={copy} />
       </Container>

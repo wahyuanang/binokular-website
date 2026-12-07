@@ -37,13 +37,13 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
             transition={{duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}
             className="flex-1"
           >
-        <span className="inline-flex rounded-full bg-[#f4dedf] px-3 py-1 text-xs font-bold text-primary">
+        <span className="inline-flex rounded-full bg-palette-red-light-hover px-3 py-1 text-xs font-bold text-primary">
           {formattedIndex} / 04
         </span>
         <h3 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
           {slideCopy.title}
         </h3>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-[#595959] sm:text-base sm:leading-7">
+        <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
           {slideCopy.description}
         </p>
         <Button asChild size="md" className="mt-5 font-semibold">
@@ -60,11 +60,11 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               {homeFeatureData.map((item, index) => (
                 <span
                   key={item.key}
-                  className={`h-1.5 rounded-full transition-all ${index === activeIndex ? "w-10 bg-primary" : "w-6 bg-[#f4dedf]"}`}
+                  className={`h-1.5 rounded-full transition-all ${index === activeIndex ? "w-10 bg-primary" : "w-6 bg-palette-red-light-hover"}`}
                 />
               ))}
             </div>
-            <p className="mt-2 text-sm font-semibold text-[#161518]">
+            <p className="mt-2 text-sm font-semibold text-palette-grey-normal">
               {feature.product}
             </p>
           </div>
@@ -108,7 +108,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
             animate={{opacity: 1, y: 0, scale: 1}}
             exit={reduceMotion ? undefined : {opacity: 0, y: -8, scale: 0.96}}
             transition={{duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1]}}
-            className="relative z-10 flex h-16 min-w-36 items-center justify-center rounded-full bg-[#272629] px-4 text-white shadow-lg"
+            className="relative z-10 flex h-16 min-w-36 items-center justify-center rounded-full bg-content-strong px-4 text-white shadow-lg"
           >
             {activeIndex === 0 ? (
               <Image

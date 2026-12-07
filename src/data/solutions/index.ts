@@ -1,4 +1,4 @@
-import type {Locale} from '@/types';
+import {getLocalized} from '@/lib/locale';
 import type {Solution, SolutionContent, SolutionSlug, SolutionsOverviewContent} from '@/types/solution';
 import {digitalResearch} from './digital-research';
 import {newsMonitoring} from './news-monitoring';
@@ -21,10 +21,10 @@ export function getSolution(slug: string): Solution | undefined {
 
 /** Content for the requested locale, falling back to English. */
 export function getSolutionContent(solution: Solution, locale: string): SolutionContent {
-  return solution.content[locale as Locale] ?? solution.content.en;
+  return getLocalized(solution.content, locale);
 }
 
 /** `/solutions` overview text for the requested locale, falling back to English. */
 export function getSolutionsOverview(locale: string): SolutionsOverviewContent {
-  return solutionsOverview[locale as Locale] ?? solutionsOverview.en;
+  return getLocalized(solutionsOverview, locale);
 }

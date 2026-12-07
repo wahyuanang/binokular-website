@@ -21,7 +21,7 @@ export async function ProductFamilySection({ product, family, locale }: ProductF
       <Container>
         <div className="mb-8 grid gap-5 md:grid-cols-2 md:items-end">
           <div>
-            <span className="rounded-full border border-[#ddd] px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
+            <span className="rounded-full border border-line-strong px-3 py-1.5 text-[10px] font-medium uppercase text-primary">
               {t("eyebrow.family")}
             </span>
             <h2 className="mt-5 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
@@ -34,7 +34,7 @@ export async function ProductFamilySection({ product, family, locale }: ProductF
             </h2>
           </div>
           {family.description && (
-            <p className="max-w-lg text-sm leading-6 text-[#686868] md:justify-self-end">{family.description}</p>
+            <p className="max-w-lg text-sm leading-6 text-content md:justify-self-end">{family.description}</p>
           )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -44,9 +44,9 @@ export async function ProductFamilySection({ product, family, locale }: ProductF
               <Link
                 key={related.slug}
                 href={`/product/${related.slug}`}
-                className={`group overflow-hidden rounded-[20px] border bg-white transition-all hover:-translate-y-1 hover:shadow-lg ${isCurrent ? "border-primary ring-1 ring-primary" : "border-[#e8e8e8]"}`}
+                className={`group overflow-hidden rounded-[20px] border bg-white transition-all hover:-translate-y-1 hover:shadow-lg ${isCurrent ? "border-primary ring-1 ring-primary" : "border-palette-grey-light"}`}
               >
-                <div className="relative h-32 overflow-hidden bg-[#f5f5f6] p-3">
+                <div className="relative h-32 overflow-hidden bg-surface-muted p-3">
                   <Image
                     src={related.visual}
                     alt=""
@@ -60,7 +60,7 @@ export async function ProductFamilySection({ product, family, locale }: ProductF
                 </div>
                 <div className="p-4">
                   <h3 className="font-heading text-base font-semibold">{related.name}</h3>
-                  <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#737373]">
+                  <p className="mt-2 line-clamp-2 text-xs leading-5 text-content-muted">
                     {getProductContent(related, locale).description}
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">

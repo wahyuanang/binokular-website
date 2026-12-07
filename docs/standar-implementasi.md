@@ -24,7 +24,8 @@ src/
 ├── i18n/                   # Routing, request config, file terjemahan (messages/)
 ├── types/                  # Tipe TypeScript yang dipakai bersama
 ├── config/                 # Konfigurasi situs (nama, URL)
-├── lib/                    # Utilitas murni (cn, helper)
+├── hooks/                  # React hook client yang dipakai ulang (use-copy-to-clipboard)
+├── lib/                    # Utilitas murni (cn, getLocalized, buildMetadata)
 └── services/               # Pemanggilan API/CMS (nanti)
 ```
 
@@ -37,6 +38,7 @@ src/
 | Berupa teks konten, daftar, angka, link, path gambar? | `data/` |
 | Label UI pendek yang perlu diterjemahkan (tombol, eyebrow, judul section generik)? | `i18n/messages/{en,id}.json` |
 | Bentuk data (type)? | `types/` |
+| Logika client (state/efek) yang dipakai 2 komponen atau lebih? | `hooks/use-<nama>.ts` |
 
 ---
 
@@ -126,18 +128,36 @@ content: {
 }
 ```
 
-Ambil dengan helper, jangan akses `content.en` langsung:
+Ambil dengan helper, jangan akses `content.en` langsung dan jangan menulis `content[locale === 'id' ? 'id' : 'en']`:
 
 ```ts
 const content = getProductContent(product, locale);
 ```
 
+Setiap helper `getXContent()` di `data/` memakai `getLocalized(content, locale)` dari `@/lib/locale`, yang otomatis jatuh ke `en` kalau `id` tidak ada. Contoh: `getInsightListingContent`, `getCareerContent`, `getAboutContent`, `getTrialSubmissionContent`.
+
+**Dilarang** di komponen, `page.tsx`, dan `generateMetadata`:
+
+```tsx
+// ❌
+const id = locale === 'id';
+{id ? 'Bagikan' : 'Share'}
+title: locale === 'id' ? 'Karier | Binokular' : 'Careers | Binokular'
+
+// ✅
+{t('share')}                         // label UI → messages
+title: getCareerContent(locale).metaTitle   // konten & metadata → data
+```
+
+`locale === x` hanya boleh untuk **state**, bukan teks, misalnya menandai bahasa yang sedang aktif di language switcher.
+
 ### Label UI di messages
 
 - Server component: `const t = await getTranslations('product');`
-- Client component: terima teks lewat props dari server component (lihat `features-section.tsx`), atau `useTranslations`.
+- Client component: `useTranslations('insight')` (semua pesan sudah dikirim lewat `NextIntlClientProvider` di layout), atau terima teks lewat props dari server component (lihat `features-section.tsx`). Komponen client **tidak perlu** menerima prop `locale` hanya untuk memilih teks.
+- Parameter dinamis memakai ICU: `"showing": "Showing {start}–{end} of {total} analyses"` → `t('showing', {start, end, total})`. Jangan menyambung potongan kalimat di JSX.
 - Setiap key **wajib ada di `en.json` dan `id.json`**.
-- Namespace mengikuti domain: `home.*`, `product.*`, `navigation.*`, `footer.*`.
+- Namespace mengikuti domain: `home.*`, `product.*`, `insight.*`, `navigation.*`, `footer.*`.
 
 ---
 
@@ -159,13 +179,25 @@ const content = getProductContent(product, locale);
 - Default: **server component** (tanpa directive).
 - Tambahkan `"use client"` hanya untuk komponen yang butuh state, efek, event handler, atau animasi motion (carousel, marquee, accordion, dropdown).
 - Jaga komponen client tetap kecil; ambil teks di server lalu kirim lewat props.
+- **Jangan** memberi `"use client"` pada komponen halaman (`*-page.tsx`). Pisahkan bagian interaktifnya ke komponen sendiri (contoh: `career-page.tsx` server → `career-roles-section.tsx` client).
+- Kalau state client harus membungkus markup server (mis. kolom pencarian di hero dan grid hasil di bawahnya berbagi `query`), kirim markup server sebagai **slot** `ReactNode`:
+
+```tsx
+// insight-listing-page.tsx (server)
+<InsightBrowser intro={<h1>…</h1>} featured={<InsightFeaturedSection locale={locale} />} … />
+
+// insight-browser.tsx ('use client') — hanya memegang state query & page
+{intro}<form>…</form>{featured}<InsightExplorer query={query} … />
+```
 
 ---
 
 ## 7. Routing & halaman
 
 - `page.tsx` tipis: ambil params → ambil data → render komponen dari `features/`. Markup besar tidak ditulis di `page.tsx`.
+- `<main>` sudah ada di `app/[locale]/layout.tsx`. Komponen halaman di `features/` membungkus section-nya dengan fragment `<>…</>`, **bukan** `<main>` lagi.
 - **Setiap `layout.tsx` dan `page.tsx` di bawah `[locale]` wajib memanggil `setRequestLocale(locale)`** sebelum memakai next-intl. Tanpa ini halaman jatuh ke render dinamis (bukan SSG). Cek output `npm run build`: semua route harus `●`.
+  - Pengecualian: page yang **hanya** memanggil `redirect()` atau `notFound()` dan tidak merender apa pun (`product/page.tsx`, `[...rest]/page.tsx`) tidak perlu `setRequestLocale` maupun `buildMetadata`. `[...rest]` juga satu-satunya route yang boleh tampil `ƒ` (dinamis) di output build, karena ia menangkap URL apa pun yang tidak dikenal.
 - Route dinamis wajib punya `generateStaticParams` dan `notFound()` untuk slug tidak dikenal.
 - Link internal memakai `Link` dari `@/i18n/navigation` (otomatis menambahkan prefix locale). **Jangan** pakai `<a href="/...">` atau `next/link` untuk halaman internal.
 - Redirect di server memakai `redirect` dari `@/i18n/navigation`: `redirect({href: '/product/bino-premium', locale})`.
@@ -261,7 +293,35 @@ Semua elemen yang **tampil sebagai tombol** — termasuk link — memakai `Butto
 
 ---
 
-## 12. Checklist sebelum commit
+## 12. Warna & styling
+
+Token warna ada di `app/globals.css` (`:root` + `@theme inline`) dan dipakai sebagai class Tailwind biasa.
+
+| Kebutuhan | Class | Nilai |
+|---|---|---|
+| Judul besar (hero, h1) | `text-heading` | `#211314` |
+| Teks tebal/gelap (nama, angka di kartu) | `text-content-strong` | `#262326` |
+| Teks paragraf | `text-content` | `#686568` |
+| Teks sekunder (meta, label) | `text-content-muted` | `#777777` |
+| Teks tersier (tanggal, caption) | `text-content-subtle` | `#888888` |
+| Placeholder, ikon pudar | `text-content-faint` | `#999999` |
+| Latar gelap (CTA, kartu gelap) | `bg-palette-grey-normal` | `#161518` |
+| Garis/border kartu | `border-palette-grey-light` | `#e8e8e8` |
+| Border input | `border-line-strong` | `#dedde0` |
+| Latar section abu-abu | `bg-surface-muted` | `#f6f6f7` |
+| Latar hero kemerahan | `bg-surface-blush` | `#fffafa` |
+| Chip ikon merah muda | `bg-palette-red-light` | `#f7e9ea` |
+| Aksen pink di latar gelap | `text-brand-blush` | `#e8b6bb` |
+| Merah utama | `text-primary`, `bg-primary` | `#b3222a` |
+
+- **Dilarang** menulis `text-[#777]`, `bg-[#171517]`, dsb. untuk warna yang sudah ada di tabel. Warna yang selisihnya kecil (mis. `#e7e7e8` vs `#e8e8e8`) dianggap sama: pakai tokennya.
+- Hex mentah (`[#...]`) hanya boleh untuk warna **dekoratif sekali pakai**: gradasi hero, warna chart, warna status (hijau "now hiring").
+- Kalau sebuah warna baru muncul di 3 tempat atau lebih, jadikan token: tambah variabel di `:root`, petakan di `@theme inline` sebagai `--color-<nama>`, lalu tambahkan barisnya ke tabel ini.
+- Jangan membuat token bernama `neutral-*`, `gray-*`, dsb.: nama itu sudah dipakai palet bawaan Tailwind.
+
+---
+
+## 13. Checklist sebelum commit
 
 ```bash
 npm run typecheck
@@ -269,9 +329,10 @@ npm run lint
 npm run build
 ```
 
-- [ ] Tidak ada teks konten baru di dalam komponen (cek `isIndonesian ?`, string panjang)
+- [ ] Tidak ada teks konten baru di dalam komponen (cek `isIndonesian ?`, `locale === 'id' ?`, string panjang)
 - [ ] Key terjemahan baru ada di `en.json` **dan** `id.json`
-- [ ] Satu file satu komponen
+- [ ] Satu file satu komponen; komponen halaman tidak memakai `"use client"` dan tidak membungkus dengan `<main>`
+- [ ] Tidak ada `[#hex]` untuk warna yang sudah punya token (lihat bagian 12)
 - [ ] Nama file kebab-case, nama aset tanpa spasi
 - [ ] Page/layout baru memanggil `setRequestLocale` dan `buildMetadata`; route baru ditambahkan ke `app/sitemap.ts`
 - [ ] Link internal memakai `Link` dari `@/i18n/navigation`; tombol memakai `Button`

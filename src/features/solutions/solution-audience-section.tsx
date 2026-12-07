@@ -15,12 +15,12 @@ const solutionIcons: Record<string, LucideIcon> = {
 
 export function SolutionAudienceSection({ content }: { content: SolutionContent }) {
   return (
-    <section className="bg-[#f4f4f6] py-16 sm:py-20">
+    <section className="bg-surface-muted py-16 sm:py-20">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
           <div>
             <SolutionEyebrow>{content.details.sections.whoItsFor}</SolutionEyebrow>
-            <h2 className="mt-4 max-w-sm text-4xl font-bold leading-tight tracking-tight text-[#35100f]">
+            <h2 className="mt-4 max-w-sm text-4xl font-bold leading-tight tracking-tight text-brand-ink">
               {content.details.sections.audienceTitle}
             </h2>
             <p className="mt-4 max-w-sm text-primary">
@@ -39,7 +39,7 @@ export function SolutionAudienceSection({ content }: { content: SolutionContent 
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-semibold text-[#35100f]">{title}</h3>
+                    <h3 className="font-semibold text-brand-ink">{title}</h3>
                     <p className="mt-1 text-sm leading-5 text-muted-foreground">
                       {description}
                     </p>

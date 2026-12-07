@@ -17,7 +17,7 @@ export function FaqAccordion({items}: {items: readonly FaqItem[]}) {
         const answerId = `faq-answer-${index}`;
 
         return (
-          <article key={item.question} className="rounded-[18px] border border-[#e6e6e7] bg-white px-5 py-4 open:shadow-sm sm:px-6">
+          <article key={item.question} className="rounded-[18px] border border-palette-grey-light bg-white px-5 py-4 open:shadow-sm sm:px-6">
             <h3>
               <button
                 type="button"
@@ -25,7 +25,7 @@ export function FaqAccordion({items}: {items: readonly FaqItem[]}) {
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-lg font-medium leading-7 text-[#161518] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-lg font-medium leading-7 text-palette-grey-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span>{item.question}</span>
                 <ChevronDown className={`size-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -41,7 +41,7 @@ export function FaqAccordion({items}: {items: readonly FaqItem[]}) {
               transition={reduceMotion ? {duration: 0} : {height: {duration: 0.34, ease: [0.22, 1, 0.36, 1]}, opacity: {duration: 0.2}}}
               className="overflow-hidden"
             >
-              <p className="mt-3 pr-7 text-sm leading-6 text-[#595959]">{item.answer}</p>
+              <p className="mt-3 pr-7 text-sm leading-6 text-muted-foreground">{item.answer}</p>
             </motion.div>
           </article>
         );

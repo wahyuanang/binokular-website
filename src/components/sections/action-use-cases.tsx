@@ -58,8 +58,8 @@ export function ActionUseCases({
       <aside className="lg:sticky lg:top-28">
         <p className="w-fit rounded-full border border-[#d0d0d1] bg-white px-3 py-1.5 text-xs font-medium tracking-wide text-primary">{eyebrow}</p>
         <h2 className="mt-5 max-w-xl font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h2>
-        <p className="mt-4 max-w-xl text-base leading-7 text-[#595959]">{description}</p>
-        <nav aria-label={eyebrow} className="mt-8 border-l-2 border-[#dedede] pl-4">
+        <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">{description}</p>
+        <nav aria-label={eyebrow} className="mt-8 border-l-2 border-line-strong pl-4">
           {items.map((item) => {
             const isActive = item.number === activeNumber;
             return (
@@ -71,7 +71,7 @@ export function ActionUseCases({
                   event.preventDefault();
                   scrollToCase(item.number);
                 }}
-                className={`-ml-[18px] block border-l-2 py-3 pl-4 text-sm font-semibold transition-colors duration-300 ${isActive ? 'border-primary text-primary' : 'border-transparent text-[#8b8a8c] hover:text-primary'}`}
+                className={`-ml-[18px] block border-l-2 py-3 pl-4 text-sm font-semibold transition-colors duration-300 ${isActive ? 'border-primary text-primary' : 'border-transparent text-content-subtle hover:text-primary'}`}
               >
                 <span className="mr-3 text-xs">{item.number}</span>{item.navTitle}
               </a>
@@ -91,13 +91,13 @@ export function ActionUseCases({
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.12}}
               transition={{duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}
-              className={`scroll-mt-28 rounded-3xl border bg-white p-6 transition-colors duration-500 sm:p-8 ${isActive ? 'border-[#efc7c9]' : 'border-[#ebebeb]'}`}
+              className={`scroll-mt-28 rounded-3xl border bg-white p-6 transition-colors duration-500 sm:p-8 ${isActive ? 'border-[#efc7c9]' : 'border-palette-grey-light'}`}
             >
               <p className="text-sm font-semibold text-primary">{item.number}</p>
               <h3 className="mt-4 font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-[30px]">{item.title}</h3>
-              <p className="mt-4 text-sm leading-6 text-[#595959] sm:text-base sm:leading-7">{item.description}</p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">{item.description}</p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {item.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm text-[#595959]"><Check className="size-5 shrink-0 rounded-full bg-primary p-1 text-white" aria-hidden="true" />{point}</li>)}
+                {item.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm text-muted-foreground"><Check className="size-5 shrink-0 rounded-full bg-primary p-1 text-white" aria-hidden="true" />{point}</li>)}
               </ul>
               <Image src={item.image} alt={item.imageAlt} width={1902} height={827} className="mt-6 aspect-[2.3/1] w-full rounded-2xl object-cover" />
             </motion.article>

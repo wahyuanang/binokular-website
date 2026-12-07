@@ -21,7 +21,7 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
   return (
     <>
       <div className="grid gap-3 lg:grid-cols-[1.2fr_.85fr]">
-        <motion.article key={featured.name} initial={reduceMotion ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45 }} className="flex min-h-[250px] flex-col rounded-[18px] bg-[#b3222a] px-6 py-7 text-white sm:px-7 sm:py-8 lg:h-[350px] lg:min-h-0 lg:pt-[76px]">
+        <motion.article key={featured.name} initial={reduceMotion ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45 }} className="flex min-h-[250px] flex-col rounded-[18px] bg-primary px-6 py-7 text-white sm:px-7 sm:py-8 lg:h-[350px] lg:min-h-0 lg:pt-[76px]">
           <div className="flex-1">
             <span className="block font-heading text-xl font-bold leading-none" aria-hidden="true">“</span>
             <blockquote className="mt-1 text-base font-medium leading-5 sm:text-[22px] sm:leading-[1.2]">{featured.quote}</blockquote>
@@ -41,8 +41,8 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
               transition={{ delay: index * 0.08, duration: 0.4 }}
               className="flex min-h-[128px] cursor-pointer flex-col justify-center rounded-[18px] border border-[#bdc1c9] bg-transparent px-4 py-4 text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 lg:min-h-0"
             >
-              <span className="text-xs leading-[1.45] text-[#161518] sm:text-sm">{item.quote}</span>
-              <div className="mt-3 border-t border-primary/60 pt-3"><p className="text-[11px] font-medium text-[#161518] sm:text-xs">{item.name}</p></div>
+              <span className="text-xs leading-[1.45] text-palette-grey-normal sm:text-sm">{item.quote}</span>
+              <div className="mt-3 border-t border-primary/60 pt-3"><p className="text-[11px] font-medium text-palette-grey-normal sm:text-xs">{item.name}</p></div>
             </motion.button>
           ))}
         </div>

@@ -26,7 +26,7 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                   <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
                     {product.label}
                   </span>
-                  <h3 className="mt-4 text-3xl font-semibold text-[#35100f]">
+                  <h3 className="mt-4 text-3xl font-semibold text-brand-ink">
                     {product.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -53,13 +53,13 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                     </Link>
                   </Button>
                 </div>
-                <dl className="divide-y divide-border rounded-2xl border border-primary/70 bg-[#f7f7f8] px-5">
+                <dl className="divide-y divide-border rounded-2xl border border-primary/70 bg-surface-muted px-5">
                   {content.details.productFacts.map(({ label, value }) => (
                     <div key={label} className="py-4">
                       <dt className="text-xs font-semibold uppercase tracking-wide text-primary">
                         {label}
                       </dt>
-                      <dd className="mt-1 text-sm leading-5 text-[#35100f]">
+                      <dd className="mt-1 text-sm leading-5 text-brand-ink">
                         {value}
                       </dd>
                     </div>

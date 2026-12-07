@@ -16,7 +16,7 @@ export async function BinokularInActionSection() {
   }));
 
   return (
-    <section id="impact" className="bg-[#f7f7f8] py-12 sm:py-16 lg:py-20">
+    <section id="impact" className="bg-surface-muted py-12 sm:py-16 lg:py-20">
       <Container>
         <ActionUseCases
           eyebrow={t('eyebrow')}

@@ -13,7 +13,7 @@ export function ProductCtaSection({ cta }: ProductCtaSectionProps) {
     <section className="pb-16 pt-4 sm:pb-20">
       <Container>
         <div
-          className="grid gap-8 rounded-3xl bg-[#171517] px-6 py-12 text-center text-white sm:px-10 sm:py-16"
+          className="grid gap-8 rounded-3xl bg-palette-grey-normal px-6 py-12 text-center text-white sm:px-10 sm:py-16"
           style={{ backgroundImage: "radial-gradient(ellipse at left,rgba(150,25,34,.48),transparent 48%)" }}
         >
           <div>

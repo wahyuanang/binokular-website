@@ -26,7 +26,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#171517] pb-8 pt-12 text-white before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-[72%] before:bg-[radial-gradient(ellipse_at_bottom,rgba(135,27,34,.54),transparent_72%)] sm:pb-8 sm:pt-20">
+    <footer className="relative isolate overflow-hidden bg-palette-grey-normal pb-8 pt-12 text-white before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-[72%] before:bg-[radial-gradient(ellipse_at_bottom,rgba(135,27,34,.54),transparent_72%)] sm:pb-8 sm:pt-20">
       <Container>
         <div className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-[1.08fr_1fr_1fr] lg:gap-6">
           <div className="md:col-span-2 lg:col-span-1">
@@ -90,7 +90,7 @@ export async function Footer() {
                 asChild
                 variant="outline-light"
                 size="sm"
-                className="mt-5 flex h-auto w-fit rounded-full border-white/25 px-4 py-2.5 text-xs hover:text-[#29272a] [&_svg]:size-3.5"
+                className="mt-5 flex h-auto w-fit rounded-full border-white/25 px-4 py-2.5 text-xs hover:text-content-strong [&_svg]:size-3.5"
               >
                 <a href={office.mapsHref} target="_blank" rel="noreferrer">
                   {t("maps")}{" "}
