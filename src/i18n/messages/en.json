@@ -11,7 +11,8 @@
     "insight": "Insight",
     "about": "About us",
     "contact": "Contact",
-    "contactUs": "Contact us"
+    "contactUs": "Contact us",
+    "chooseLanguage": "Choose language, current language English"
   },
   "home": {
     "hero": {
@@ -347,5 +348,85 @@
     "yogyakartaOffice": "Yogyakarta office",
     "maps": "Google Maps",
     "copyright": "© {year} Binokular. All rights reserved."
+  },
+  "product": {
+    "trustedBy": {
+      "line1": "Trusted by 300+ companies",
+      "line2": "across Indonesia"
+    },
+    "heroImageAlt": "{name} dashboard preview",
+    "eyebrow": {
+      "difference": "Why we're different",
+      "features": "Features",
+      "process": "How it works",
+      "audience": "Who it's for",
+      "family": "Binokular family"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative"
+    },
+    "family": {
+      "youAreHere": "You are here",
+      "explore": "Explore",
+      "currentlyViewing": "Currently viewing",
+      "exploreProduct": "Explore {name}"
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found | Binokular",
+    "eyebrow": "404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
+  },
+  "insight": {
+    "read": "Read",
+    "readArticle": "Read {title}",
+    "readAnalysis": "Read Analysis",
+    "newBadge": "NEW",
+    "analysisBy": "Binokular Analysis",
+    "breadcrumb": "Breadcrumb",
+    "share": "Share",
+    "shareArticle": "Share article",
+    "shareOn": "Share on {network}",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "copied": "Copied",
+    "copyPrompt": "Copy this link:",
+    "inThisArticle": "In this article",
+    "searchLabel": "Search insights",
+    "searchPlaceholder": "Search topics, brands, or public figures…",
+    "search": "Search",
+    "trending": "Trending:",
+    "exploreTitle": "Explore all analyses",
+    "reportCount": "{count} reports across the selected topics.",
+    "sortBy": "Sort by:",
+    "latest": "Latest",
+    "oldest": "Oldest",
+    "allCategories": "All",
+    "noResults": "No analyses match your search.",
+    "showing": "Showing {start}–{end} of {total} analyses",
+    "tags": "Tags:",
+    "relatedTitle": "Related analyses",
+    "viewAll": "View All Insights",
+    "requestDemo": "Request a Demo",
+    "talkToSales": "Talk to Sales",
+    "totalMentions": "Total mentions",
+    "vsLastWeek": "▲ {growth} vs last week",
+    "peakPerDay": "Peak: {value} mentions/day",
+    "shareDialog": {
+      "title": "Share this analysis",
+      "shareTo": "Share to",
+      "copy": "Copy link",
+      "copied": "Copied!",
+      "publicSentiment": "Public sentiment · 7 days"
+    },
+    "sentiment": {
+      "negative": "Negative",
+      "neutral": "Neutral",
+      "positive": "Positive"
+    }
   }
 }

@@ -1,16 +1,30 @@
+import {getLocalized} from '@/lib/locale';
+import type {Solution, SolutionContent, SolutionSlug, SolutionsOverviewContent} from '@/types/solution';
 import {digitalResearch} from './digital-research';
 import {newsMonitoring} from './news-monitoring';
+import {solutionsOverview} from './overview';
 import {socialMediaMonitoring} from './social-media-monitoring';
 
-export {solutionsOverview} from './overview';
-export {solutionContent, solutionHeroElements} from './shared-content';
-export type {SolutionContent, SolutionPageData, SolutionProduct} from '@/types/solution';
+export {defaultSolutionDetails, solutionHeroElements} from './shared-content';
 
-export const solutionPages = {
+export const solutions: Record<SolutionSlug, Solution> = {
   'news-monitoring': newsMonitoring,
   'social-media-monitoring': socialMediaMonitoring,
   'digital-research': digitalResearch,
-} as const;
+};
 
-export type SolutionSlug = keyof typeof solutionPages;
-export type Solution = (typeof solutionPages)[SolutionSlug];
+export const solutionSlugs = Object.keys(solutions) as SolutionSlug[];
+
+export function getSolution(slug: string): Solution | undefined {
+  return solutions[slug as SolutionSlug];
+}
+
+/** Content for the requested locale, falling back to English. */
+export function getSolutionContent(solution: Solution, locale: string): SolutionContent {
+  return getLocalized(solution.content, locale);
+}
+
+/** `/solutions` overview text for the requested locale, falling back to English. */
+export function getSolutionsOverview(locale: string): SolutionsOverviewContent {
+  return getLocalized(solutionsOverview, locale);
+}

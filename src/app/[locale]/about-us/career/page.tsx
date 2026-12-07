@@ -1,7 +1,17 @@
-import {PageScaffold} from '@/components/layout/page-scaffold';
+import type {Metadata} from 'next';
+import {setRequestLocale} from 'next-intl/server';
+import {CareerPage as CareerListingPage} from '@/features/careers/career-page';
+import {getCareerContent} from '@/data/careers';
+import {buildMetadata} from '@/lib/seo';
 
-export const metadata = {title: 'Careers | Binokular'};
+export async function generateMetadata({params}: PageProps<'/[locale]/about-us/career'>): Promise<Metadata> {
+  const {locale} = await params;
+  const content = getCareerContent(locale);
+  return buildMetadata({locale, path: '/about-us/career', title: content.metaTitle, description: content.metaDescription});
+}
 
-export default function CareerPage() {
-  return <PageScaffold eyebrow="Careers" title="Build clearer perspectives with us" description="The careers page is ready for open roles, team culture, and candidate information." />;
+export default async function CareerPage({params}: PageProps<'/[locale]/about-us/career'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  return <CareerListingPage locale={locale} />;
 }

@@ -18,11 +18,21 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active",
         ghost: "hover:bg-accent-hover active:bg-accent-active",
         link: "text-primary underline-offset-4 hover:text-primary-hover hover:underline",
+        /** White button on dark/red backgrounds (e.g. "Join Us" in the contact CTA). */
+        white: "bg-white text-primary hover:bg-white/90",
+        /** White button with dark text on red backgrounds (FAQ contact buttons). */
+        light: "bg-white text-[#2a1617] hover:bg-palette-red-light",
+        /** Red outline on light backgrounds (secondary hero CTA). */
+        "outline-primary": "border border-primary bg-white/70 text-primary hover:bg-primary/5",
+        /** White outline on dark/red backgrounds. */
+        "outline-light": "border border-white/30 text-white hover:bg-white hover:text-primary",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-8 rounded-[10px] px-3",
+        md: "h-11 px-5",
         lg: "h-11 rounded-[10px] px-8",
+        xl: "h-12 px-6",
         icon: "size-9",
       },
     },

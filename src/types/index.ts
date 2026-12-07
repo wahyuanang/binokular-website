@@ -1,2 +1,3 @@
 export type Locale = 'en' | 'id';
-export type {SolutionContent, SolutionPageData, SolutionProduct} from './solution';
+export type {Solution, SolutionContent, SolutionDetails, SolutionProduct, SolutionSlug} from './solution';
+export type {Product, ProductContent, ProductSlug} from './product';

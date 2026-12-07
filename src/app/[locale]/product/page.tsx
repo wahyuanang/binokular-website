@@ -1,7 +1,8 @@
-import {PageScaffold} from '@/components/layout/page-scaffold';
+import {redirect} from '@/i18n/navigation';
+import {productSlugs} from '@/data/products';
 
-export const metadata = {title: 'Bino Premium | Binokular'};
-
-export default function ProductPage() {
-  return <PageScaffold eyebrow="Product · Bino Premium" title="One view of the conversations that matter" description="The Bino Premium product page is ready for its product story, capabilities, and conversion content." />;
+/** `/product` has no page of its own; send visitors to the first product. */
+export default async function ProductIndexPage({params}: PageProps<'/[locale]/product'>) {
+  const {locale} = await params;
+  redirect({href: `/product/${productSlugs[0]}`, locale});
 }

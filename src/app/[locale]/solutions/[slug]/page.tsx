@@ -1,29 +1,31 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {DigitalResearchPage} from '@/app/[locale]/components/solutions/digital-research';
-import {NewsMonitoringPage} from '@/app/[locale]/components/solutions/news-monitoring';
-import {SocialMediaMonitoringPage} from '@/app/[locale]/components/solutions/social-media-monitoring';
-import {solutionPages, type SolutionSlug} from '@/data/solutions';
-
-type SolutionPageProps = {params: Promise<{slug: string}>};
+import {setRequestLocale} from 'next-intl/server';
+import {SolutionPage} from '@/features/solutions/solution-page';
+import {getSolution, getSolutionContent, solutionSlugs} from '@/data/solutions';
+import {buildMetadata} from '@/lib/seo';
 
 export function generateStaticParams() {
-  return Object.keys(solutionPages).map((slug) => ({slug}));
+  return solutionSlugs.map((slug) => ({slug}));
 }
 
-export async function generateMetadata({params}: SolutionPageProps): Promise<Metadata> {
-  const {slug} = await params;
-  const solution = solutionPages[slug as SolutionSlug];
-  if (!solution) return {title: 'Solution | Binokular'};
-
-  return {title: `${solution.title} | Binokular`, description: solution.metaDescription ?? solution.description};
+export async function generateMetadata({params}: PageProps<'/[locale]/solutions/[slug]'>): Promise<Metadata> {
+  const {slug, locale} = await params;
+  const solution = getSolution(slug);
+  if (!solution) return {};
+  const content = getSolutionContent(solution, locale);
+  return buildMetadata({
+    locale,
+    path: `/solutions/${slug}`,
+    title: `${content.title} | Binokular`,
+    description: content.metaDescription ?? content.description,
+  });
 }
 
-export default async function SolutionPage({params}: SolutionPageProps) {
-  const {slug} = await params;
-  if (slug === 'news-monitoring') return <NewsMonitoringPage />;
-  if (slug === 'social-media-monitoring') return <SocialMediaMonitoringPage />;
-  if (slug === 'digital-research') return <DigitalResearchPage />;
-
-  notFound();
+export default async function SolutionDetailPage({params}: PageProps<'/[locale]/solutions/[slug]'>) {
+  const {slug, locale} = await params;
+  setRequestLocale(locale);
+  const solution = getSolution(slug);
+  if (!solution) notFound();
+  return <SolutionPage solution={solution} locale={locale} />;
 }

@@ -1,7 +1,17 @@
-import {PageScaffold} from '@/components/layout/page-scaffold';
+import type {Metadata} from 'next';
+import {setRequestLocale} from 'next-intl/server';
+import {InsightListingPage} from '@/features/insights/insight-listing-page';
+import {getInsightListingContent} from '@/data/insights';
+import {buildMetadata} from '@/lib/seo';
 
-export const metadata = {title: 'Insight | Binokular'};
+export async function generateMetadata({params}: PageProps<'/[locale]/insight'>): Promise<Metadata> {
+  const {locale} = await params;
+  const {meta} = getInsightListingContent(locale);
+  return buildMetadata({locale, path: '/insight', title: meta.title, description: meta.description});
+}
 
-export default function InsightPage() {
-  return <PageScaffold eyebrow="Insight" title="Ideas and perspectives for better decisions" description="The insight listing page is ready for analysis articles, press releases, and editorial content." />;
+export default async function InsightPage({params}: PageProps<'/[locale]/insight'>) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  return <InsightListingPage locale={locale} />;
 }
