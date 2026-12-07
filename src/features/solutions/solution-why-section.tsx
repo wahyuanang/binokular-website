@@ -1,9 +1,23 @@
-import { Database } from "lucide-react";
+import {AlertTriangle, BarChart3, Bell, Database, FileText, Filter, Globe2, Megaphone, Newspaper, Search, ShieldCheck, TrendingUp, Users, type LucideIcon} from "lucide-react";
 import { Container } from "@/components/layout/container";
 import type { SolutionContent } from "@/types/solution";
 import { SolutionCircleRings } from "./solution-circle-rings";
-import { solutionIcons } from "./solution-icons";
 import { SolutionSectionHeading } from "./solution-section-heading";
+
+const solutionIcons: Record<string, LucideIcon> = {
+  newspaper: Newspaper,
+  globe: Globe2,
+  chart: BarChart3,
+  bell: Bell,
+  file: FileText,
+  search: Search,
+  shield: ShieldCheck,
+  users: Users,
+  filter: Filter,
+  megaphone: Megaphone,
+  alert: AlertTriangle,
+  "trending-up": TrendingUp,
+};
 
 export function SolutionWhySection({ content }: { content: SolutionContent }) {
   return (

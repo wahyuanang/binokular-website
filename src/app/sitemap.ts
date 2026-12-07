@@ -2,7 +2,7 @@ import type {MetadataRoute} from 'next';
 import {routing} from '@/i18n/routing';
 import {siteConfig} from '@/config/site';
 import {careerRoles} from '@/data/careers';
-import {insightCategories} from '@/data/insights';
+import {featuredInsightSlug, insightArticle} from '@/data/insights';
 import {productSlugs} from '@/data/products';
 import {solutionSlugs} from '@/data/solutions';
 import {languageAlternates, localizedPath} from '@/lib/seo';
@@ -15,7 +15,7 @@ function getRoutes(): string[] {
     ...solutionSlugs.map((slug) => `/solutions/${slug}`),
     ...productSlugs.map((slug) => `/product/${slug}`),
     '/insight',
-    ...insightCategories.map(({slug}) => `/insight/${slug}`),
+    `/insight/${insightArticle.year}/${insightArticle.month}/${insightArticle.day}/${featuredInsightSlug}`,
     '/about-us',
     '/about-us/client',
     '/about-us/career',

@@ -29,10 +29,7 @@ export const mainNavigation: readonly NavItem[] = [
   {
     key: 'insight',
     href: '/insight',
-    children: [
-      {label: 'Analysis', href: '/insight/analysis'},
-      {label: 'Press Release', href: '/insight/press-release'},
-    ],
+    children: [],
   },
   {
     key: 'about',

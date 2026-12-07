@@ -1,7 +1,17 @@
+import {AlertTriangle, BarChart3, GraduationCap, Globe2, Megaphone, TrendingUp, Users, type LucideIcon} from "lucide-react";
 import { Container } from "@/components/layout/container";
 import type { SolutionContent } from "@/types/solution";
 import { SolutionEyebrow } from "./solution-eyebrow";
-import { solutionIcons } from "./solution-icons";
+
+const solutionIcons: Record<string, LucideIcon> = {
+  globe: Globe2,
+  chart: BarChart3,
+  users: Users,
+  megaphone: Megaphone,
+  "trending-up": TrendingUp,
+  "graduation-cap": GraduationCap,
+  alert: AlertTriangle,
+};
 
 export function SolutionAudienceSection({ content }: { content: SolutionContent }) {
   return (

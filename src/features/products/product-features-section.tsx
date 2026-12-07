@@ -1,7 +1,16 @@
+import {Bell, ChartNoAxesColumn, Clock3, FileText, TrendingUp, Users, type LucideIcon} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import type { ProductContent } from "@/types/product";
-import { productFeatureIcons } from "./product-icons";
+
+const productFeatureIcons: Record<ProductContent["features"]["cards"][number]["icon"], LucideIcon> = {
+  trend: TrendingUp,
+  chart: ChartNoAxesColumn,
+  live: Clock3,
+  users: Users,
+  bell: Bell,
+  file: FileText,
+};
 
 type ProductFeaturesSectionProps = {
   features: ProductContent["features"];

@@ -1,9 +1,14 @@
-import { ArrowRight } from "lucide-react";
+import {ArrowRight, BarChart3, Globe2, Newspaper, type LucideIcon} from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import type { Solution, SolutionContent } from "@/types/solution";
-import { solutionIcons } from "./solution-icons";
+
+const solutionIcons: Record<string, LucideIcon> = {
+  chart: BarChart3,
+  globe: Globe2,
+  newspaper: Newspaper,
+};
 
 export function SolutionContactSection({
   solution,

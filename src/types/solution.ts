@@ -63,7 +63,7 @@ export type SolutionContent = {
 
 export type Solution = {
   slug: SolutionSlug;
-  /** Icon key from `features/solutions/solution-icons.ts`. */
+  /** Lucide icon key used by the solution feature components. */
   icon: string;
   /** `en` is required; other locales fall back to `en` when missing. */
   content: { en: SolutionContent } & Partial<

@@ -1,7 +1,13 @@
+import {Clock3, Infinity, LayoutGrid, type LucideIcon} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import type { ProductContent } from "@/types/product";
-import { productMetricIcons } from "./product-icons";
+
+const productMetricIcons: Record<ProductContent["difference"]["metrics"][number]["icon"], LucideIcon> = {
+  infinity: Infinity,
+  grid: LayoutGrid,
+  clock: Clock3,
+};
 
 type ProductDifferenceSectionProps = {
   difference: ProductContent["difference"];

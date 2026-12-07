@@ -1,8 +1,13 @@
-import { ArrowRight } from "lucide-react";
+import {ArrowRight, BarChart3, Globe2, Newspaper, type LucideIcon} from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import type { SolutionsOverviewContent } from "@/types/solution";
-import { solutionIcons } from "./solution-icons";
+
+const solutionIcons: Record<string, LucideIcon> = {
+  newspaper: Newspaper,
+  globe: Globe2,
+  chart: BarChart3,
+};
 
 /** `/solutions` landing: intro plus one card per solution. */
 export function SolutionsOverview({ content }: { content: SolutionsOverviewContent }) {

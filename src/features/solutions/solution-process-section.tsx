@@ -1,9 +1,16 @@
+import {FileText, Filter, Search, Users, type LucideIcon} from "lucide-react";
 import { Container } from "@/components/layout/container";
 import type { SolutionContent } from "@/types/solution";
 import { SolutionCircleRings } from "./solution-circle-rings";
 import { SolutionEyebrow } from "./solution-eyebrow";
-import { solutionIcons } from "./solution-icons";
 import { SolutionSectionHeading } from "./solution-section-heading";
+
+const solutionIcons: Record<string, LucideIcon> = {
+  file: FileText,
+  filter: Filter,
+  search: Search,
+  users: Users,
+};
 
 export function SolutionProcessSection({ content }: { content: SolutionContent }) {
   return (
