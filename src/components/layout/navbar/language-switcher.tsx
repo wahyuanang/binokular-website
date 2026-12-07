@@ -5,6 +5,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {usePathname, useRouter} from '@/i18n/navigation';
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
 import {Button} from '@/components/ui/button';
+import {startPageTransition} from '@/components/layout/page-transition-loader';
 import type {Locale} from '@/types';
 
 /** Language names are shown in their own language, so they are not translated. */
@@ -19,7 +20,11 @@ export function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const changeLocale = (nextLocale: Locale) => router.replace(pathname, {locale: nextLocale});
+  const changeLocale = (nextLocale: Locale) => {
+    if (nextLocale === locale) return;
+    startPageTransition();
+    router.replace(pathname, {locale: nextLocale});
+  };
 
   return (
     <DropdownMenu>

@@ -201,6 +201,10 @@ title: getCareerContent(locale).metaTitle   // konten & metadata → data
 - Route dinamis wajib punya `generateStaticParams` dan `notFound()` untuk slug tidak dikenal.
 - Link internal memakai `Link` dari `@/i18n/navigation` (otomatis menambahkan prefix locale). **Jangan** pakai `<a href="/...">` atau `next/link` untuk halaman internal.
 - Redirect di server memakai `redirect` dari `@/i18n/navigation`: `redirect({href: '/product/bino-premium', locale})`.
+- **Loader transisi halaman** (`components/layout/page-transition-loader.tsx`) sudah dipasang di layout dan berlaku di semua halaman: muncul saat reload dan setiap pindah halaman, bertahan sampai halaman baru siap, dan **minimal satu putaran** (`SPIN_DURATION_MS`, 1,8 detik).
+  - Klik `Link` terdeteksi otomatis; tidak perlu kode tambahan di halaman baru.
+  - Navigasi lewat kode (`router.push`/`router.replace`) wajib memanggil `startPageTransition()` dulu (contoh: `language-switcher.tsx`).
+  - Ubah durasi hanya lewat `SPIN_DURATION_MS`; animasi CSS (`animate-loader-spin`, `animate-loader-pulse`) membaca nilai yang sama lewat `--loader-turn`.
 - URL yang tidak dikenal ditangkap oleh `app/[locale]/[...rest]/page.tsx` → `notFound()` → `app/[locale]/not-found.tsx` (teks dari namespace `notFound`).
 
 ### Template halaman

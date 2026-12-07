@@ -428,5 +428,8 @@
       "neutral": "Neutral",
       "positive": "Positive"
     }
+  },
+  "loader": {
+    "label": "Loading page…"
   }
 }

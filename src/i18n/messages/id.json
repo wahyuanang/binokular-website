@@ -428,5 +428,8 @@
       "neutral": "Netral",
       "positive": "Positif"
     }
+  },
+  "loader": {
+    "label": "Memuat halaman…"
   }
 }
