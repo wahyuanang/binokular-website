@@ -25,11 +25,11 @@ export function InsightArticleCard({article, index, href}: ArticleCardProps) {
   const t = useTranslations('insight');
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-palette-grey-light bg-white p-3 shadow-sm">
-      <div className="relative aspect-[2.1/1] w-full shrink-0 overflow-hidden rounded-[15px] p-3" style={{backgroundImage: `linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),${cardGradients[index % cardGradients.length]}`, backgroundSize: '56px 56px,56px 56px,cover'}}>
+    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-palette-grey-light bg-white p-3 shadow-sm">
+      <Link href={href} aria-label={article.title} className="relative block aspect-[2.1/1] w-full shrink-0 overflow-hidden rounded-[15px] p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" style={{backgroundImage: `linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),${cardGradients[index % cardGradients.length]}`, backgroundSize: '56px 56px,56px 56px,cover'}}>
         <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-primary">{article.category}</span>
-        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-[#271a19]/85 px-3 py-1.5 text-[10px] font-medium text-white"><BarChart3 className="size-3" aria-hidden="true" />{article.mentions}</span>
-      </div>
+        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-[#271a19]/85 px-3 py-1.5 text-[10px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"><BarChart3 className="size-3" aria-hidden="true" />{article.mentions}</span>
+      </Link>
       <div className="flex flex-1 flex-col px-1 pt-4">
         <p className="text-xs text-content-subtle">{article.date}<span className="px-2">·</span>{article.readTime}</p>
         <h3 className="mt-3 font-heading text-lg font-semibold leading-6 text-palette-grey-normal"><Link href={href} className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{article.title}</Link></h3>
