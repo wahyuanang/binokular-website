@@ -390,6 +390,13 @@ html::-webkit-scrollbar {
   content: "";
 }
 
+.trial-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 7.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 7.5%) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
 .hero-grid::before {
   inset: 0;
   background-image:

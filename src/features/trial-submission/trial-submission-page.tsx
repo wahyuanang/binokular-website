@@ -9,7 +9,7 @@ export function TrialSubmissionPage({ locale }: { locale: string }) {
       <section className="relative isolate overflow-hidden bg-palette-grey-normal text-white before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_at_48%_100%,rgba(136,27,34,.48),transparent_52%)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[.075] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:84px_84px]"
+          className="trial-grid-pattern pointer-events-none absolute inset-0 -z-10"
         />
         <div className="mx-auto max-w-[1440px] px-5 pb-44 pt-16 text-center sm:px-8 sm:pt-20 lg:px-12 lg:pb-52 lg:pt-24">
           <span className="inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-blush sm:text-sm">
