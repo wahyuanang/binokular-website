@@ -6,6 +6,7 @@ import {routing} from '@/i18n/routing';
 import {siteConfig} from '@/config/site';
 import {Navbar} from '@/components/layout/navbar/navbar';
 import {Footer} from '@/components/layout/footer';
+import {PageTransitionLoader} from '@/components/layout/page-transition-loader';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -32,6 +33,7 @@ export default async function LocaleLayout({children, params}: LayoutProps<'/[lo
     <html lang={locale}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
+          <PageTransitionLoader />
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
