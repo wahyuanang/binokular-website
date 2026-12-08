@@ -14,7 +14,7 @@ export async function HeroSection() {
   return (
     <section id="home" className="hero-grid relative isolate overflow-hidden bg-surface-blush pb-0 pt-8 sm:pt-10">
       <Image
-        src="/images/home/background-hero-binokular.png"
+        src="/images/home/background-hero-binokular.webp"
         alt=""
         fill
         priority

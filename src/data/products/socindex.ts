@@ -3,7 +3,7 @@ import type {Product} from '@/types/product';
 export const socindex: Product = {
   slug: 'socindex',
   name: 'Socindex',
-  visual: '/images/products/binopremium-product.png',
+  visual: '/images/products/product-socindex.webp',
   heroGradient: 'linear-gradient(115deg,#ba242d,#5b171d)',
   content: {
     en: {

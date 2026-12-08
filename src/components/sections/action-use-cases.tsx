@@ -99,7 +99,7 @@ export function ActionUseCases({
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {item.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm text-muted-foreground"><Check className="size-5 shrink-0 rounded-full bg-primary p-1 text-white" aria-hidden="true" />{point}</li>)}
               </ul>
-              <Image src={item.image} alt={item.imageAlt} width={1902} height={827} className="mt-6 aspect-[2.3/1] w-full rounded-2xl object-cover" />
+              <Image src={item.image} alt={item.imageAlt} width={1902} height={827} quality={90} className="mt-6 aspect-[2.3/1] w-full rounded-2xl object-cover" />
             </motion.article>
           );
         })}

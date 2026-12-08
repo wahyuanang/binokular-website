@@ -3,7 +3,7 @@ import type {Product} from '@/types/product';
 export const jangkara: Product = {
   slug: 'jangkara',
   name: 'Jangkara',
-  visual: '/images/products/binopremium-product.png',
+  visual: '/images/products/product-jangkara.webp',
   heroGradient: 'linear-gradient(115deg,#679c98,#315d59)',
   content: {
     en: {

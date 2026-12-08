@@ -112,7 +112,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
           >
             {activeIndex === 0 ? (
               <Image
-                src="/images/home/socindex-logo.png"
+                src="/images/home/socindex-logo.webp"
                 alt="Socindex"
                 width={379}
                 height={100}

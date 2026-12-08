@@ -17,7 +17,7 @@ export async function ProductHero({ product, content }: ProductHeroProps) {
   return (
     <section className="hero-grid relative isolate overflow-hidden bg-surface-blush pb-10 pt-10 sm:pb-12 sm:pt-14">
       <Image
-        src="/images/home/background-hero-binokular.png"
+        src="/images/home/background-hero-binokular.webp"
         alt=""
         fill
         priority
@@ -58,30 +58,27 @@ export async function ProductHero({ product, content }: ProductHeroProps) {
           </div>
         </div>
 
-        <div
-          className="relative mx-auto mt-12 max-w-[1120px] overflow-hidden rounded-t-3xl bg-[#8f2028] px-4 pt-5 sm:mt-14 sm:px-8 sm:pt-8"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),${product.heroGradient}`,
-            backgroundSize: "68px 68px,68px 68px,cover",
-          }}
-        >
-          <div className="relative mx-auto max-w-[760px] overflow-hidden rounded-t-2xl shadow-[0_24px_60px_-24px_rgba(0,0,0,.55)]">
-            <Image
-              src={product.visual}
-              alt={t("heroImageAlt", { name: product.name })}
-              width={3264}
-              height={1792}
-              priority
-              className="block h-auto w-full"
-            />
-          </div>
-          <span className="absolute left-3 top-[42%] z-20 rounded-md bg-palette-grey-normal px-3 py-2 text-xs font-medium text-white shadow-lg sm:left-7">
-            {content.hero.alert}
-          </span>
-          <span className="absolute bottom-6 right-4 z-20 rounded-md bg-white px-3 py-2 text-xs font-semibold text-primary shadow-lg sm:bottom-8 sm:right-8">
-            {content.hero.exportLabel}
-          </span>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-b from-transparent via-white/75 to-white sm:h-40" aria-hidden="true" />
+        {/* Mirrors the Figma "Showcase" frame (1264×600): a brand panel inset 40px,
+            with the transparent composition (dashboard, cards, chips, bottom fade) on top. */}
+        <div className="relative mx-auto mt-12 w-full max-w-[1264px] sm:mt-14">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[3.165%] top-[6.667%] bottom-[6.667%] overflow-hidden rounded-t-[clamp(16px,2.2vw,28px)]"
+            style={{
+              backgroundImage: `linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),${product.heroGradient}`,
+              backgroundSize: "96px 96px,96px 96px,cover",
+            }}
+          />
+          <Image
+            src={product.visual}
+            alt={t("heroImageAlt", { name: product.name })}
+            width={2528}
+            height={1200}
+            quality={90}
+            priority
+            sizes="(min-width: 1512px) 1264px, 100vw"
+            className="relative block h-auto w-full"
+          />
         </div>
       </Container>
     </section>

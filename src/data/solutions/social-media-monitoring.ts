@@ -14,7 +14,7 @@ export const socialMediaMonitoring: Solution = {
       cardTitle: 'From Conversations to Campaign Insights',
       cardDescription: 'Socindex scans social content with NLP that reaches 83% accuracy on Bahasa Indonesia content. Advanced AI ensures speed, while human expertise keeps your data reliable.',
       products: [
-        {title: 'Socindex', href: '/product/socindex', description: 'Understand how audiences respond to your brand, with influencer mapping and a database that groups the key players in your industry.', label: 'Your gateway to social insights', image: '/images/products/binopremium-product.png', imageAlt: 'Socindex social media monitoring dashboard preview'},
+        {title: 'Socindex', href: '/product/socindex', description: 'Understand how audiences respond to your brand, with influencer mapping and a database that groups the key players in your industry.', label: 'Your gateway to social insights', image: '/images/products/solution-socindex.webp', imageAlt: 'Socindex social media monitoring dashboard preview'},
       ],
       bannerTitle: 'See How Social Media Conversations Could Impact Your Brand',
       bannerDescription: 'Track X (Twitter), Facebook, Instagram, LinkedIn, and more with audience insight, influencer mapping, and customizable reports. Try Socindex for free.',

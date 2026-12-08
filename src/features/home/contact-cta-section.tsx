@@ -19,8 +19,8 @@ export async function ContactCtaSection() {
             <Button asChild variant="white" className="mt-5 px-5 font-semibold"><Link href="/trial-submission">{t('join')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
           </div>
           <div className="relative mx-auto -mb-16 mt-8 flex h-[250px] w-full max-w-[400px] translate-y-5 items-end justify-center overflow-hidden sm:h-[290px] lg:mb-[-72px] lg:mt-0 lg:h-[290px] lg:translate-y-7">
-            <Image src="/images/home/phone-socindex.png" alt={t('phoneScreensAlt')} width={1040} height={2140} className="relative z-10 h-[255px] w-auto translate-x-7 rotate-[-7deg] rounded-[24px] object-cover shadow-2xl sm:h-[310px]" />
-            <Image src="/images/home/phone-newstensity.png" alt="" width={1040} height={2140} className="relative h-[225px] w-auto -translate-x-2 rotate-[8deg] rounded-[24px] object-cover shadow-2xl sm:h-[275px]" />
+            <Image src="/images/home/phone-socindex.webp" alt={t('phoneScreensAlt')} width={1040} height={2140} quality={90} className="relative z-10 h-[255px] w-auto translate-x-7 rotate-[-7deg] rounded-[24px] object-cover shadow-2xl sm:h-[310px]" />
+            <Image src="/images/home/phone-newstensity.webp" alt="" width={1040} height={2140} quality={90} className="relative h-[225px] w-auto -translate-x-2 rotate-[8deg] rounded-[24px] object-cover shadow-2xl sm:h-[275px]" />
           </div>
         </div>
       </Container>

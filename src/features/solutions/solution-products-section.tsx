@@ -66,18 +66,21 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                   ))}
                 </dl>
               </div>
-              <div className="relative mt-8 overflow-hidden rounded-3xl bg-linear-to-br from-[#a71920] to-[#a43a3e] p-4 sm:p-7">
-                <div className="absolute inset-0 opacity-20 [background:radial-gradient(#ffffff_1px,transparent_1px)] background-size-[22px_22px]" />
-                <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-                  <Image
-                    src={product.image}
-                    alt={product.imageAlt}
-                    width={1600}
-                    height={900}
-                    sizes="(max-width: 768px) 100vw, 1200px"
-                    className="h-auto w-full"
-                  />
-                </div>
+              {/* Mirrors the Figma "Product Visual" frame (1182 wide): red gradient with
+                  deco rings, and the product panel inset 48px / 32px, flush to the bottom. */}
+              <div className="@container relative mt-8 overflow-hidden rounded-3xl bg-[linear-gradient(90deg,#991b1b_51%,#9f3434_100%)] px-[4.06%] pt-[2.71%]">
+                <span aria-hidden="true" className="pointer-events-none absolute left-[90.52cqw] top-[-6.77cqw] size-[18.61cqw] rounded-full border-[1.5px] border-white/12" />
+                <span aria-hidden="true" className="pointer-events-none absolute left-[84.6cqw] top-[-12.69cqw] size-[30.46cqw] rounded-full border-[1.5px] border-white/12" />
+                <span aria-hidden="true" className="pointer-events-none absolute left-[78.68cqw] top-[-18.61cqw] size-[42.3cqw] rounded-full border-[1.5px] border-white/12" />
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  width={2172}
+                  height={930}
+                  quality={90}
+                  sizes="(min-width: 1512px) 1086px, 92vw"
+                  className="relative block h-auto w-full"
+                />
               </div>
             </article>
           ))}

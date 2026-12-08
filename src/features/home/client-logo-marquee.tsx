@@ -43,7 +43,7 @@ export function ClientLogoMarquee({clients, label}: {clients: readonly ClientLog
           <div className="client-logo-set" key={isClone ? 'clone' : 'logos'} aria-hidden={isClone}>
             {clients.map((client) => (
               <div key={client.name} className="client-logo-item">
-                <Image src={client.image} alt={isClone ? '' : client.name} width={160} height={64} className="h-10 w-full object-contain grayscale opacity-70 transition-opacity duration-300 hover:opacity-100" />
+                <Image src={client.image} alt={isClone ? '' : client.name} width={160} height={64} quality={90} className="h-10 w-full object-contain grayscale opacity-70 transition-opacity duration-300 hover:opacity-100" />
               </div>
             ))}
           </div>

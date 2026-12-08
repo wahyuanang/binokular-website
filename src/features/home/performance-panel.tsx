@@ -155,10 +155,11 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
           </h4>
           <div className="relative h-[195px] w-full overflow-hidden rounded-lg">
             <Image
-              src="/images/home/word-cloud.png"
+              src="/images/home/word-cloud.webp"
               alt=""
               width={1898}
               height={3756}
+              quality={90}
               className="absolute left-[-73.28%] top-[-651.19%] h-[792.78%] max-w-none w-[204.84%]"
             />
           </div>

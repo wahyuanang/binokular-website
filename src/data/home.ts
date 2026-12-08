@@ -3,7 +3,7 @@ export const homeUseCases = [
     number: '01',
     key: 'campaignManagers',
     points: ['aiLabeling', 'businessImpact', 'earlyWarning', 'expertRecommendations', 'independentReview'],
-    image: '/images/home/ai-dashboard.png',
+    image: '/images/home/ai-dashboard.webp',
   },
   {
     number: '02',
@@ -15,7 +15,7 @@ export const homeUseCases = [
     number: '03',
     key: 'digitalMarketers',
     points: ['campaignPerformance', 'bestChannel', 'audienceSegment', 'contentTiming'],
-    image: '/images/home/word-cloud.png',
+    image: '/images/home/word-cloud.webp',
   },
 ] as const;
 
@@ -35,18 +35,18 @@ export const homeSocialIcons = [
 ] as const;
 
 export const homePartners = [
-  {name: 'The Body Shop', image: '/images/logos/the-body-shop.png'},
-  {name: 'Pertamina', image: '/images/logos/pertamina.png'},
-  {name: 'Gojek', image: '/images/logos/gojek.png'},
-  {name: 'PT SMI', image: '/images/logos/pt-smi.png'},
-  {name: 'Toyota', image: '/images/logos/toyota.png'},
-  {name: 'XL Axiata', image: '/images/logos/xl-axiata.png'},
-  {name: 'ACSET', image: '/images/logos/acset.png'},
-  {name: 'Astra', image: '/images/logos/astra.png'},
-  {name: 'Angkasa Pura', image: '/images/logos/angkasa-pura.png'},
-  {name: 'Tiga Roda', image: '/images/logos/tigaroda.png'},
-  {name: 'PT Smelting', image: '/images/logos/pt-smelting.png'},
-  {name: 'Traveloka', image: '/images/logos/traveloka.png'},
+  {name: 'The Body Shop', image: '/images/logos/the-body-shop.webp'},
+  {name: 'Pertamina', image: '/images/logos/pertamina.webp'},
+  {name: 'Gojek', image: '/images/logos/gojek.webp'},
+  {name: 'PT SMI', image: '/images/logos/pt-smi.webp'},
+  {name: 'Toyota', image: '/images/logos/toyota.webp'},
+  {name: 'XL Axiata', image: '/images/logos/xl-axiata.webp'},
+  {name: 'ACSET', image: '/images/logos/acset.webp'},
+  {name: 'Astra', image: '/images/logos/astra.webp'},
+  {name: 'Angkasa Pura', image: '/images/logos/angkasa-pura.webp'},
+  {name: 'Tiga Roda', image: '/images/logos/tigaroda.webp'},
+  {name: 'PT Smelting', image: '/images/logos/pt-smelting.webp'},
+  {name: 'Traveloka', image: '/images/logos/traveloka.webp'},
 ] as const;
 
 export const homeTestimonialKeys = ['one', 'two', 'three'] as const;

@@ -3,7 +3,7 @@ import type {Product} from '@/types/product';
 export const newstensity: Product = {
   slug: 'newstensity',
   name: 'Newstensity',
-  visual: '/images/products/binopremium-product.png',
+  visual: '/images/products/product-newstensity.webp',
   heroGradient: 'linear-gradient(115deg,#2564bd,#143a75)',
   content: {
     en: {

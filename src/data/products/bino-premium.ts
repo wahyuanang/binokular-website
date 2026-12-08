@@ -28,7 +28,7 @@ const imageAlt = 'Bino Premium media monitoring dashboard';
 export const binoPremium: Product = {
   slug: 'bino-premium',
   name: 'Bino Premium',
-  visual: '/images/products/binopremium-product.png',
+  visual: '/images/products/product-bino-premium.webp',
   heroGradient: 'linear-gradient(115deg,#ba242d,#5b171d)',
   content: {
     en: {

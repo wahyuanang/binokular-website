@@ -118,16 +118,13 @@ export function PageTransitionLoader() {
           visible ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <div
+        {/* Only the logo's own four-arc ring turns; the lens in the middle stays still. */}
+        <BinokularMark
           key={cycle}
-          className="relative size-[100px] rounded-full border-[2.4px] border-[#e6eeff]"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute -inset-[2.4px] animate-[spin_1.8s_ease-in-out_infinite] rounded-full border-[2.4px] border-transparent border-t-primary motion-reduce:animate-none"
-          />
-          <BinokularMark className="absolute left-1/2 top-1/2 size-10 -translate-x-1/2 -translate-y-1/2 animate-pulse text-primary motion-reduce:animate-none" />
-        </div>
+          className="size-20 text-primary sm:size-24"
+          ringWidth={6}
+          ringClassName="animate-[spin_1.8s_ease-in-out_infinite] motion-reduce:animate-none"
+        />
         <span className="sr-only">{visible ? t("label") : ""}</span>
       </div>
       {/* Without JavaScript nothing would hide the loader, so never show it. */}

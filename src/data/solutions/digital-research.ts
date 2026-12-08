@@ -14,8 +14,8 @@ export const digitalResearch: Solution = {
       cardTitle: 'From Raw Data to In-Depth Reports',
       cardDescription: 'Jangkara combines news and social media data with qualitative industry analysis for more comprehensive reports.',
       products: [
-        {title: 'Jangkara', href: '/product/jangkara', description: 'Put news and social media data in context with expert-led industry, policy, and business impact analysis.', label: 'Insights beyond numbers', image: '/images/products/binopremium-product.png', imageAlt: 'Jangkara digital research dashboard preview'},
-        {title: 'Janasvara', href: '/product', description: 'A survey platform where people can share their opinions, take part in surveys, and earn money for their participation.', label: 'Share your voice, earn money', image: '/images/products/binopremium-product.png', imageAlt: 'Janasvara survey platform preview'},
+        {title: 'Jangkara', href: '/product/jangkara', description: 'Put news and social media data in context with expert-led industry, policy, and business impact analysis.', label: 'Insights beyond numbers', image: '/images/products/solution-jangkara.webp', imageAlt: 'Jangkara digital research dashboard preview'},
+        {title: 'Janasvara', href: '/product', description: 'A survey platform where people can share their opinions, take part in surveys, and earn money for their participation.', label: 'Share your voice, earn money', image: '/images/products/solution-jangkara.webp', imageAlt: 'Janasvara survey platform preview'},
       ],
       bannerTitle: 'Have a Business Question That Needs an Answer?',
       bannerDescription: 'Combine news and social media data with qualitative industry analysis from the Jangkara research team. Talk to us about regular reports, industry analysis, or crisis reports.',
