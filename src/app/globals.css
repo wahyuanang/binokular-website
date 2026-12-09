@@ -263,6 +263,13 @@ html::-webkit-scrollbar {
   }
 }
 
+@layer components {
+  /* Shared type size for pill badges, regardless of the local utility class. */
+  [class~="rounded-full"]:not([class*="size-"]) {
+    font-size: 14px !important;
+  }
+}
+
 .hero-grid {
   position: relative;
   isolation: isolate;

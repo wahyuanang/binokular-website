@@ -15,7 +15,7 @@ export function TrialSubmissionPage({ locale }: { locale: string }) {
           <span className="inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-blush sm:text-sm">
             {hero.eyebrow}
           </span>
-          <h1 className="mx-auto mt-7 max-w-6xl font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
+          <h1 className="mx-auto mt-7 max-w-6xl font-heading text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-5xl">
             {hero.title}
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/70">

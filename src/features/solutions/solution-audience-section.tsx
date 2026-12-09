@@ -23,7 +23,7 @@ export function SolutionAudienceSection({ content }: { content: SolutionContent 
             <h2 className="mt-4 max-w-sm text-4xl font-bold leading-tight tracking-tight text-brand-ink">
               {content.details.sections.audienceTitle}
             </h2>
-            <p className="mt-4 max-w-sm text-primary">
+            <p className="mt-4 max-w-sm text-lg leading-7 text-muted-foreground">
               {content.details.sections.audienceDescription}
             </p>
           </div>

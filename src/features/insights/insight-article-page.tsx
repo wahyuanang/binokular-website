@@ -37,8 +37,8 @@ export async function InsightArticlePage({locale}: {locale: string}) {
         <Container>
           <nav aria-label={t('breadcrumb')} className="mb-7 flex flex-wrap items-center gap-2 text-xs text-content-subtle sm:text-sm"><Link href="/insight" className="font-medium text-primary">Insight</Link><span>›</span><Link href="/insight" className="font-medium text-primary">{insightArticle.category}</Link><span>›</span><span className="line-clamp-1">{content.title}</span></nav>
           <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-primary px-3 py-1 text-xs text-primary">{insightArticle.category}</span><span className="rounded-full border border-palette-grey-light bg-white px-3 py-1 text-xs text-[#5f5c60]">{insightArticle.readTime}</span></div>
-          <h1 className="mt-6 max-w-5xl font-heading text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl lg:text-6xl">{content.title}</h1>
-          <p className="mt-5 max-w-4xl text-base leading-7 text-content sm:text-lg">{content.description}</p>
+          <h1 className="mt-6 max-w-5xl font-heading text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl lg:text-5xl">{content.title}</h1>
+          <p className="mt-5 max-w-4xl text-lg leading-7 text-content">{content.description}</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-5">
             <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-full bg-primary text-lg font-semibold text-white">B</span><div><p className="text-sm font-semibold text-content-strong">{insightArticle.author}</p><p className="mt-0.5 text-xs text-content-subtle">{content.published}</p></div></div>
             <div className="flex flex-wrap items-center gap-2"><InsightShareLinks title={content.title} /><InsightShareDialog title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /></div>

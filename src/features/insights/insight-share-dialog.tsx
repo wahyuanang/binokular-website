@@ -39,7 +39,7 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
       <DialogContent
         aria-describedby={undefined}
         overlayClassName="bg-palette-grey-normal/95"
-        className="max-h-[calc(100dvh-1.5rem)] max-w-[680px] gap-0 overflow-hidden rounded-[24px] border-0 bg-white p-4 text-palette-grey-normal shadow-2xl sm:rounded-[28px] sm:p-6 [&>button:last-child]:right-5 [&>button:last-child]:top-5 [&>button:last-child]:grid [&>button:last-child]:size-12 [&>button:last-child]:place-items-center [&>button:last-child]:rounded-full [&>button:last-child]:bg-surface-muted [&>button:last-child]:opacity-100 [&>button:last-child>svg]:size-5 sm:[&>button:last-child]:right-8 sm:[&>button:last-child]:top-8"
+        className="max-h-[calc(100dvh-1.5rem)] max-w-[560px] gap-0 overflow-hidden rounded-[24px] border-0 bg-white p-4 text-palette-grey-normal shadow-2xl sm:rounded-[28px] sm:p-6 [&>button:last-child]:right-5 [&>button:last-child]:top-5 [&>button:last-child]:grid [&>button:last-child]:size-12 [&>button:last-child]:place-items-center [&>button:last-child]:rounded-full [&>button:last-child]:bg-surface-muted [&>button:last-child]:opacity-100 [&>button:last-child>svg]:size-5 sm:[&>button:last-child]:right-8 sm:[&>button:last-child]:top-8"
       >
         <DialogHeader className="mb-4 pr-12 text-left sm:mb-5">
           <DialogTitle className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">{t('shareDialog.title')}</DialogTitle>

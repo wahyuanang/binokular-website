@@ -1,8 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
+import {
+  SentimentTrendChart,
+  SocialNetworkGraph,
+  TopicWordCloud,
+} from "./performance-visualizations";
 import {
   Select,
   SelectContent,
@@ -23,6 +27,7 @@ type PerformanceCopy = {
   newsChart: string;
   mediaChart: string;
   wordCloud: string;
+  networkChart: string;
   positive: string;
   neutral: string;
   negative: string;
@@ -100,70 +105,19 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl bg-surface-muted p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
-          <h4 className="mb-4 text-sm font-bold text-[#260b09]">
-            {isMedia ? copy.mediaChart : copy.newsChart} | {selectedTopic}
-          </h4>
-          <div className="flex items-center gap-3">
-            <div
-              className="flex h-[158px] flex-col justify-between text-[10px] text-content-subtle"
-              aria-hidden="true"
-            >
-              <span>100</span>
-              <span>20</span>
-              <span>10</span>
-              <span>0</span>
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex h-[140px] items-center border-b border-palette-grey-light bg-[linear-gradient(to_bottom,transparent_24%,#e7e7e7_24%,#e7e7e7_calc(24%+1px),transparent_calc(24%+1px),transparent_49%,#e7e7e7_49%,#e7e7e7_calc(49%+1px),transparent_calc(49%+1px),transparent_74%,#e7e7e7_74%,#e7e7e7_calc(74%+1px),transparent_calc(74%+1px))]">
-                <Image
-                  src="/images/elements/sentiment-chart.svg"
-                  alt=""
-                  width={314}
-                  height={88}
-                  className="h-[88px] w-[314px] shrink-0"
-                />
-              </div>
-              <div className="mt-2 flex justify-between text-[10px] text-content-subtle">
-                {["Nov-1", "Nov-2", "Nov-3", "Nov-4", "Nov-5", "Nov-6"].map(
-                  (day) => (
-                    <span key={day}>{day}</span>
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
-          <div className="mt-5 flex justify-center gap-4 text-[10px] font-medium text-[#260b09]">
-            <span className="flex items-center gap-1">
-              <i className="size-3 rounded-sm bg-[#3478c8]" />
-              {copy.positive}
-            </span>
-            <span className="flex items-center gap-1">
-              <i className="size-3 rounded-sm bg-content-faint" />
-              {copy.neutral}
-            </span>
-            <span className="flex items-center gap-1">
-              <i className="size-3 rounded-sm bg-primary" />
-              {copy.negative}
-            </span>
-          </div>
-        </div>
+        <SentimentTrendChart
+          title={`${isMedia ? copy.mediaChart : copy.newsChart} | ${selectedTopic}`}
+          topic={topic}
+          positiveLabel={copy.positive}
+          neutralLabel={copy.neutral}
+          negativeLabel={copy.negative}
+        />
 
-        <div className="rounded-2xl bg-white p-5 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)]">
-          <h4 className="mb-4 text-sm font-bold text-[#260b09]">
-            {copy.wordCloud}
-          </h4>
-          <div className="relative h-[195px] w-full overflow-hidden rounded-lg">
-            <Image
-              src="/images/home/word-cloud.webp"
-              alt=""
-              width={1898}
-              height={3756}
-              quality={90}
-              className="absolute left-[-73.28%] top-[-651.19%] h-[792.78%] max-w-none w-[204.84%]"
-            />
-          </div>
-        </div>
+        {isMedia ? (
+          <SocialNetworkGraph title={copy.networkChart} topic={topic} />
+        ) : (
+          <TopicWordCloud topic={topic} title={copy.wordCloud} />
+        )}
       </div>
 
       <div className="mt-4 flex gap-3 rounded-2xl bg-[#fff2f3] p-4 sm:p-5">

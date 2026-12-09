@@ -14,7 +14,7 @@ export function AboutDocumentationSection({content}: {content: AboutContent}) {
             <span className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">{content.documentationEyebrow}</span>
             <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{content.documentationTitle}</h2>
           </div>
-          <p className="max-w-xl text-base leading-7 text-content-muted md:justify-self-end">{content.documentationDescription}</p>
+          <p className="max-w-xl text-lg leading-7 text-content-muted md:justify-self-end">{content.documentationDescription}</p>
         </div>
 
         <div className="mt-9 grid h-[340px] grid-cols-2 gap-3 sm:h-[400px] sm:gap-4 lg:h-[440px] lg:gap-5">

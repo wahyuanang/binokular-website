@@ -19,7 +19,7 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
           <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
             {process.title}
           </h2>
-          <p className="mt-3 text-sm leading-6 text-[#6c6c6c] sm:text-base">{process.description}</p>
+          <p className="mt-3 text-lg leading-7 text-[#6c6c6c]">{process.description}</p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {process.steps.map((step, stepIndex) => {

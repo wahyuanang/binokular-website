@@ -17,7 +17,7 @@ export function SolutionsOverview({ content }: { content: SolutionsOverviewConte
         <header className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">{content.eyebrow}</p>
           <h1 className="text-4xl font-semibold tracking-tight text-brand-ink sm:text-5xl">{content.title}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{content.description}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 text-muted-foreground">{content.description}</p>
         </header>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {content.cards.map(({ title, description, href, icon }) => {

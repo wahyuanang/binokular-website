@@ -1,17 +1,59 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { homeFeatureData, homeSocialIcons as socialIcons } from "@/data/home";
+import { homeFeatureData, homeSocialIcons } from "@/data/home";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type FeatureCopy = { title: string; description: string };
 type FeatureCarouselProps = {
   copy: { moreInformation: string; slides: Record<string, FeatureCopy> };
 };
+
+function FeatureVisual({ featureKey, products }: { featureKey: string; products: readonly string[] }) {
+  // Same label as the caption under the slide dots.
+  const productName = products.join(" · ");
+  const reduceMotion = useReducedMotion();
+  const spin = { duration: 32, ease: "linear" as const, repeat: Infinity };
+  // Same geometry as the live site: 430px stage, rings at 12% / 25% inset, 56px icons sitting on the outer ring.
+  const locations = [
+    "left-0 top-1/2 -translate-x-1/2 -translate-y-1/2",
+    "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2",
+    "right-0 top-1/2 translate-x-1/2 -translate-y-1/2",
+    "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2",
+  ];
+
+  return (
+    <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-hidden="true">
+      <div className="absolute inset-[12%] rounded-full border border-[#f4d5d7]" />
+      <div className="absolute inset-[25%] rounded-full border border-[#f4d5d7] bg-[radial-gradient(circle,rgba(179,34,42,.18),rgba(179,34,42,.04)_60%,transparent_72%)]" />
+      <div className="relative z-10 flex h-16 min-w-36 items-center justify-center rounded-full bg-content-strong px-4 text-white shadow-lg">
+        {featureKey === "social" ? (
+          <Image src="/images/home/socindex-logo.webp" alt="Socindex" width={379} height={100} className="h-auto max-w-32" />
+        ) : (
+          <span className="whitespace-nowrap font-heading text-sm font-bold">{productName}</span>
+        )}
+      </div>
+      {/* Icons orbit the centre; each counter-rotates so the logo stays upright. */}
+      <motion.div className="absolute inset-[12%]" animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }} transition={spin}>
+        {homeSocialIcons.map((icon, index) => (
+          <motion.div
+            key={icon.name}
+            animate={reduceMotion ? { rotate: 0 } : { rotate: -360 }}
+            transition={spin}
+            className={`absolute z-10 grid size-14 place-items-center rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,.12)] ${locations[index]}`}
+          >
+            <Image src={icon.src} alt="" width={icon.width} height={icon.height} />
+            <span className="sr-only">{icon.name}</span>
+          </motion.div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
 
 export function FeatureCarousel({ copy }: FeatureCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -26,8 +68,8 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
   const formattedIndex = String(activeIndex + 1).padStart(2, "0");
 
   return (
-    <div className="grid gap-8 rounded-[28px] border border-white bg-white p-6 shadow-[0_4px_32px_rgba(84,84,84,.14)] sm:p-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-12 lg:p-12">
-      <motion.div layout transition={{layout: {duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}} className="flex h-full min-h-[330px] flex-col sm:min-h-[360px] lg:h-[430px] lg:min-h-0">
+    <div className="grid gap-8 rounded-[28px] border border-white bg-white p-6 shadow-[0_4px_32px_rgba(84,84,84,.14)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12">
+      <motion.div layout transition={{layout: {duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 0.36]}}} className="flex min-h-[300px] flex-col">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={feature.key}
@@ -38,7 +80,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
             className="flex-1"
           >
         <span className="inline-flex rounded-full bg-palette-red-light-hover px-3 py-1 text-xs font-bold text-primary">
-          {formattedIndex} / 04
+          {formattedIndex} / {String(homeFeatureData.length).padStart(2, "0")}
         </span>
         <h3 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
           {slideCopy.title}
@@ -47,14 +89,14 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
           {slideCopy.description}
         </p>
         <Button asChild size="md" className="mt-5 font-semibold">
-          <Link href="/solutions">
+          <Link href={feature.solutionHref}>
             {copy.moreInformation}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Button>
           </motion.div>
         </AnimatePresence>
-        <div className="mt-7 flex items-center justify-between gap-4 lg:mb-14">
+        <div className="mt-7 flex items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2" aria-hidden="true">
               {homeFeatureData.map((item, index) => (
@@ -65,7 +107,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               ))}
             </div>
             <p className="mt-2 text-sm font-semibold text-palette-grey-normal">
-              {feature.product}
+              {feature.products.join(" · ")}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -95,60 +137,14 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
           </div>
         </div>
       </motion.div>
-
-      <div
-        className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center"
-      >
-        <div className="absolute inset-[12%] rounded-full border border-[#f4d5d7]" />
-        <div className="absolute inset-[25%] rounded-full border border-[#f4d5d7] bg-[radial-gradient(circle,rgba(179,34,42,.18),rgba(179,34,42,.04)_60%,transparent_72%)]" />
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={feature.key}
-            initial={reduceMotion ? false : {opacity: 0, y: 10, scale: 0.94}}
-            animate={{opacity: 1, y: 0, scale: 1}}
-            exit={reduceMotion ? undefined : {opacity: 0, y: -8, scale: 0.96}}
-            transition={{duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1]}}
-            className="relative z-10 flex h-16 min-w-36 items-center justify-center rounded-full bg-content-strong px-4 text-white shadow-lg"
-          >
-            {activeIndex === 0 ? (
-              <Image
-                src="/images/home/socindex-logo.webp"
-                alt="Socindex"
-                width={379}
-                height={100}
-                className="h-auto max-w-32"
-              />
-            ) : (
-              <span className="font-heading text-sm font-bold">
-                {feature.product}
-              </span>
-            )}
-          </motion.div>
-        </AnimatePresence>
-        <motion.div
-          className="absolute inset-[12%]"
-          aria-hidden="true"
-          animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }}
-          transition={{ duration: 32, ease: "linear", repeat: Infinity }}
-        >
-          {socialIcons.map((icon, index) => (
-            <motion.div
-              key={icon.name}
-              animate={reduceMotion ? { rotate: 0 } : { rotate: -360 }}
-              transition={{ duration: 32, ease: "linear", repeat: Infinity }}
-              className={`absolute z-10 grid size-14 place-items-center rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,.12)] ${index === 0 ? "left-0 top-1/2 -translate-x-1/2 -translate-y-1/2" : index === 1 ? "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2" : index === 2 ? "right-0 top-1/2 translate-x-1/2 -translate-y-1/2" : "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2"}`}
-            >
-              <Image
-                src={icon.src}
-                alt=""
-                width={icon.width}
-                height={icon.height}
-              />
-              <span className="sr-only">{icon.name}</span>
-            </motion.div>
-          ))}
-        </motion.div>
+      <div className="lg:hidden">
+        <FeatureVisual featureKey={feature.key} products={feature.products} />
       </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={`${feature.key}-visual`} initial={reduceMotion ? false : {opacity: 0, scale: 0.97}} animate={{opacity: 1, scale: 1}} exit={reduceMotion ? undefined : {opacity: 0, scale: 0.97}} transition={{duration: reduceMotion ? 0 : 0.4}} className="hidden w-full lg:block">
+          <FeatureVisual featureKey={feature.key} products={feature.products} />
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

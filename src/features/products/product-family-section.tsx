@@ -34,7 +34,7 @@ export async function ProductFamilySection({ product, family, locale }: ProductF
             </h2>
           </div>
           {family.description && (
-            <p className="max-w-lg text-sm leading-6 text-content md:justify-self-end">{family.description}</p>
+            <p className="max-w-lg text-lg leading-7 text-content md:justify-self-end">{family.description}</p>
           )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

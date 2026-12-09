@@ -20,10 +20,9 @@ export const homeUseCases = [
 ] as const;
 
 export const homeFeatureData = [
-  {key: 'social', product: 'Socindex'},
-  {key: 'news', product: 'Newstensity'},
-  {key: 'research', product: 'Bino Premium'},
-  {key: 'crisis', product: 'Jangkara'},
+  {key: 'social', products: ['Socindex'], solutionHref: '/solutions/social-media-monitoring'},
+  {key: 'news', products: ['Newstensity', 'Bino Premium'], solutionHref: '/solutions/news-monitoring'},
+  {key: 'research', products: ['Jangkara', 'Jasvara'], solutionHref: '/solutions/digital-research'},
 ] as const;
 
 /** Platform icons shown on the Socindex slide of the feature carousel. */

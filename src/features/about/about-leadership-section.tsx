@@ -32,7 +32,7 @@ export function AboutLeadershipSection({content}: {content: AboutContent}) {
       <Container>
         <div className="grid gap-5 md:grid-cols-2 md:items-end">
           <div><span className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">{content.leadershipEyebrow}</span><h2 className="mt-5 max-w-xl font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{content.leadershipTitle}</h2></div>
-          <p className="max-w-xl text-base leading-7 text-content-muted md:justify-self-end">{content.leadershipDescription}</p>
+          <p className="max-w-xl text-lg leading-7 text-content-muted md:justify-self-end">{content.leadershipDescription}</p>
         </div>
 
         <div className="mt-9 grid gap-4 lg:grid-cols-[1.2fr_.8fr]" role="region" aria-roledescription="carousel" aria-label={content.leadershipTitle} onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} onFocusCapture={() => setIsPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsPaused(false); }}>

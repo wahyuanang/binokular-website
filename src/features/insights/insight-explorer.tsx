@@ -12,26 +12,22 @@ const ALL = 'all';
 type InsightExplorerProps = {
   articles: readonly InsightListingArticle[];
   detailHref: string;
-  query: string;
-  page: number;
-  onPageChange: (page: number) => void;
 };
 
-export function InsightExplorer({articles, detailHref, query, page, onPageChange}: InsightExplorerProps) {
+export function InsightExplorer({articles, detailHref}: InsightExplorerProps) {
   const t = useTranslations('insight');
   const [category, setCategory] = useState<string>(ALL);
   const [order, setOrder] = useState<'newest' | 'oldest'>('newest');
+  const [page, setPage] = useState(1);
   const categories = useMemo(() => [ALL, ...new Set(articles.map((article) => article.category))], [articles]);
   const filteredArticles = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
     return articles
       .filter((article) => category === ALL || article.category === category)
-      .filter((article) => !normalizedQuery || `${article.title} ${article.category} ${article.description}`.toLocaleLowerCase().includes(normalizedQuery))
       .toSorted((a, b) => {
         const difference = new Date(a.date).getTime() - new Date(b.date).getTime();
         return order === 'newest' ? -difference : difference;
       });
-  }, [articles, category, order, query]);
+  }, [articles, category, order]);
   const total = filteredArticles.length;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const visibleArticles = filteredArticles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -40,7 +36,7 @@ export function InsightExplorer({articles, detailHref, query, page, onPageChange
 
   function selectCategory(nextCategory: string) {
     setCategory(nextCategory);
-    onPageChange(1);
+    setPage(1);
   }
 
   return (
@@ -53,7 +49,7 @@ export function InsightExplorer({articles, detailHref, query, page, onPageChange
           </div>
           <label className="rounded-xl border border-palette-grey-light bg-white px-4 py-2 text-sm text-content-subtle">
             {t('sortBy')}
-            <select value={order} onChange={(event) => {setOrder(event.target.value as 'newest' | 'oldest'); onPageChange(1);}} className="ml-2 bg-transparent font-semibold text-content-strong outline-none">
+            <select value={order} onChange={(event) => {setOrder(event.target.value as 'newest' | 'oldest'); setPage(1);}} className="ml-2 bg-transparent font-semibold text-content-strong outline-none">
               <option value="newest">{t('latest')}</option>
               <option value="oldest">{t('oldest')}</option>
             </select>
@@ -82,9 +78,9 @@ export function InsightExplorer({articles, detailHref, query, page, onPageChange
           <span>{t('showing', {start, end, total})}</span>
           <Pagination>
             <PaginationContent>
-              <PaginationItem><PaginationPrevious href="#all-insights" onClick={(event) => {event.preventDefault(); onPageChange(Math.max(1, page - 1));}} disabled={page === 1} /></PaginationItem>
-              {Array.from({length: totalPages}, (_, index) => index + 1).map((pageNumber) => <PaginationItem key={pageNumber}><PaginationLink href="#all-insights" isActive={pageNumber === page} onClick={(event) => {event.preventDefault(); onPageChange(pageNumber);}}>{pageNumber}</PaginationLink></PaginationItem>)}
-              <PaginationItem><PaginationNext href="#all-insights" onClick={(event) => {event.preventDefault(); onPageChange(Math.min(totalPages, page + 1));}} disabled={page === totalPages} /></PaginationItem>
+              <PaginationItem><PaginationPrevious href="#all-insights" onClick={(event) => {event.preventDefault(); setPage(Math.max(1, page - 1));}} disabled={page === 1} /></PaginationItem>
+              {Array.from({length: totalPages}, (_, index) => index + 1).map((pageNumber) => <PaginationItem key={pageNumber}><PaginationLink href="#all-insights" isActive={pageNumber === page} onClick={(event) => {event.preventDefault(); setPage(pageNumber);}}>{pageNumber}</PaginationLink></PaginationItem>)}
+              <PaginationItem><PaginationNext href="#all-insights" onClick={(event) => {event.preventDefault(); setPage(Math.min(totalPages, page + 1));}} disabled={page === totalPages} /></PaginationItem>
             </PaginationContent>
           </Pagination>
         </div>

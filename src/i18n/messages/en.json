@@ -27,8 +27,11 @@
         "earlyWarning": "Early warning detected",
         "audienceInsight": "Audience insight updated",
         "sentimentShift": "Sentiment shift detected",
-        "mediaMonitoring": "Media coverage monitored"
+        "mediaMonitoring": "Media coverage monitored",
+        "competitorMention": "Competitor mentions tracked",
+        "reportReady": "Daily report is ready"
       },
+      "showcaseAlt": "Binokular, Newstensity, Socindex, Jangkara and Jasvara dashboards",
       "slides": {
         "1": {
           "name": "Binokular",
@@ -107,6 +110,7 @@
       "newsChart": "Sentiment trend",
       "socialChart": "Sentiment Trend Chart",
       "wordCloud": "Word Cloud",
+      "networkChart": "Social conversation network",
       "positive": "Positive",
       "neutral": "Neutral",
       "negative": "Negative",

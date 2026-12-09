@@ -18,7 +18,7 @@ export function ProductCtaSection({ cta }: ProductCtaSectionProps) {
         >
           <div>
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">{cta.title}</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/65">{cta.description}</p>
+            <p className="mx-auto mt-3 max-w-xl text-lg leading-7 text-white/65">{cta.description}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="md" className="rounded-lg font-semibold">

@@ -20,7 +20,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-lg">
           {description}
         </p>
       ) : null}

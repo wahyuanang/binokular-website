@@ -35,11 +35,11 @@ export function SolutionHero({ content }: { content: SolutionContent }) {
       ))}
       <Container className="relative z-10">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-[#982d23] sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-[#982d23] sm:text-5xl lg:text-5xl">
             {content.heroTitle}
           </h1>
           {content.description && (
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-muted-foreground">
               {content.description}
             </p>
           )}

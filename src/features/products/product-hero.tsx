@@ -30,10 +30,10 @@ export async function ProductHero({ product, content }: ProductHeroProps) {
           <span className="inline-flex rounded-full border border-[#ded9d9] bg-white/70 px-3 py-1.5 text-xs font-medium text-primary">
             {content.category}
           </span>
-          <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-heading sm:text-5xl lg:text-[64px]">
+          <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-heading sm:text-5xl lg:text-5xl">
             {product.name}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-content sm:text-base sm:leading-7">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 text-content">
             {content.description}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4 sm:gap-6">

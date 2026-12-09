@@ -30,7 +30,7 @@ export function SolutionProcessSection({ content }: { content: SolutionContent }
                 {content.cardTitle}
               </h3>
             </div>
-            <p className="max-w-xl text-sm leading-6 text-white/75">
+            <p className="max-w-xl text-lg leading-7 text-white/75">
               {content.cardDescription}
             </p>
           </div>

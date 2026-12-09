@@ -29,7 +29,7 @@ export function SolutionContactSection({
             <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
               {content.bannerTitle}
             </h2>
-            <p className="mt-4 max-w-xl leading-7 text-white/80">
+            <p className="mt-4 max-w-xl text-lg leading-7 text-white/80">
               {content.bannerDescription}
             </p>
             <Button asChild variant="outline-light" size="md" className="mt-6 h-auto border-white/60 py-3 font-semibold">

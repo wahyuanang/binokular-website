@@ -39,7 +39,7 @@ export async function ProductDifferenceSection({ difference }: ProductDifference
               </span>
             ))}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/60 sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-white/60">
             {difference.description}
           </p>
         </div>

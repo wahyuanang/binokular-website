@@ -15,7 +15,9 @@ export function SolutionSectionHeading({
       <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-brand-ink sm:text-4xl">
         {title}
       </h2>
-      <p className="mt-3 text-base leading-6 text-primary">{description}</p>
+      <p className="mt-3 text-lg leading-7 text-muted-foreground">
+        {description}
+      </p>
     </header>
   );
 }

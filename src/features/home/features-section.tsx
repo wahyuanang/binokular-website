@@ -10,7 +10,6 @@ export async function FeaturesSection() {
       social: {title: t('slides.social.title'), description: t('slides.social.description')},
       news: {title: t('slides.news.title'), description: t('slides.news.description')},
       research: {title: t('slides.research.title'), description: t('slides.research.description')},
-      crisis: {title: t('slides.crisis.title'), description: t('slides.crisis.description')},
     },
   };
 
@@ -20,7 +19,7 @@ export async function FeaturesSection() {
         <div className="mx-auto mb-10 max-w-4xl text-center">
           <p className="mx-auto w-fit rounded-full border border-[#d0d0d1] bg-white px-3 py-1.5 text-xs font-medium text-primary">{t('eyebrow')}</p>
           <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{t('title')}</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{t('description')}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-lg">{t('description')}</p>
         </div>
         <FeatureCarousel copy={copy} />
       </Container>

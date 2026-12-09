@@ -9,7 +9,7 @@ import {HeroVisual} from './hero-visual';
 export async function HeroSection() {
   const t = await getTranslations('home.hero');
   const titleSecond = t('titleSecond').split(' ');
-  const notificationItems = ['newsTrending', 'socialVolume', 'earlyWarning', 'audienceInsight', 'sentimentShift', 'mediaMonitoring'].map((key) => t(`notifications.${key}`));
+  const notificationItems = ['newsTrending', 'socialVolume', 'earlyWarning', 'audienceInsight', 'sentimentShift', 'mediaMonitoring', 'competitorMention', 'reportReady'].map((key) => t(`notifications.${key}`));
 
   return (
     <section id="home" className="hero-grid relative isolate overflow-hidden bg-surface-blush pb-0 pt-8 sm:pt-10">
@@ -29,14 +29,17 @@ export async function HeroSection() {
             {t('titleLead')} <span className="text-primary">{t('titleAccent')}</span>
             <br className="hidden sm:block" /> <span className="text-primary">{titleSecond.slice(0, 2).join(' ')}</span>{' '}{titleSecond.slice(2).join(' ')}
           </h1>
-          <p className="mx-auto mt-4 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-[27px]">{t('description')}</p>
+          <p className="mx-auto mt-4 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-lg sm:leading-[27px]">{t('description')}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild size="md" className="px-6 font-heading font-semibold"><Link href="/trial-submission">{t('primaryCta')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
             <Button asChild variant="outline-primary" size="md" className="px-6 font-heading font-semibold"><Link href="/product/bino-premium">{t('secondaryCta')}</Link></Button>
           </div>
         </div>
       </Container>
-      <HeroVisual items={notificationItems} />
+      <HeroVisual
+        items={notificationItems}
+        showcaseAlt={t('showcaseAlt')}
+      />
     </section>
   );
 }

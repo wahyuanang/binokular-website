@@ -37,7 +37,7 @@ export async function ProductFeaturesSection({ features }: ProductFeaturesSectio
               {features.title}
             </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-content md:justify-self-end">
+          <p className="max-w-lg text-lg leading-7 text-content md:justify-self-end">
             {features.description}
           </p>
         </div>

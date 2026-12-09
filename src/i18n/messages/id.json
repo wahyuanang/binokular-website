@@ -27,8 +27,11 @@
         "earlyWarning": "Peringatan dini terdeteksi",
         "audienceInsight": "Insight audiens diperbarui",
         "sentimentShift": "Perubahan sentimen terdeteksi",
-        "mediaMonitoring": "Pemberitaan media terpantau"
+        "mediaMonitoring": "Pemberitaan media terpantau",
+        "competitorMention": "Penyebutan kompetitor terpantau",
+        "reportReady": "Laporan harian siap"
       },
+      "showcaseAlt": "Dashboard Binokular, Newstensity, Socindex, Jangkara, dan Jasvara",
       "slides": {
         "1": {
           "name": "Binokular",
@@ -107,6 +110,7 @@
       "newsChart": "Tren sentimen",
       "socialChart": "Grafik Tren Sentimen Media Sosial",
       "wordCloud": "Topik percakapan yang sedang tren",
+      "networkChart": "Jaringan percakapan media sosial",
       "positive": "Positif",
       "neutral": "Netral",
       "negative": "Negatif",

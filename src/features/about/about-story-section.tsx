@@ -14,12 +14,12 @@ export function AboutStorySection({content}: {content: AboutContent}) {
           </div>
           <div>
             <p className="text-xl leading-7 text-content-strong sm:text-2xl sm:leading-8">{content.intro}</p>
-            <p className="mt-6 text-base leading-7 text-content">{content.history}</p>
+            <p className="mt-6 text-lg leading-7 text-content">{content.history}</p>
             <p className="mt-6 text-[10px] font-semibold uppercase tracking-wide text-content-faint">{content.started}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {content.historyStats.map((stat) => <div key={stat.value} className="rounded-[18px] bg-surface-muted px-5 py-5"><strong className="font-heading text-3xl font-semibold text-primary">{stat.value}</strong><p className="mt-1 text-xs leading-5 text-content-muted">{stat.label}</p></div>)}
             </div>
-            {content.storyParagraphs.map((paragraph) => <p key={paragraph} className="mt-7 text-base leading-7 text-content">{paragraph}</p>)}
+            {content.storyParagraphs.map((paragraph) => <p key={paragraph} className="mt-7 text-lg leading-7 text-content">{paragraph}</p>)}
             <p className="mt-7 flex items-center gap-3 text-sm font-semibold text-[#343135]"><span className="h-[2px] w-8 bg-primary" />{content.teamSignature}</p>
           </div>
         </div>

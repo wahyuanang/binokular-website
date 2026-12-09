@@ -42,7 +42,7 @@ export async function Footer() {
             <h2 className="mt-4 text-base font-semibold">
               PT. Binokular Media Utama
             </h2>
-            <p className="mt-3 max-w-sm text-sm leading-5 text-white/65">
+            <p className="mt-3 max-w-sm text-lg leading-5 text-white/65">
               {t("description")}
             </p>
           </div>
