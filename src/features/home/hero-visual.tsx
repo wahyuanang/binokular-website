@@ -30,9 +30,9 @@ export function HeroVisual({ items, showcaseAlt }: { items: readonly string[]; s
         {/* Red card is 458/556 of the showcase render height in Figma (Hero / Product Showcase). */}
         <div className="absolute inset-x-0 top-0 h-[82%] rounded-t-[28px] bg-[linear-gradient(180deg,#a91e26_0%,#b72d35_30%,rgba(195,87,92,.8)_59%,rgba(248,232,233,.58)_84%,transparent_100%)] sm:rounded-t-[42px]" />
         {/* The export includes window shadows: 14px of bleed on each side of the 1050px card. */}
-        <div className="relative z-[5] -ml-[1.333%] aspect-[3234/1669] w-[102.667%]">
+        <div className="relative z-5 -ml-[1.333%] aspect-3234/1671 w-[102.667%]">
           <Image
-            src="/images/home/hero-showcase.webp"
+            src="/images/home/hero-product-showcase.webp"
             alt={showcaseAlt}
             fill
             priority
@@ -43,7 +43,7 @@ export function HeroVisual({ items, showcaseAlt }: { items: readonly string[]; s
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[34%] bg-[linear-gradient(180deg,rgba(255,253,253,0)_0%,rgba(255,253,253,.92)_70%,#fffdfd_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-6 h-[34%] bg-[linear-gradient(180deg,rgba(255,253,253,0)_0%,rgba(255,253,253,.92)_70%,#fffdfd_100%)]" />
 
       <div className="sr-only">{items.join(", ")}</div>
       {positions.map((position, slot) => {
