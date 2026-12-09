@@ -1,6 +1,6 @@
 'use client';
 
-import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef } from "react";
 
 type ProductCoverageMarqueeProps = {
@@ -15,11 +15,9 @@ export function ProductCoverageMarquee({
   const coverageItems = [label, ...items];
   const x = useMotionValue("0%");
   const animation = useRef<ReturnType<typeof animate> | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  // Decorative marquee: intentionally ignores prefers-reduced-motion (slow, pausable on hover/focus).
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-
     animation.current = animate(x, ["0%", "-50%"], {
       duration: 34,
       ease: "linear",
@@ -28,7 +26,7 @@ export function ProductCoverageMarquee({
     });
 
     return () => animation.current?.stop();
-  }, [prefersReducedMotion, x]);
+  }, [x]);
 
   const pause = () => animation.current?.pause();
   const resume = () => animation.current?.play();
@@ -49,10 +47,10 @@ export function ProductCoverageMarquee({
       <span className="sr-only">{coverageItems.join(", ")}</span>
       <div className="product-coverage-window" aria-hidden="true">
         <motion.div
-          className={`product-coverage-track flex w-max items-center text-sm ${prefersReducedMotion ? "product-coverage-static" : ""}`}
+          className={`product-coverage-track flex w-max items-center text-sm`}
           style={{ x }}
         >
-          {[false, ...(!prefersReducedMotion ? [true] : [])].map((isClone) => (
+          {[false, true].map((isClone) => (
             <div className="product-coverage-set flex shrink-0 items-center gap-5" key={isClone ? "clone" : "items"}>
               {coverageItems.map((item, index) => (
                 <span

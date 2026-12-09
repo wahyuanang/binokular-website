@@ -1,21 +1,21 @@
+import type { ComponentType } from "react";
 import {
   Facebook,
   Instagram,
-  Linkedin,
   MapPin,
   Music2,
   Phone,
   ArrowRight,
-  type LucideIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "./container";
+import { ThreadsIcon } from "@/components/icons/threads-icon";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { Button } from "@/components/ui/button";
 import { offices, socialLinks, type SocialPlatform } from "@/data/company";
 
-const socialIcons: Record<SocialPlatform, LucideIcon> = {
-  linkedin: Linkedin,
+const socialIcons: Record<SocialPlatform, ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
+  threads: ThreadsIcon,
   instagram: Instagram,
   facebook: Facebook,
   tiktok: Music2,
@@ -45,6 +45,23 @@ export async function Footer() {
             <p className="mt-3 max-w-sm text-lg leading-5 text-white/65">
               {t("description")}
             </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {socialLinks.map(({ platform, label, href }) => {
+                const Icon = socialIcons[platform];
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/6 text-white transition-colors hover:bg-white/15"
+                  >
+                    <Icon className="size-4" aria-hidden={true} />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           {offices.map((office) => (
@@ -55,10 +72,10 @@ export async function Footer() {
               <h3 className="text-lg font-semibold">
                 {t(`${office.key}Office`)}
               </h3>
-              <div className="mt-4 flex items-start gap-4 text-sm leading-5 text-white/65">
-                <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white">
+              <div className="mt-4 flex items-start gap-3 text-sm leading-5 text-white/65">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-white">
                   <MapPin
-                    className="size-6 fill-white [&_circle]:fill-primary [&_circle]:stroke-primary"
+                    className="size-5 fill-white [&_circle]:fill-primary [&_circle]:stroke-primary"
                     aria-hidden="true"
                   />
                 </span>
@@ -66,10 +83,10 @@ export async function Footer() {
               </div>
               <a
                 href={office.phoneHref}
-                className="mt-3 flex w-fit items-center gap-4 text-sm text-white transition-colors hover:text-white"
+                className="mt-3 flex w-fit items-center gap-3 text-sm text-white transition-colors hover:text-white"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white">
-                  <Phone className="size-6 fill-current" aria-hidden="true" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-white">
+                  <Phone className="size-5 fill-current" aria-hidden="true" />
                 </span>{" "}
                 {office.phone}
               </a>
@@ -78,10 +95,10 @@ export async function Footer() {
                   href={office.whatsapp.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 flex items-center gap-4 text-sm text-white transition-colors hover:text-white"
+                  className="mt-3 flex items-center gap-3 text-sm text-white transition-colors hover:text-white"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-primary text-white">
-                    <WhatsAppIcon className="size-7" />
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-white">
+                    <WhatsAppIcon className="size-6" />
                   </span>
                   {office.whatsapp.label}
                 </a>
@@ -100,25 +117,8 @@ export async function Footer() {
             </address>
           ))}
         </div>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs text-white/55">
+        <div className="mt-10 border-t border-white/15 pt-5 text-center text-xs text-white/55">
           <p>{t("copyright", { year })}</p>
-          <div className="flex gap-2.5">
-            {socialLinks.map(({ platform, label, href }) => {
-              const Icon = socialIcons[platform];
-              return (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                target="_blank"
-                rel="noreferrer"
-                className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/6 text-white transition-colors hover:bg-white/15"
-              >
-                <Icon className="size-4" aria-hidden="true" />
-              </a>
-              );
-            })}
-          </div>
         </div>
       </Container>
     </footer>

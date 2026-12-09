@@ -123,7 +123,7 @@ export function PageTransitionLoader() {
           key={cycle}
           className="size-20 text-primary sm:size-24"
           ringWidth={6}
-          ringClassName="animate-[spin_1.8s_ease-in-out_infinite] motion-reduce:animate-none"
+          ringClassName="animate-[spin_1.8s_ease-in-out_infinite]"
         />
         <span className="sr-only">{visible ? t("label") : ""}</span>
       </div>

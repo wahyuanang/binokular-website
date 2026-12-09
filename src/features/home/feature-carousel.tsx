@@ -16,8 +16,9 @@ type FeatureCarouselProps = {
 function FeatureVisual({ featureKey, products }: { featureKey: string; products: readonly string[] }) {
   // Same label as the caption under the slide dots.
   const productName = products.join(" · ");
-  const reduceMotion = useReducedMotion();
-  const spin = { duration: 32, ease: "linear" as const, repeat: Infinity };
+  // The orbit below is a plain CSS animation on purpose. As a motion `animate` loop it froze at its end
+  // value (rotate 360deg) on the first slide after a refresh, because this visual is mounted inside
+  // <AnimatePresence initial={false}>, which skips the first animation. CSS also runs before hydration.
   // Same geometry as the live site: 430px stage, rings at 12% / 25% inset, 56px icons sitting on the outer ring.
   const locations = [
     "left-0 top-1/2 -translate-x-1/2 -translate-y-1/2",
@@ -38,19 +39,20 @@ function FeatureVisual({ featureKey, products }: { featureKey: string; products:
         )}
       </div>
       {/* Icons orbit the centre; each counter-rotates so the logo stays upright. */}
-      <motion.div className="absolute inset-[12%]" animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }} transition={spin}>
+      <div className="absolute inset-[12%] animate-[spin_32s_linear_infinite]">
         {homeSocialIcons.map((icon, index) => (
-          <motion.div
+          <div
             key={icon.name}
-            animate={reduceMotion ? { rotate: 0 } : { rotate: -360 }}
-            transition={spin}
             className={`absolute z-10 grid size-14 place-items-center rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,.12)] ${locations[index]}`}
           >
-            <Image src={icon.src} alt="" width={icon.width} height={icon.height} />
+            {/* The counter-turn sits on an inner box so it does not fight the centring transform of the outer one. */}
+            <div className="grid size-full animate-[spin_32s_linear_infinite_reverse] place-items-center">
+              <Image src={icon.src} alt="" width={icon.width} height={icon.height} />
+            </div>
             <span className="sr-only">{icon.name}</span>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -59,10 +61,9 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
   useEffect(() => {
-    if (reduceMotion) return;
     const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % homeFeatureData.length), 6500);
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, []);
   const feature = homeFeatureData[activeIndex];
   const slideCopy = copy.slides[feature.key];
   const formattedIndex = String(activeIndex + 1).padStart(2, "0");
@@ -73,10 +74,10 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={feature.key}
-            initial={reduceMotion ? false : {opacity: 0, x: 24}}
+            initial={reduceMotion ? {opacity: 0} : {opacity: 0, x: 24}}
             animate={{opacity: 1, x: 0}}
-            exit={reduceMotion ? undefined : {opacity: 0, x: -18}}
-            transition={{duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}
+            exit={reduceMotion ? {opacity: 0} : {opacity: 0, x: -18}}
+            transition={{duration: reduceMotion ? 0.25 : 0.55, ease: [0.22, 1, 0.36, 1]}}
             className="flex-1"
           >
         <span className="inline-flex rounded-full bg-palette-red-light-hover px-3 py-1 text-xs font-bold text-primary">
@@ -141,7 +142,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
         <FeatureVisual featureKey={feature.key} products={feature.products} />
       </div>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={`${feature.key}-visual`} initial={reduceMotion ? false : {opacity: 0, scale: 0.97}} animate={{opacity: 1, scale: 1}} exit={reduceMotion ? undefined : {opacity: 0, scale: 0.97}} transition={{duration: reduceMotion ? 0 : 0.4}} className="hidden w-full lg:block">
+        <motion.div key={`${feature.key}-visual`} initial={reduceMotion ? {opacity: 0} : {opacity: 0, scale: 0.97}} animate={{opacity: 1, scale: 1}} exit={reduceMotion ? {opacity: 0} : {opacity: 0, scale: 0.97}} transition={{duration: reduceMotion ? 0.25 : 0.4}} className="hidden w-full lg:block">
           <FeatureVisual featureKey={feature.key} products={feature.products} />
         </motion.div>
       </AnimatePresence>

@@ -1,4 +1,4 @@
-import {ArrowRight, BarChart3} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {Container} from '@/components/layout/container';
@@ -24,7 +24,6 @@ export async function InsightsSection() {
           {homeInsightArticles.map((article, index) => <article key={article.key} className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-palette-grey-light bg-white p-[10px]">
             <Link href="/insight" aria-label={t(`article.${article.key}.title`)} className="relative block aspect-[2.3/1] w-full shrink-0 rounded-[14px] p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" style={{backgroundImage: `linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(140deg,${index === 0 ? '#cf665b,#784943' : index === 1 ? '#ce685d,#78504c' : '#d0796b,#74504c'})`, backgroundSize: '56px 56px,56px 56px,cover', backgroundPosition: 'top left,top left,center'}}>
               <span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold text-primary">{t(`article.${article.key}.category`)}</span>
-              <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-[#271a19]/85 px-3 py-1.5 text-[10px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"><BarChart3 className="size-3" aria-hidden="true" />{t(`article.${article.key}.mentions`)}</span>
             </Link>
             <div className="flex flex-1 flex-col px-2 pt-4">
               <p className="text-xs text-content-subtle">{t(`article.${article.key}.date`)} <span className="px-1">|</span>{t(`article.${article.key}.readTime`)}</p>

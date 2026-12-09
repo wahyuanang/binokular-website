@@ -155,7 +155,7 @@ export function TrialRequestForm({content}: {content: TrialFormContent}) {
           </p>
         </div>
       </form>
-      {submitted ? <TrialSuccessMessage content={content.success} /> : null}
+      {submitted ? <TrialSuccessMessage content={content.success} onClose={() => setSubmitted(false)} /> : null}
     </>
   );
 }

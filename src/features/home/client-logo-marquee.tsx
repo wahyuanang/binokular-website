@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import {animate, motion, useMotionValue, useReducedMotion} from 'motion/react';
+import {animate, motion, useMotionValue} from 'motion/react';
 import {useEffect, useRef} from 'react';
 
 type ClientLogo = {name: string; image: string};
@@ -9,10 +9,10 @@ type ClientLogo = {name: string; image: string};
 export function ClientLogoMarquee({clients, label}: {clients: readonly ClientLogo[]; label: string}) {
   const x = useMotionValue('0%');
   const animation = useRef<ReturnType<typeof animate> | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  // Decorative marquee: intentionally ignores prefers-reduced-motion (it is slow, and
+  // hover/focus pauses it). Disabling it made the page look broken on some laptops.
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
     animation.current = animate(x, ['0%', '-50%'], {
       duration: 36,
       ease: 'linear',
@@ -20,7 +20,7 @@ export function ClientLogoMarquee({clients, label}: {clients: readonly ClientLog
       repeatType: 'loop',
     });
     return () => animation.current?.stop();
-  }, [prefersReducedMotion, x]);
+  }, [x]);
 
   const pause = () => animation.current?.pause();
   const resume = () => animation.current?.play();
@@ -39,7 +39,7 @@ export function ClientLogoMarquee({clients, label}: {clients: readonly ClientLog
       }}
     >
       <motion.div className="client-logo-track" style={{x}}>
-        {[false, ...(!prefersReducedMotion ? [true] : [])].map((isClone) => (
+        {[false, true].map((isClone) => (
           <div className="client-logo-set" key={isClone ? 'clone' : 'logos'} aria-hidden={isClone}>
             {clients.map((client) => (
               <div key={client.name} className="client-logo-item">

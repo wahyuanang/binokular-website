@@ -49,8 +49,14 @@ export async function InsightArticlePage({locale}: {locale: string}) {
 
       <section className="pb-16 pt-5 sm:pb-20 sm:pt-8">
         <Container>
+          {/* Phones and tablets: a share bar that stays under the navbar while the article scrolls. */}
+          <div className="sticky top-[73px] z-20 -mx-4 mb-6 flex items-center gap-3 overflow-x-auto border-b border-palette-grey-light bg-white/90 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+            <p className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p>
+            <InsightShareLinks title={content.title} />
+          </div>
           <div className="grid gap-8 lg:grid-cols-[64px_minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[72px_minmax(0,1fr)_350px]">
-            <aside className="hidden lg:block"><p className="mb-3 text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p><div className="sticky top-24 flex flex-col gap-2"><InsightShareLinks title={content.title} vertical /></div></aside>
+            {/* Desktop: the label and the buttons float together beside the article. */}
+            <aside className="hidden lg:block"><div className="sticky top-28 flex flex-col items-center"><p className="mb-3 text-center text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p><InsightShareLinks title={content.title} vertical /></div></aside>
             <article className="min-w-0">
               <p className="text-lg leading-8 text-content-strong sm:text-xl sm:leading-8">{content.lead}</p>
               <div className="mt-7 grid gap-3 sm:grid-cols-3">{content.stats.map((stat) => <div key={stat.label} className="rounded-[20px] bg-surface-muted px-5 py-5"><strong className="font-heading text-3xl font-semibold text-primary">{stat.value}</strong><p className="mt-1 text-xs text-content-muted">{stat.label}</p></div>)}</div>

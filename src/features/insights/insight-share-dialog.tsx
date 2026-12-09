@@ -1,6 +1,7 @@
 ﻿'use client';
 
-import {Facebook, Link2, Linkedin, Mail, Share2, X} from 'lucide-react';
+import {Facebook, Link2, Mail, Share2, X} from 'lucide-react';
+import {ThreadsIcon} from '@/components/icons/threads-icon';
 import {useTranslations} from 'next-intl';
 import {Button} from '@/components/ui/button';
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
@@ -18,7 +19,7 @@ type InsightShareDialogProps = {
 
 const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
   {name: 'WhatsApp', icon: <WhatsAppIcon className="size-4" />},
-  {name: 'LinkedIn', icon: <Linkedin className="size-4" />},
+  {name: 'Threads', icon: <ThreadsIcon className="size-4" />},
   {name: 'X', icon: <X className="size-4" />},
   {name: 'Facebook', icon: <Facebook className="size-4 fill-current" />},
   {name: 'Email', icon: <Mail className="size-4" />},
@@ -39,7 +40,7 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
       <DialogContent
         aria-describedby={undefined}
         overlayClassName="bg-palette-grey-normal/95"
-        className="max-h-[calc(100dvh-1.5rem)] max-w-[560px] gap-0 overflow-hidden rounded-[24px] border-0 bg-white p-4 text-palette-grey-normal shadow-2xl sm:rounded-[28px] sm:p-6 [&>button:last-child]:right-5 [&>button:last-child]:top-5 [&>button:last-child]:grid [&>button:last-child]:size-12 [&>button:last-child]:place-items-center [&>button:last-child]:rounded-full [&>button:last-child]:bg-surface-muted [&>button:last-child]:opacity-100 [&>button:last-child>svg]:size-5 sm:[&>button:last-child]:right-8 sm:[&>button:last-child]:top-8"
+        className="max-h-[calc(100dvh-1.5rem)] max-w-[560px] grid-cols-[minmax(0,1fr)] gap-0 overflow-y-auto overflow-x-hidden rounded-[24px] border-0 bg-white p-4 text-palette-grey-normal shadow-2xl sm:rounded-[28px] sm:p-6 [&>button:last-child]:right-5 [&>button:last-child]:top-5 [&>button:last-child]:grid [&>button:last-child]:size-12 [&>button:last-child]:place-items-center [&>button:last-child]:rounded-full [&>button:last-child]:bg-surface-muted [&>button:last-child]:opacity-100 [&>button:last-child>svg]:size-5 sm:[&>button:last-child]:right-8 sm:[&>button:last-child]:top-8"
       >
         <DialogHeader className="mb-4 pr-12 text-left sm:mb-5">
           <DialogTitle className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">{t('shareDialog.title')}</DialogTitle>
@@ -56,7 +57,7 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
             <h3 className="relative mt-2 line-clamp-2 max-w-[58%] font-heading text-base font-semibold leading-tight sm:max-w-[62%] sm:text-2xl">{title}</h3>
             <p className="relative mt-2 text-[9px] text-white/65">binokular.net/insight <span className="px-1">·</span> {insightArticle.date}</p>
 
-            <div className="absolute right-3 top-[18%] z-10 w-[36%] rounded-xl bg-white p-2.5 text-content-strong shadow-lg sm:right-6 sm:w-[32%] sm:p-3">
+            <div className="absolute right-3 top-1/2 z-10 w-[38%] -translate-y-1/2 rounded-xl bg-white p-2.5 text-content-strong shadow-lg sm:right-6 sm:w-[32%] sm:p-3">
               <p className="text-[9px] font-semibold sm:text-xs">{t('shareDialog.publicSentiment')}</p>
               <div className="mt-2 space-y-1.5">
                 {insightArticle.sentiment.map(({key, value, color}) => (
@@ -68,11 +69,6 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
                 ))}
               </div>
             </div>
-            <div className="absolute bottom-[12%] right-[6%] z-10 rounded-xl bg-white px-3 py-2 text-content-strong shadow-lg sm:right-[7%] sm:px-4 sm:py-2.5">
-              <p className="text-[8px] text-[#858388] sm:text-[9px]">{t('totalMentions')}</p>
-              <strong className="mt-0.5 block text-base leading-none sm:text-xl">{insightArticle.mentions}</strong>
-              <span className="mt-1 block text-[8px] font-semibold text-primary sm:text-[9px]">{t('vsLastWeek', {growth: insightArticle.growth})}</span>
-            </div>
           </div>
           <div className="border-t-[3px] border-primary bg-surface-muted px-4 py-3 sm:px-5 sm:py-4">
             <p className="text-[9px] font-medium uppercase tracking-wide text-content-subtle">BINOKULAR.NET</p>
@@ -82,9 +78,9 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
         </div>
 
         <p className="mt-4 text-sm text-content">{t('shareDialog.shareTo')}</p>
-        <div className="mt-2 grid grid-cols-5 gap-2">
+        <div className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
           {networks.map(({name, icon}) => (
-            <button key={name} type="button" onClick={() => openShareWindow(name, title)} className="group flex min-w-0 flex-col items-center gap-1 text-[10px] text-[#373539]">
+            <button key={name} type="button" onClick={() => openShareWindow(name, title)} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-lg py-1 text-[10px] text-[#373539] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-xs">
               <span className="grid size-9 place-items-center rounded-full bg-primary text-white transition-colors group-hover:bg-primary-hover sm:size-10">{icon}</span>
               <span>{name}</span>
             </button>

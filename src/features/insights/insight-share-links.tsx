@@ -1,6 +1,7 @@
 'use client';
 
-import {Facebook, Link2, Linkedin, X} from 'lucide-react';
+import {Facebook, Link2, X} from 'lucide-react';
+import {ThreadsIcon} from '@/components/icons/threads-icon';
 import {useTranslations} from 'next-intl';
 import {WhatsAppIcon} from '@/components/icons/whatsapp-icon';
 import {useCopyToClipboard} from '@/hooks/use-copy-to-clipboard';
@@ -8,7 +9,7 @@ import {openShareWindow, type ShareNetwork} from './insight-share-url';
 
 const networks: ReadonlyArray<{name: Exclude<ShareNetwork, 'Email'>; icon: React.ReactNode}> = [
   {name: 'WhatsApp', icon: <WhatsAppIcon className="size-4" />},
-  {name: 'LinkedIn', icon: <Linkedin className="size-4" aria-hidden="true" />},
+  {name: 'Threads', icon: <ThreadsIcon className="size-4" />},
   {name: 'X', icon: <X className="size-4" aria-hidden="true" />},
   {name: 'Facebook', icon: <Facebook className="size-4 fill-current" aria-hidden="true" />},
 ];

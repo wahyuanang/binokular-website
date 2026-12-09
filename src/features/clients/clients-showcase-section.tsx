@@ -22,22 +22,22 @@ export function ClientsShowcaseSection({content}: {content: ClientPageContent}) 
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(179,34,42,.11),transparent_55%)]" />
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-50" style={{backgroundImage: 'linear-gradient(rgba(179,34,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(179,34,42,.06) 1px,transparent 1px)', backgroundSize: '72px 72px'}} />
       <Container>
-        <header className="mx-auto max-w-4xl text-center">
+        <header className="text-center">
           <span className="inline-flex rounded-full border border-[#d9d5d6] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">{content.heroEyebrow}</span>
           <h1 className="mx-auto mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight tracking-tight text-heading sm:text-5xl">{content.heroTitle}</h1>
           <p className="mx-auto mt-3 max-w-3xl text-base leading-7 text-content sm:text-lg">{content.heroDescription}</p>
         </header>
 
-        <div className="mx-auto mt-7 grid max-w-6xl grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
+        <div className="mt-7 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
           {clientLogos.map((client) => (
             <div key={client.name} className="flex h-16 items-center justify-center rounded-xl border border-palette-grey-light bg-white/85 px-3 py-2.5 sm:h-[72px] sm:px-4">
               <Image src={client.image} alt={client.name} width={160} height={64} className="max-h-9 w-full object-contain grayscale opacity-70 transition-opacity hover:opacity-100" />
             </div>
           ))}
         </div>
-        <p className="mx-auto mt-3 max-w-6xl text-center text-xs text-content-faint sm:text-left">{content.moreClients}</p>
+        <p className="mt-3 text-center text-xs text-content-faint sm:text-left">{content.moreClients}</p>
 
-        <div className="mx-auto mt-9 max-w-6xl border-t border-palette-grey-light pt-8 sm:mt-10 sm:pt-9">
+        <div className="mt-9 border-t border-palette-grey-light pt-8 sm:mt-10 sm:pt-9">
           <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
             <div>
               <span className="inline-flex rounded-full border border-primary/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">{content.industriesEyebrow}</span>

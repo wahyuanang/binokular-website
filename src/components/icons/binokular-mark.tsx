@@ -32,9 +32,8 @@ export function BinokularMark({ ringClassName, ringWidth = 9, ...props }: Binoku
         style={{ transformBox: 'view-box', transformOrigin: '50% 50%' }}
       />
       <circle cx="50" cy="50" r="31" fill="currentColor" />
-      {/* Lens glare. */}
-      <ellipse cx="50" cy="36" rx="20" ry="11.5" fill="#fff" />
-      <ellipse cx="50" cy="39.5" rx="15.5" ry="7.5" fill="currentColor" />
+      {/* Lens glare: one solid white oval near the top of the disc, with a thin red edge above it. */}
+      <ellipse cx="50" cy="32" rx="19.5" ry="10.5" fill="#fff" />
     </svg>
   );
 }

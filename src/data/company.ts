@@ -28,10 +28,10 @@ export const offices: readonly Office[] = [
   },
 ];
 
-export type SocialPlatform = 'linkedin' | 'instagram' | 'facebook' | 'tiktok';
+export type SocialPlatform = 'threads' | 'instagram' | 'facebook' | 'tiktok';
 
 export const socialLinks: readonly {platform: SocialPlatform; label: string; href: string}[] = [
-  {platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/'},
+  {platform: 'threads', label: 'Threads', href: 'https://www.threads.net/'},
   {platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/'},
   {platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/'},
   {platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/'},

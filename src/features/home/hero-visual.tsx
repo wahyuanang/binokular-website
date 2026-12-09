@@ -19,10 +19,12 @@ export function HeroVisual({ items, showcaseAlt }: { items: readonly string[]; s
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reduceMotion || items.length < 2) return;
+    // Decorative rotation: keep running even when the OS asks for reduced motion
+    // (only the slide offsets below are removed in that case).
+    if (items.length < 2) return;
     const timer = window.setInterval(() => setOffset((current) => (current + 1) % items.length), 2400);
     return () => window.clearInterval(timer);
-  }, [items.length, reduceMotion]);
+  }, [items.length]);
 
   return (
     <div className="hero-visual-stage relative mx-auto mt-8 w-full sm:mt-9">
@@ -54,10 +56,10 @@ export function HeroVisual({ items, showcaseAlt }: { items: readonly string[]; s
             <motion.span
               key={`${slot}-${index}`}
               aria-hidden="true"
-              initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.96 }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -24, scale: 0.96 }}
-              transition={{ duration: reduceMotion ? 0 : 0.42, ease: "easeOut" }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -24, scale: 0.96 }}
+              transition={{ duration: reduceMotion ? 0.25 : 0.42, ease: "easeOut" }}
               style={position}
               className={`absolute z-10 hidden h-9 w-[min(48%,240px)] items-center justify-center gap-2.5 overflow-hidden rounded-full border border-white/90 bg-white px-4 text-sm font-medium text-[#211d1f] shadow-[0_6px_18px_rgba(52,21,23,.1)] sm:w-[270px] lg:inline-flex`}
             >
