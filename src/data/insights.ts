@@ -133,7 +133,7 @@ export const insightListingContent = {
     titleLines: ['Beyond the headlines,', 'into the data'],
     description: 'Data-driven analysis from the Binokular team on the issues, brands, and public figures shaping Indonesia’s news and social media.',
     featured: {title: 'Featured analysis', updated: 'Updated Nov 28, 2026 · New analysis every Friday'},
-    mostRead: {eyebrow: 'Trending now', title: 'Most read this week', period: 'Based on readership · Nov 21–28, 2026', seeAll: 'See all trending'},
+    mostRead: {eyebrow: 'Trending now', title: 'Most read this week', period: 'Based on readership · Nov 21–28, 2026', seeAll: 'See all articles'},
     cta: {title: 'Turn today’s conversation into your next decision', description: 'Track the issues behind these analyses for your own brand, with the team that wrote them.'},
   },
   id: {
@@ -142,7 +142,7 @@ export const insightListingContent = {
     titleLines: ['Lebih dari sekadar berita,', 'menuju data'],
     description: 'Analisis berbasis data dari tim Binokular tentang isu, brand, dan tokoh publik yang membentuk percakapan di Indonesia.',
     featured: {title: 'Analisis pilihan', updated: 'Diperbarui 28 Nov 2026 · Analisis baru setiap Jumat'},
-    mostRead: {eyebrow: 'Sedang tren', title: 'Paling banyak dibaca pekan ini', period: 'Berdasarkan pembaca · 21–28 Nov 2026', seeAll: 'Lihat semua tren'},
+    mostRead: {eyebrow: 'Sedang tren', title: 'Paling banyak dibaca pekan ini', period: 'Berdasarkan pembaca · 21–28 Nov 2026', seeAll: 'Lihat semua artikel'},
     cta: {title: 'Ubah percakapan hari ini menjadi langkah Anda berikutnya', description: 'Pantau isu di balik analisis ini untuk brand Anda, bersama tim yang menyusunnya.'},
   },
 } as const;
