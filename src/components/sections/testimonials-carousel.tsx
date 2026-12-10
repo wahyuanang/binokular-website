@@ -6,6 +6,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 type Testimonial = { quote: string; name: string };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const AUTO_ADVANCE_MS = 8500;
+const TRANSITION_DURATION = 0.8;
 
 export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -14,9 +16,9 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
   useEffect(() => {
     // Auto-advance is decorative, so it keeps running under reduced motion (the slide offsets are removed below).
     if (items.length < 2) return;
-    const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % items.length), 6500);
+    const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % items.length), AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex, items.length]);
+  }, [items.length]);
 
   const featured = items[activeIndex];
   const supporting = items.filter((_, index) => index !== activeIndex);
@@ -29,10 +31,10 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.article
               key={featured.name}
-              initial={{ opacity: 0, x: reduceMotion ? 0 : 20 }}
+              initial={{ opacity: 0, x: reduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: reduceMotion ? 0 : -20 }}
-              transition={{ duration: 0.45, ease: EASE }}
+              exit={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
+              transition={{ duration: TRANSITION_DURATION, ease: EASE }}
               className="flex h-full min-h-[250px] flex-col rounded-[18px] bg-primary px-6 py-7 text-white sm:px-7 sm:py-8 lg:min-h-0 lg:pt-[76px]"
             >
               <div className="flex-1">
@@ -53,11 +55,11 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
                 type="button"
                 onClick={() => setActiveIndex(items.indexOf(item))}
                 aria-label={`Feature testimonial from ${item.name}`}
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
+                exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
                 whileHover={reduceMotion ? undefined : { y: -2 }}
-                transition={{ duration: 0.45, ease: EASE, layout: { duration: 0.45, ease: EASE } }}
+                transition={{ duration: TRANSITION_DURATION, ease: EASE, layout: { duration: TRANSITION_DURATION, ease: EASE } }}
                 className="flex min-h-[128px] cursor-pointer flex-col justify-center rounded-[18px] border border-[#bdc1c9] bg-transparent px-4 py-4 text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 lg:min-h-0"
               >
                 <span className="text-xs leading-[1.45] text-palette-grey-normal sm:text-sm">{item.quote}</span>

@@ -20,8 +20,8 @@ export const homeUseCases = [
 ] as const;
 
 export const homeFeatureData = [
-  {key: 'social', products: ['Socindex'], solutionHref: '/solutions/social-media-monitoring'},
   {key: 'news', products: ['Newstensity', 'Bino Premium'], solutionHref: '/solutions/news-monitoring'},
+  {key: 'social', products: ['Socindex'], solutionHref: '/solutions/social-media-monitoring'},
   {key: 'research', products: ['Jangkara', 'Jasvara'], solutionHref: '/solutions/digital-research'},
 ] as const;
 

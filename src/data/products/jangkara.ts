@@ -11,7 +11,6 @@ export const jangkara: Product = {
       description: 'The story behind the data, told by experts. Research reports built on carefully verified data and expert industry analysis.',
       coverage: ['Weekly Reports', 'Monthly Reports', 'Annual Reports', 'Industry Spotlight', 'Trending Issues', 'Custom Research'],
       hero: {cta: 'Consult Our Team', alert: 'Trending Issue', exportLabel: 'Create Report'},
-      tickerLabel: 'RESEARCH OUTPUT',
       difference: {
         headline: [{text: 'Numbers meet', accent: 'narratives.'}],
         description: 'Most platforms offer either numbers or commentary. Jangkara brings both together: verified data, interpreted by researchers who know your industry.',

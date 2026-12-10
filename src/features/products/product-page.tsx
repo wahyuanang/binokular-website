@@ -1,4 +1,3 @@
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { getProductContent } from "@/data/products";
 import type { Product } from "@/types/product";
 import { ProductAudienceSection } from "./product-audience-section";
@@ -22,12 +21,11 @@ export function ProductPage({ product, locale }: ProductPageProps) {
   return (
     <>
       <ProductHero product={product} content={content} />
-      <ProductCoverageMarquee items={content.coverage} label={content.tickerLabel} />
+      <ProductCoverageMarquee items={content.coverage} />
       <ProductDifferenceSection difference={content.difference} />
       <ProductFeaturesSection features={content.features} />
       <ProductProcessSection process={content.process} />
       <ProductAudienceSection product={product} audience={content.audience} />
-      <TestimonialsSection />
       <ProductFamilySection product={product} family={content.family} locale={locale} />
       <ProductCtaSection cta={content.cta} />
     </>

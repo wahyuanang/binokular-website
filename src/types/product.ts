@@ -39,7 +39,6 @@ export type ProductContent = {
   description: string;
   coverage: readonly string[];
   hero: {cta: string; alert: string; exportLabel: string};
-  tickerLabel: string;
   difference: {
     /** Each line renders as `text <accent>` followed by a line break. */
     headline: readonly {text: string; accent?: string}[];

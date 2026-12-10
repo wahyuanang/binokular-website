@@ -36,7 +36,6 @@ export const binoPremium: Product = {
       description: 'Your ultimate news tracker. Curated coverage from 12,000+ media outlets, checked by analysts, full custom for the issues that matter.',
       coverage,
       hero: {cta: 'Start Monitoring Now', alert: 'Critical issue alert', exportLabel: 'Export Report'},
-      tickerLabel: 'COVERAGE',
       difference: {
         headline: [{text: 'Speed from AI.'}, {text: '', accent: 'Reliability from people.'}],
         description: 'AI processes coverage from more than 12,000 media outlets in real time. Our analysts check every result and decide what it means for you, so you can rely on it when quality matters most.',
@@ -80,7 +79,6 @@ export const binoPremium: Product = {
       description: 'Pantau berita dengan cakupan pilihan dari lebih dari 12.000 media, diverifikasi analis, dan disesuaikan untuk isu yang penting bagi Anda.',
       coverage,
       hero: {cta: 'Mulai Monitoring', alert: 'Peringatan isu penting', exportLabel: 'Ekspor Laporan'},
-      tickerLabel: 'CAKUPAN',
       difference: {
         headline: [{text: 'Kecepatan dari AI.'}, {text: '', accent: 'Keandalan dari manusia.'}],
         description: 'AI memproses pantauan dari lebih dari 12.000 media secara real-time. Analis kami memeriksa setiap hasil agar Anda dapat mengandalkannya.',

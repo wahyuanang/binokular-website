@@ -23,6 +23,10 @@ export async function PerformanceSection() {
     summaryTitle: t('summaryTitle'),
     newsSummary: t('newsSummary'),
     mediaSummary: t('socialSummary'),
+    topicSummaries: Object.fromEntries(
+      ['newsPolitics', 'newsEconomy', 'newsTechnology', 'newsPublicPolicy', 'mediaBrand', 'mediaCampaign', 'mediaAudience', 'mediaCompetitor']
+        .map((key) => [key, t(`summaries.${key}`)]),
+    ),
     eyebrow: t('eyebrow'),
     sectionTitle: t('sectionTitle'),
     description: t('description'),

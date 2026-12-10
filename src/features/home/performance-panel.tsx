@@ -34,6 +34,7 @@ type PerformanceCopy = {
   summaryTitle: string;
   newsSummary: string;
   mediaSummary: string;
+  topicSummaries: Record<string, string>;
   eyebrow: string;
   sectionTitle: string;
   description: string;
@@ -130,7 +131,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
             {copy.summaryTitle}
           </p>
           <p className="mt-1 text-xs leading-6 text-muted-foreground sm:text-sm">
-            {isMedia ? copy.mediaSummary : copy.newsSummary}
+            {copy.topicSummaries[topic] ?? (isMedia ? copy.mediaSummary : copy.newsSummary)}
           </p>
         </div>
       </div>

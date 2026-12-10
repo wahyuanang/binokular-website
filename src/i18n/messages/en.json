@@ -117,6 +117,16 @@
       "summaryTitle": "AI summary",
       "newsSummary": "Coverage spiked at the start and end of this week, driven mostly by reports on service delays. If it continues, it may affect customer trust next month. Recommended: publish a clarification within 48 hours.",
       "socialSummary": "See how conversations shift across social channels and which narratives need attention from your team.",
+      "summaries": {
+        "newsPolitics": "Political coverage is being shaped by public policy announcements and reactions from regional stakeholders. Track whether the discussion shifts from the policy itself to its impact on communities.",
+        "newsEconomy": "Economic reporting is centered on market movement, prices, and business confidence. Compare the tone of industry coverage with public reaction before adjusting your messaging.",
+        "newsTechnology": "Technology coverage is focused on digital adoption and new product developments. Watch for recurring questions about access, reliability, and data protection.",
+        "newsPublicPolicy": "Legal and regulatory coverage is drawing attention to implementation and public accountability. Prepare clear context as the discussion moves from the rule to how it will be enforced.",
+        "mediaBrand": "Brand conversations are led by customer and community voices. Follow the topics receiving the strongest reactions and respond where questions remain unresolved.",
+        "mediaCampaign": "Campaign discussion is spreading across creators, hashtags, and audience communities. Monitor which messages are being repeated and where participation is gaining momentum.",
+        "mediaAudience": "Audience reactions show a mix of support, questions, and concern. Focus on the issues behind the strongest reactions to guide the next response.",
+        "mediaCompetitor": "Competitor mentions cluster around customer experience and product comparisons. Track which strengths are being recognized and where audiences see unmet needs."
+      },
       "description": "See how conversations shape perception of your brand, spot what needs action early, and decide your next move with confidence."
     },
     "impact": {

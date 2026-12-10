@@ -11,7 +11,6 @@ export const socindex: Product = {
       description: 'Know what social media really says about your brand. Every mention, every platform, and what it means for you, in one dashboard.',
       coverage: ['X (Twitter)', 'Facebook', 'Instagram', 'Threads', 'TikTok', 'YouTube', 'LinkedIn', 'Blogs', 'Forums', 'Google Reviews'],
       hero: {cta: 'Start Monitoring Now', alert: '#YourBrand trending', exportLabel: 'Export Report'},
-      tickerLabel: 'LISTENING ON',
       difference: {
         headline: [
           {text: 'Data without humans is', accent: 'just numbers.'},

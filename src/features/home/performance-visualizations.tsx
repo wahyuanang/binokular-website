@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type {ForceGraphMethods} from "react-force-graph-2d";
 import {
   CartesianGrid,
   Line,
@@ -61,7 +62,7 @@ export function getSentimentSamples(topic: string) {
   const topicOffset = Math.max(0, topicKeys.indexOf(topic));
   return days.map((day, dayIndex) => {
     const positive = 37 + ((topicOffset * 9 + dayIndex * 13 + 7) % 32);
-    const neutral = 19 + ((topicOffset * 5 + dayIndex * 7 + 9) % 24);
+    const neutral = Math.min(19 + ((topicOffset * 5 + dayIndex * 7 + 9) % 24), 100 - positive);
     return {day, positive, neutral, negative: 100 - positive - neutral};
   });
 }
@@ -86,14 +87,14 @@ export function SentimentTrendChart({
       <h4 className="mb-3 text-sm font-semibold text-[#260b09]">{title}</h4>
       <div className="h-[190px] w-full sm:h-[220px]" role="img" aria-label={title}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{top: 8, right: 6, left: -18, bottom: 0}}>
-            <CartesianGrid stroke="#e6e6e8" strokeDasharray="3 4" vertical={false} />
-            <XAxis dataKey="day" tick={{fill: "#8a8c92", fontSize: 10}} tickLine={false} axisLine={false} />
-            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{fill: "#8a8c92", fontSize: 10}} tickLine={false} axisLine={false} />
-            <Tooltip contentStyle={{border: "1px solid #ececef", borderRadius: 12, fontSize: 12}} />
-            <Line type="monotone" dataKey="positive" name={positiveLabel} stroke={sentimentColors.positive} strokeWidth={2.5} dot={{r: 3}} activeDot={{r: 5}} />
-            <Line type="monotone" dataKey="neutral" name={neutralLabel} stroke={sentimentColors.neutral} strokeWidth={2.5} dot={{r: 3}} activeDot={{r: 5}} />
-            <Line type="monotone" dataKey="negative" name={negativeLabel} stroke={sentimentColors.negative} strokeWidth={2.5} dot={{r: 3}} activeDot={{r: 5}} />
+          <LineChart data={data} margin={{top: 8, right: 8, left: -18, bottom: 0}}>
+            <CartesianGrid stroke="#e3e6eb" strokeDasharray="3 5" vertical={false} />
+            <XAxis dataKey="day" tick={{fill: "#858b97", fontSize: 10}} tickLine={false} axisLine={false} dy={6} />
+            <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{fill: "#858b97", fontSize: 10}} tickLine={false} axisLine={false} />
+            <Tooltip cursor={{stroke: "#cbd2dc", strokeDasharray: "4 4"}} contentStyle={{border: "1px solid #e4e8ee", borderRadius: 12, boxShadow: "0 10px 28px -16px rgba(20,30,50,.4)", fontSize: 11, background: "rgba(255,255,255,.96)"}} labelStyle={{color: "#343945", fontWeight: 600, marginBottom: 5}} formatter={(value, name) => [`${value}%`, name]} />
+            <Line type="monotone" dataKey="positive" name={positiveLabel} stroke={sentimentColors.positive} strokeWidth={3} dot={{r: 2.8, fill: "#fff", strokeWidth: 2}} activeDot={{r: 5.5, fill: sentimentColors.positive, stroke: "#fff", strokeWidth: 2.5}} />
+            <Line type="monotone" dataKey="neutral" name={neutralLabel} stroke={sentimentColors.neutral} strokeWidth={3} dot={{r: 2.8, fill: "#fff", strokeWidth: 2}} activeDot={{r: 5.5, fill: sentimentColors.neutral, stroke: "#fff", strokeWidth: 2.5}} />
+            <Line type="monotone" dataKey="negative" name={negativeLabel} stroke={sentimentColors.negative} strokeWidth={3} dot={{r: 2.8, fill: "#fff", strokeWidth: 2}} activeDot={{r: 5.5, fill: sentimentColors.negative, stroke: "#fff", strokeWidth: 2.5}} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -183,15 +184,45 @@ const networkProfiles: Record<string, {subject: string; nodes: string[]}> = {
 
 function makeNetwork(topic: string) {
   const profile = networkProfiles[topic] ?? networkProfiles.mediaBrand;
-  const nodes = [{id: "subject", label: profile.subject, color: "#b72d35", size: 16}, ...profile.nodes.map((label, index) => ({id: `node-${index}`, label, color: index % 3 === 0 ? "#4c82c3" : index % 3 === 1 ? "#d68452" : "#7d828c", size: index % 4 === 0 ? 7 : 4}))];
-  const links = profile.nodes.map((_, index) => ({source: "subject", target: `node-${index}`, value: 1 + (index % 3)}));
-  for (let index = 0; index < profile.nodes.length - 2; index += 3) links.push({source: `node-${index}`, target: `node-${index + 2}`, value: 1});
+  const clusters = [
+    {id: "topic", label: profile.subject, color: "#b72d35", size: 17, members: profile.nodes},
+    {id: "audience", label: "Audience", color: "#4c82c3", size: 14, members: ["Customers", "Followers", "Fans", "Community", "Reviews", "News"]},
+    {id: "creators", label: "Creators", color: "#d68452", size: 14, members: ["Influencers", "Media", "Partners", "Retail", "Events", "Hashtags"]},
+  ];
+  const nodes = clusters.flatMap((cluster) => [
+    {id: cluster.id, label: cluster.label, color: cluster.color, size: cluster.size},
+    ...cluster.members.map((label, index) => ({
+      id: `${cluster.id}-${index}`,
+      label,
+      color: index % 3 === 0 ? "#4c82c3" : index % 3 === 1 ? "#d68452" : "#7d828c",
+      size: index % 3 === 0 ? 7 : 5,
+    })),
+  ]);
+  const links: {source: string; target: string; value: number}[] = [];
+  for (const cluster of clusters) {
+    cluster.members.forEach((_, index) => {
+      links.push({source: cluster.id, target: `${cluster.id}-${index}`, value: 1 + (index % 2)});
+      if (index > 0) links.push({source: `${cluster.id}-${index - 1}`, target: `${cluster.id}-${index}`, value: 1});
+      if (index > 1 && index % 2 === 0) links.push({source: `${cluster.id}-${index - 2}`, target: `${cluster.id}-${index}`, value: 1});
+    });
+  }
+  links.push(
+    {source: "topic", target: "audience", value: 2},
+    {source: "audience", target: "creators", value: 2},
+    {source: "creators", target: "topic", value: 2},
+    {source: "topic-0", target: "audience-0", value: 1},
+    {source: "audience-3", target: "creators-2", value: 1},
+    {source: "creators-4", target: "topic-6", value: 1},
+  );
   return {nodes, links};
 }
 
 export function SocialNetworkGraph({title, topic}: {title: string; topic: string}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const graphRef = useRef<ForceGraphMethods | undefined>(undefined);
   const [width, setWidth] = useState(0);
+  const [pan, setPan] = useState({x: 0, y: 0});
+  const zoomLevel = useRef(1);
   const graphData = useMemo(() => makeNetwork(topic), [topic]);
 
   useEffect(() => {
@@ -202,25 +233,66 @@ export function SocialNetworkGraph({title, topic}: {title: string; topic: string
     return () => observer.disconnect();
   }, []);
 
+  const moveGraph = (x: number, y: number) => {
+    setPan((current) => {
+      const next = {x: current.x + x, y: current.y + y};
+      graphRef.current?.centerAt(next.x, next.y, 250);
+      return next;
+    });
+  };
+
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-[0_4px_18px_-12px_rgba(22,21,24,.28)] sm:p-5">
-      <h4 className="mb-2 text-sm font-semibold text-[#260b09]">{title}</h4>
-      <div ref={wrapperRef} className="h-[220px] w-full overflow-hidden rounded-xl bg-[#fcfcfd]">
-        {width > 0 && <ForceGraph2D graphData={graphData} width={width} height={220} backgroundColor="#fcfcfd" nodeId="id" nodeLabel="label" nodeColor="color" nodeVal="size" nodeRelSize={1} linkColor={() => "#d8dbe1"} linkWidth="value" warmupTicks={40} cooldownTicks={70} enableNodeDrag={false} nodeCanvasObjectMode={() => "after"} nodeCanvasObject={(node, ctx, globalScale) => {
+    <div className="overflow-hidden rounded-[24px] border border-[#eceef2] bg-gradient-to-br from-white via-white to-[#f7f9fc] p-4 shadow-[0_12px_36px_-28px_rgba(28,39,60,.35)] sm:p-5">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div>
+          <span className="mb-1.5 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#8a8f9b]"><i className="size-1.5 rounded-full bg-[#d68452]" />Social graph</span>
+          <h4 className="text-sm font-semibold tracking-tight text-[#171923]">{title}</h4>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e9ebef] bg-white/80 px-2.5 py-1 text-[10px] font-medium text-[#777d89]"><i className="size-1.5 rounded-full bg-emerald-500" />3 groups</span>
+      </div>
+      <div ref={wrapperRef} className="relative h-[244px] w-full overflow-hidden rounded-[18px] border border-[#edf0f4] bg-[radial-gradient(ellipse_at_center,#ffffff_0%,#f7f9fc_72%,#f2f5f9_100%)]">
+        {width > 0 && <ForceGraph2D ref={graphRef} graphData={graphData} width={width} height={244} backgroundColor="rgba(0,0,0,0)" nodeId="id" nodeLabel="label" nodeColor="color" nodeVal="size" nodeRelSize={1} linkColor={() => "rgba(124,139,160,.30)"} linkWidth="value" warmupTicks={60} cooldownTicks={90} enableNodeDrag={false} nodeCanvasObjectMode={() => "after"} nodeCanvasObject={(node, ctx, globalScale) => {
           if (node.x === undefined || node.y === undefined || !node.label) return;
-          const fontSize = (node.id === "subject" ? 11 : 9) / globalScale;
-          ctx.font = `${node.id === "subject" ? "600 " : "500 "}${fontSize}px Inter, sans-serif`;
+          const isHub = ["topic", "audience", "creators"].includes(String(node.id));
+          const fontSize = (isHub ? 10 : 8) / globalScale;
+          if (isHub) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, (Number(node.size) || 10) + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = `${node.color}35`;
+            ctx.lineWidth = 1.5 / globalScale;
+            ctx.stroke();
+          }
+          ctx.font = `${isHub ? "600 " : "500 "}${fontSize}px Inter, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillStyle = "#37343a";
-          ctx.fillText(node.label, node.x, node.y + 13 / globalScale);
+          ctx.fillStyle = isHub ? "#303543" : "#687080";
+          ctx.fillText(node.label, node.x, node.y + (isHub ? 13 : 11) / globalScale);
         }} />}
+        <div className="absolute bottom-3 left-3 grid grid-cols-3 gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label="Geser jaringan">
+          <span />
+          <GraphControl label="Geser ke atas" onClick={() => moveGraph(0, -45)}>↑</GraphControl>
+          <span />
+          <GraphControl label="Geser ke kiri" onClick={() => moveGraph(-45, 0)}>←</GraphControl>
+          <GraphControl label="Kembalikan posisi" onClick={() => {setPan({x: 0, y: 0}); zoomLevel.current = 1; graphRef.current?.centerAt(0, 0, 250); graphRef.current?.zoom(1, 250);}}>•</GraphControl>
+          <GraphControl label="Geser ke kanan" onClick={() => moveGraph(45, 0)}>→</GraphControl>
+          <span />
+          <GraphControl label="Geser ke bawah" onClick={() => moveGraph(0, 45)}>↓</GraphControl>
+          <span />
+        </div>
+        <div className="absolute bottom-3 right-3 flex flex-col gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label="Perbesar atau perkecil jaringan">
+          <GraphControl label="Perbesar" onClick={() => {zoomLevel.current = Math.min(20, zoomLevel.current * 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>+</GraphControl>
+          <GraphControl label="Perkecil" onClick={() => {zoomLevel.current = Math.max(0.35, zoomLevel.current / 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>−</GraphControl>
+        </div>
       </div>
-      <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[10px] text-content-muted">
+      <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[10px] font-medium text-content-muted">
         <LegendItem color="#b72d35" label="Topic" />
         <LegendItem color="#4c82c3" label="Audience" />
         <LegendItem color="#d68452" label="Creator / media" />
       </div>
     </div>
   );
+}
+
+function GraphControl({label, onClick, children}: {label: string; onClick: () => void; children: React.ReactNode}) {
+  return <button type="button" aria-label={label} title={label} onClick={onClick} className="flex size-7 items-center justify-center rounded-xl border border-[#e8edf2] bg-white text-sm leading-none text-[#556273] shadow-[0_2px_7px_-5px_rgba(25,35,50,.4)] transition hover:border-[#c9d2dc] hover:bg-[#f7f9fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#397bd1]">{children}</button>;
 }

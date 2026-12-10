@@ -11,7 +11,6 @@ export const newstensity: Product = {
       description: 'Media monitoring powered by news-trained AI. Track online, print, TV, and radio coverage in one dashboard, at a cost that grows with you.',
       coverage: ['Online News', 'Newspapers', 'Magazines', 'Tabloids', 'Television', 'Radio', 'Archive since 2013'],
       hero: {cta: 'Start Monitoring Now', alert: '#YourBrand in headlines', exportLabel: 'Export Report'},
-      tickerLabel: 'MONITORING',
       difference: {
         headline: [{text: 'Generic AI reads text.', accent: 'Newstensity reads the issue.'}],
         description: 'Newstensity runs on AI trained on massive news datasets, so it understands headlines, quotes, and media context. You get sharper insight in less time, without the cost of a full analyst team.',

@@ -117,6 +117,16 @@
       "summaryTitle": "Ringkasan AI",
       "newsSummary": "Pemberitaan meningkat di awal dan akhir minggu, terutama karena laporan tentang keterlambatan layanan. Jika berlanjut, kepercayaan pelanggan dapat terdampak. Rekomendasi: sampaikan klarifikasi dalam 48 jam.",
       "socialSummary": "Pahami perubahan percakapan di media sosial dan narasi yang perlu mendapat perhatian tim Anda.",
+      "summaries": {
+        "newsPolitics": "Pemberitaan politik dipengaruhi pengumuman kebijakan publik dan tanggapan dari berbagai daerah. Pantau apakah percakapan bergeser dari kebijakan ke dampaknya bagi masyarakat.",
+        "newsEconomy": "Pemberitaan ekonomi berpusat pada pergerakan pasar, harga, dan kepercayaan bisnis. Bandingkan sorotan industri dengan tanggapan publik sebelum menyesuaikan komunikasi.",
+        "newsTechnology": "Pemberitaan teknologi menyoroti adopsi digital dan perkembangan produk baru. Perhatikan pertanyaan berulang tentang akses, keandalan, dan perlindungan data.",
+        "newsPublicPolicy": "Pemberitaan hukum dan regulasi menyoroti penerapan aturan serta akuntabilitas publik. Siapkan konteks yang jelas saat diskusi beralih dari isi aturan ke pelaksanaannya.",
+        "mediaBrand": "Percakapan tentang brand didominasi suara pelanggan dan komunitas. Ikuti topik yang paling banyak mendapat tanggapan dan jawab pertanyaan yang belum teratasi.",
+        "mediaCampaign": "Percakapan kampanye menyebar melalui kreator, tagar, dan komunitas audiens. Pantau pesan yang paling sering dibagikan dan komunitas yang mulai aktif.",
+        "mediaAudience": "Tanggapan audiens menunjukkan campuran dukungan, pertanyaan, dan kekhawatiran. Pahami isu di balik reaksi terkuat untuk menentukan respons berikutnya.",
+        "mediaCompetitor": "Penyebutan kompetitor berkumpul di sekitar pengalaman pelanggan dan perbandingan produk. Pantau keunggulan yang diakui serta kebutuhan audiens yang belum terpenuhi."
+      },
       "description": "Lihat bagaimana percakapan membentuk persepsi terhadap brand, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin."
     },
     "impact": {
