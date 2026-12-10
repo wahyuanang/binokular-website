@@ -41,7 +41,7 @@ export async function InsightArticlePage({locale}: {locale: string}) {
           <p className="mt-5 max-w-4xl text-lg leading-7 text-content">{content.description}</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-5">
             <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-full bg-primary text-lg font-semibold text-white">B</span><div><p className="text-sm font-semibold text-content-strong">{insightArticle.author}</p><p className="mt-0.5 text-xs text-content-subtle">{content.published}</p></div></div>
-            <div className="flex flex-wrap items-center gap-2"><InsightShareLinks title={content.title} /><InsightShareDialog title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /></div>
+            <div className="flex flex-wrap items-center gap-2"><InsightShareLinks title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /><InsightShareDialog title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /></div>
           </div>
           <div className="mt-9"><InsightArticleHero snapshot={content.snapshot} /></div>
         </Container>
@@ -52,11 +52,11 @@ export async function InsightArticlePage({locale}: {locale: string}) {
           {/* Phones and tablets: a share bar that stays under the navbar while the article scrolls. */}
           <div className="sticky top-[73px] z-20 -mx-4 mb-6 flex items-center gap-3 overflow-x-auto border-b border-palette-grey-light bg-white/90 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
             <p className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p>
-            <InsightShareLinks title={content.title} />
+            <InsightShareLinks title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} />
           </div>
           <div className="grid gap-8 lg:grid-cols-[64px_minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[72px_minmax(0,1fr)_350px]">
             {/* Desktop: the label and the buttons float together beside the article. */}
-            <aside className="hidden lg:block"><div className="sticky top-28 flex flex-col items-center"><p className="mb-3 text-center text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p><InsightShareLinks title={content.title} vertical /></div></aside>
+            <aside className="hidden lg:block"><div className="sticky top-28 flex flex-col items-center"><p className="mb-3 text-center text-[10px] font-semibold uppercase tracking-wide text-content-faint">{t('share')}</p><InsightShareLinks title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} vertical /></div></aside>
             <article className="min-w-0">
               <p className="text-lg leading-8 text-content-strong sm:text-xl sm:leading-8">{content.lead}</p>
               <div className="mt-7 grid gap-3 sm:grid-cols-3">{content.stats.map((stat) => <div key={stat.label} className="rounded-[20px] bg-surface-muted px-5 py-5"><strong className="font-heading text-3xl font-semibold text-primary">{stat.value}</strong><p className="mt-1 text-xs text-content-muted">{stat.label}</p></div>)}</div>

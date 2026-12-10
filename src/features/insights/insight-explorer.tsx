@@ -46,7 +46,11 @@ export function InsightExplorer({articles, detailHref}: InsightExplorerProps) {
   return (
     <section id="all-insights" className="bg-surface-muted py-16 sm:py-20">
       <div className="site-container">
-        <div className="mb-5 flex justify-end">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <div>
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl">{t('exploreTitle')}</h2>
+            <p className="mt-2 text-sm text-content-muted">{t('reportCount', {count: total})}</p>
+          </div>
           <div className="relative w-full sm:max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-content-subtle" aria-hidden="true" />
             <Input
@@ -58,10 +62,6 @@ export function InsightExplorer({articles, detailHref}: InsightExplorerProps) {
               className="h-11 rounded-xl border-palette-grey-light bg-white pl-10 shadow-sm"
             />
           </div>
-        </div>
-        <div>
-          <h2 className="font-heading text-3xl font-bold sm:text-4xl">{t('exploreTitle')}</h2>
-          <p className="mt-2 text-sm text-content-muted">{t('reportCount', {count: total})}</p>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

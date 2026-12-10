@@ -15,6 +15,7 @@ type InsightShareDialogProps = {
   description: string;
   /** Path including the locale, e.g. `/en/insight/2026/11/20/slug`. */
   articlePath: string;
+  compact?: boolean;
 };
 
 const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
@@ -25,7 +26,7 @@ const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
   {name: 'Email', icon: <Mail className="size-4" />},
 ];
 
-export function InsightShareDialog({title, description, articlePath}: InsightShareDialogProps) {
+export function InsightShareDialog({title, description, articlePath, compact = false}: InsightShareDialogProps) {
   const t = useTranslations('insight');
   const {copied, copy} = useCopyToClipboard({fallbackPrompt: t('copyPrompt')});
   const displayUrl = `binokular.net${articlePath}`;
@@ -33,9 +34,15 @@ export function InsightShareDialog({title, description, articlePath}: InsightSha
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline-primary" className="shrink-0">
-          <Share2 aria-hidden="true" /> {t('share')}
-        </Button>
+        {compact ? (
+          <Button variant="outline-primary" aria-label={t('share')} title={t('share')} className="grid size-10 shrink-0 place-items-center rounded-full border-0 bg-primary p-0 text-white hover:bg-primary-hover">
+            <Link2 aria-hidden="true" className="size-4" />
+          </Button>
+        ) : (
+          <Button variant="outline-primary" className="shrink-0">
+            <Share2 aria-hidden="true" /> {t('share')}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
