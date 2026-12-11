@@ -15,12 +15,6 @@ const featureCards: ProductContent['features']['cards'] = [
   {icon: 'file', title: 'Tailored reports', description: 'Industry analysis, crisis reports, event audits, and public perception studies, built around your needs.'},
 ];
 
-const stepTags = [
-  ['#yourbrand', '@competitor', '#Press Release', '#issue topic'],
-  ['Positive', 'Neutral', 'Negative'],
-  ['Report sent', 'PDF & dashboard'],
-] as const;
-
 const coverage = ['Online News', 'Newspapers', 'Magazines', 'Tabloids', 'Television', 'Radio', 'National to Regional'];
 const familyTitleLines = ['Need more than news?', 'Complete the picture.'];
 const imageAlt = 'Bino Premium media monitoring dashboard';
@@ -32,8 +26,8 @@ export const binoPremium: Product = {
   heroGradient: 'linear-gradient(115deg,#ba242d,#5b171d)',
   content: {
     en: {
-      category: 'Media Monitoring',
-      description: 'Your ultimate news tracker. Curated coverage from 12,000+ media outlets, checked by analysts, full custom for the issues that matter.',
+      category: 'Premium Media Monitoring',
+      description: 'Premium news monitoring with analyst-verified coverage from 12,000+ media outlets, tailored to the issues that matter to your organization.',
       coverage,
       hero: {cta: 'Start Monitoring Now', alert: 'Critical issue alert', exportLabel: 'Export Report'},
       difference: {
@@ -50,9 +44,9 @@ export const binoPremium: Product = {
         title: 'How Bino Premium works',
         description: 'We collect the coverage that matches your keywords. AI brings the speed, analysts bring the accuracy, and the results become reports you can use.',
         steps: [
-          {title: 'Article clipping', description: 'Stay up to date with news, video news, photo news, readers’ letters, TV running text, and TV talk shows.', tags: stepTags[0]},
-          {title: 'News tracking', description: 'Articles are selected and grouped by issue or category, using your custom keywords.', tags: stepTags[1]},
-          {title: 'Analysis & reports', description: 'Coverage becomes easy-to-read reports and dashboards, checked by our team.', tags: stepTags[2]},
+          {title: 'Article clipping', description: 'Track relevant coverage across online news, print, TV, and radio using your keywords. Add terms as your monitoring needs change.', tags: ['#yourbrand', '@competitor', '#PressRelease', '#issue', '+ Add keyword'], visual: 'tracking-list'},
+          {title: 'News classification & tracking', description: 'Articles are classified by sentiment and news trend, then grouped by topic. Custom news trend analysis is also available as a Bino Premium service.', tags: ['Sentiment', 'News trend', 'Custom news trend']},
+          {title: 'Analyst-reviewed reports', description: 'Our team reviews the coverage and analysis, then delivers clear reports ready to share as PDF or PowerPoint files.', tags: ['Report sent', 'PDF & PPT'], visual: 'verified-report'},
         ],
       },
       audience: {
@@ -75,8 +69,8 @@ export const binoPremium: Product = {
       },
     },
     id: {
-      category: 'Media Monitoring',
-      description: 'Pantau berita dengan cakupan pilihan dari lebih dari 12.000 media, diverifikasi analis, dan disesuaikan untuk isu yang penting bagi Anda.',
+      category: 'Pemantauan Media Premium',
+      description: 'Pemantauan berita premium dengan pemberitaan dari lebih dari 12.000 media yang diverifikasi analis dan disesuaikan dengan isu penting bagi organisasi Anda.',
       coverage,
       hero: {cta: 'Mulai Monitoring', alert: 'Peringatan isu penting', exportLabel: 'Ekspor Laporan'},
       difference: {
@@ -93,9 +87,9 @@ export const binoPremium: Product = {
         title: 'Cara kerja Bino Premium',
         description: 'Kami mengumpulkan berita sesuai kata kunci Anda. AI memberikan kecepatan, analis menghadirkan akurasi, dan hasilnya menjadi laporan yang siap digunakan.',
         steps: [
-          {title: 'Kliping artikel', description: 'Ikuti berita, video, foto, surat pembaca, teks TV, dan talk show TV.', tags: stepTags[0]},
-          {title: 'Pelacakan berita', description: 'Artikel dipilih dan dikelompokkan berdasarkan isu atau kategori dengan kata kunci khusus Anda.', tags: stepTags[1]},
-          {title: 'Analisis & laporan', description: 'Pantauan menjadi laporan dan dashboard yang mudah dibaca dan diperiksa tim kami.', tags: stepTags[2]},
+          {title: 'Kliping berita', description: 'Pantau pemberitaan yang relevan di media daring, cetak, televisi, dan radio menggunakan kata kunci Anda. Tambahkan kata kunci sesuai perubahan kebutuhan pemantauan.', tags: ['#merekAnda', '@pesaing', '#SiaranPers', '#isu', '+ Tambah kata kunci'], visual: 'tracking-list', visualLabel: 'Daftar kata kunci'},
+          {title: 'Klasifikasi & pemantauan berita', description: 'Artikel diklasifikasikan berdasarkan sentimen dan tren berita, lalu dikelompokkan menurut topik. Analisis tren berita khusus juga tersedia sebagai layanan Bino Premium.', tags: ['Sentimen', 'Tren berita', 'Tren berita khusus']},
+          {title: 'Laporan yang ditinjau analis', description: 'Tim kami meninjau pemberitaan dan analisis, lalu menyajikan laporan yang jelas dan siap dibagikan dalam format PDF atau PowerPoint.', tags: ['Laporan terkirim', 'PDF & PPT'], visual: 'verified-report'},
         ],
       },
       audience: {

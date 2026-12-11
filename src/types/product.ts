@@ -24,6 +24,8 @@ export type ProductStep = {
   title: string;
   description: string;
   tags: readonly string[];
+  visual?: 'tracking-list' | 'ai-processing' | 'research-analysis' | 'export-report' | 'verified-report';
+  visualLabel?: string;
 };
 
 export type ProductUseCase = {

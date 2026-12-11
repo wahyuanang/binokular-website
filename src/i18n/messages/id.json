@@ -19,7 +19,7 @@
       "eyebrow": "INTELIJEN MEDIA & ANALITIK",
       "titleLead": "Temukan Kekuatan",
       "titleAccent": "Intelijen Media.",
-      "titleSecond": "Ubah Data menjadi Keputusan yang Lebih Tepat.",
+      "titleSecond": "Ubah data menjadi keputusan yang lebih tepat.",
       "description": "Pantau berita dan media sosial, pahami arti percakapan publik bagi bisnis Anda, lalu bertindak sebelum isu berkembang. AI menghadirkan kecepatan. Analis kami membantu menentukan langkah.",
       "notifications": {
         "newsTrending": "Berita sedang tren",
@@ -31,7 +31,7 @@
         "competitorMention": "Penyebutan kompetitor terpantau",
         "reportReady": "Laporan harian siap"
       },
-      "showcaseAlt": "Dashboard Binokular, Newstensity, Socindex, Jangkara, dan Jasvara",
+      "showcaseAlt": "Dasbor Binokular, Newstensity, Socindex, Jangkara, dan Jasvara",
       "slides": {
         "1": {
           "name": "Binokular",
@@ -45,14 +45,14 @@
           "titleLead": "Ukur intensitas berita",
           "titleAccent": "baca arah isu.",
           "titleSecond": "Temukan yang sedang naik.",
-          "description": "Lihat isu yang berkembang, siapa yang dibicarakan, dan bagaimana tone pemberitaannya."
+          "description": "Lihat isu yang berkembang, siapa yang dibicarakan, dan bagaimana nada pemberitaannya."
         },
         "3": {
           "name": "Socindex",
           "titleLead": "Ukur performa",
           "titleAccent": "media sosial.",
           "titleSecond": "Bandingkan dengan terarah.",
-          "description": "Benchmark akun Anda dengan kompetitor melalui engagement, jangkauan, dan pertumbuhan."
+          "description": "Bandingkan akun Anda dengan pesaing berdasarkan interaksi, jangkauan, dan pertumbuhan."
         },
         "4": {
           "name": "Jangkara",
@@ -77,13 +77,13 @@
       "chartLabel": "Tren percakapan dan sentimen selama tujuh hari",
       "positive": "Positif",
       "neutral": "Netral",
-      "liveStatus": "Memantau brand Anda secara real time",
+      "liveStatus": "Memantau merek Anda secara waktu nyata",
       "dashboardAlt": "Pratinjau dasbor intelijen media"
     },
     "clients": {
       "eyebrow": "DIPERCAYA ORGANISASI TERKEMUKA",
       "title": "Dipercaya Organisasi Terkemuka",
-      "description": "Kami membantu organisasi lintas industri mengubah intelijen media menjadi insight bisnis yang bermakna.",
+      "description": "Kami membantu organisasi lintas industri mengubah intelijen media menjadi wawasan bisnis yang bermakna.",
       "clientNumber": "Logo klien {number}",
       "logoRegion": "Logo organisasi klien"
     },
@@ -101,10 +101,10 @@
         "newsEconomy": "Bisnis & ekonomi",
         "newsTechnology": "Sains & teknologi",
         "newsPublicPolicy": "Hukum & regulasi",
-        "mediaBrand": "Percakapan tentang brand",
+        "mediaBrand": "Percakapan tentang merek",
         "mediaCampaign": "Performa kampanye",
         "mediaAudience": "Sentimen audiens",
-        "mediaCompetitor": "Penyebutan kompetitor"
+        "mediaCompetitor": "Penyebutan pesaing"
       },
       "filter": "7 hari terakhir",
       "newsChart": "Tren sentimen",
@@ -127,7 +127,7 @@
         "mediaAudience": "Tanggapan audiens menunjukkan campuran dukungan, pertanyaan, dan kekhawatiran. Pahami isu di balik reaksi terkuat untuk menentukan respons berikutnya.",
         "mediaCompetitor": "Penyebutan kompetitor berkumpul di sekitar pengalaman pelanggan dan perbandingan produk. Pantau keunggulan yang diakui serta kebutuhan audiens yang belum terpenuhi."
       },
-      "description": "Lihat bagaimana percakapan membentuk persepsi terhadap brand, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin."
+      "description": "Lihat bagaimana percakapan membentuk persepsi terhadap merek, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin."
     },
     "impact": {
       "eyebrow": "Binokular dalam aksi",
@@ -365,24 +365,24 @@
       "line1": "Dipercaya 300+ perusahaan",
       "line2": "di seluruh Indonesia"
     },
-    "heroImageAlt": "{name} dashboard preview",
+    "heroImageAlt": "Pratinjau dasbor {name}",
     "eyebrow": {
       "difference": "Mengapa kami berbeda",
       "features": "Fitur",
       "process": "Cara kerja",
       "audience": "Untuk siapa",
-      "family": "Binokular family"
+      "family": "Rangkaian produk Binokular"
     },
     "sentiment": {
-      "positive": "Positive",
-      "neutral": "Neutral",
-      "negative": "Negative"
+      "positive": "Positif",
+      "neutral": "Netral",
+      "negative": "Negatif"
     },
     "family": {
-      "youAreHere": "You are here",
-      "explore": "Explore",
-      "currentlyViewing": "Currently viewing",
-      "exploreProduct": "Explore {name}"
+      "youAreHere": "Anda berada di sini",
+      "explore": "Jelajahi",
+      "currentlyViewing": "Sedang dilihat",
+      "exploreProduct": "Jelajahi {name}"
     }
   },
   "notFound": {

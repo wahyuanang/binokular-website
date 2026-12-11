@@ -39,9 +39,9 @@ export const socindex: Product = {
         title: 'The Socindex Method',
         description: 'We cast a wide net over every major platform, then refine the results, so you get a global view of the conversation.',
         steps: [
-          {title: 'Choose what to track', description: 'Set your keywords, hashtags, accounts, or topics. Add as many as your team needs.', tags: ['yourbrand', '@competitor', '#campaign2026', '+ Add keyword']},
-          {title: 'Collect & label', description: 'AI gathers mentions from 10+ platforms and labels each one by sentiment, in real time.', tags: ['Positive', 'Neutral', 'Negative']},
-          {title: 'Verify & report', description: 'Analysts refine the results and deliver custom reports on reputation, competitors, and campaigns.', tags: ['Report sent', 'Custom reports']},
+          {title: 'Choose what to track', description: 'Set your keywords, hashtags, accounts, or topics. Add as many as your team needs.', tags: ['yourbrand', '@competitor', '#campaign2026', '+ Add keyword'], visual: 'tracking-list'},
+          {title: 'Collect & label', description: 'AI processes mentions from 10+ platforms and automatically classifies each conversation by sentiment in real time.', tags: ['Positive', 'Neutral', 'Negative'], visual: 'ai-processing'},
+          {title: 'Verify & report', description: 'Analysts refine the results and deliver custom reports on reputation, competitors, and campaigns. Export reports in Excel, PDF, or PowerPoint.', tags: [], visual: 'verified-report'},
         ],
       },
       audience: {

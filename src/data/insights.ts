@@ -66,7 +66,7 @@ export const insightArticle = {
     },
     id: {
       title: 'UU Perampasan Aset dan Kesenjangan Kepercayaan di Ruang Digital',
-      description: 'DPR mengesahkan Undang-Undang Perampasan Aset pada 19 November 2026. Di ruang digital, publik merespons dengan kecurigaan, bukan dukungan. Kami menelusuri sumber kesenjangan kepercayaan itu dan dampaknya bagi institusi yang membutuhkan kepercayaan publik.',
+      description: 'DPR mengesahkan Undang-Undang Perampasan Aset pada 19 November 2026. Di ruang digital, publik merespons dengan kecurigaan, bukan dukungan. Kami menelusuri penyebab kesenjangan kepercayaan tersebut dan dampaknya bagi institusi yang membutuhkan kepercayaan publik.',
       published: 'Terbit 20 Nov 2026 · Diperbarui 21 Nov 2026',
       chartCaption: 'Volume pemberitaan dan sentimen untuk #RUUPerampasanAset, 13–20 Nov 2026. Sumber: Binokular (Socindex + Newstensity). Data ilustratif.',
       chartPeak: '19 Nov · UU disahkan',
@@ -82,13 +82,13 @@ export const insightArticle = {
         {value: '62%', label: 'sentimen negatif'},
         {value: '3.4×', label: 'volume dibanding pekan lalu'},
       ],
-      lead: 'Dukungan terhadap perampasan aset dari kasus korupsi bukan hal baru. Yang berubah pekan ini adalah suasana mengenai siapa yang berhak menentukan. Sehari setelah pemungutan suara paripurna, percakapan bergeser dari isi undang-undang ke pihak yang akan menjalankannya.',
+      lead: 'Dukungan terhadap perampasan aset hasil tindak pidana korupsi bukan hal baru. Pekan ini, percakapan beralih pada pihak yang berwenang mengambil keputusan. Sehari setelah pemungutan suara dalam rapat paripurna, pembahasan bergeser dari isi undang-undang ke pihak yang akan menjalankannya.',
       sections: [
-        {id: 'what-happened', title: 'Apa yang terjadi', paragraphs: ['Pada 19 November 2026, DPR mengesahkan Undang-Undang Perampasan Aset. Media membingkainya sebagai langkah yang telah lama dinantikan untuk melawan korupsi. Di media sosial, reaksi awal beragam dan pada pagi berikutnya sebagian besar percakapan bernada kritis.', 'Jumlah penyebutan RUU meningkat lebih dari tiga kali lipat dibandingkan pekan sebelumnya. Lonjakan lebih banyak didorong komentar singkat di X dan TikTok yang mempertanyakan pengawasan dan risiko penyalahgunaan.']},
+        {id: 'what-happened', title: 'Apa yang terjadi', paragraphs: ['Pada 19 November 2026, DPR mengesahkan Undang-Undang Perampasan Aset. Media menyebutnya sebagai langkah yang telah lama dinantikan dalam upaya pemberantasan korupsi. Di media sosial, tanggapan awal beragam. Keesokan paginya, sebagian besar percakapan bernada kritis.', 'Jumlah penyebutan RUU meningkat lebih dari tiga kali lipat dibandingkan pekan sebelumnya. Lonjakan ini terutama dipicu komentar singkat di X dan TikTok yang mempertanyakan pengawasan serta risiko penyalahgunaan.']},
         {
           id: 'trust-gap',
           title: 'Sumber kesenjangan kepercayaan',
-          paragraphs: ['Tiga tema mendominasi percakapan kritis: siapa yang menentukan aset untuk disita, apakah prosesnya dapat diajukan banding, dan apakah aturan ini bisa digunakan terhadap lawan politik. Sejumlah akun dengan jangkauan besar mengangkat tema-tema ini, lalu percakapannya diikuti pengguna lain.'],
+          paragraphs: ['Tiga tema mendominasi percakapan kritis: siapa yang menentukan aset yang disita, apakah keputusan penyitaan dapat digugat, dan apakah undang-undang ini dapat digunakan terhadap lawan politik. Sejumlah akun dengan jangkauan luas mengangkat tema-tema tersebut, lalu pengguna lain turut membahasnya.'],
           quote: '“Dukungan terhadap idenya cukup tinggi. Kepercayaan kepada pihak yang menjalankannya belum. Kesenjangan itu terlihat jelas dalam percakapan publik.”',
           platformSentiment: {
             title: 'Sentimen negatif per platform',
@@ -96,11 +96,11 @@ export const insightArticle = {
             rows: [{name: 'X (Twitter)', value: 71}, {name: 'TikTok', value: 66}, {name: 'Instagram', value: 54}, {name: 'Berita online', value: 38}],
           },
         },
-        {id: 'what-to-watch', title: 'Hal yang perlu dipantau institusi dan brand', bullets: ['Antisipasi lonjakan percakapan saat penyitaan pertama diumumkan. Siapkan penjelasan dengan bahasa sederhana.', 'Pantau informasi keliru tentang siapa yang dapat menjadi sasaran. Koreksi lebih awal membantu mencegahnya dipercaya.', 'Pantau sentimen per platform, bukan hanya total. Percakapan di X dan TikTok berubah lebih awal dan lebih tajam.']},
+        {id: 'what-to-watch', title: 'Hal yang perlu dipantau institusi dan merek', bullets: ['Antisipasi lonjakan percakapan saat penyitaan pertama diumumkan. Siapkan penjelasan dengan bahasa sederhana.', 'Pantau informasi keliru tentang pihak yang dapat menjadi sasaran. Koreksi sejak dini membantu mencegah informasi tersebut dipercaya.', 'Pantau sentimen di setiap platform, bukan hanya jumlah keseluruhan. Perubahan percakapan di X dan TikTok muncul lebih awal dan lebih tajam.']},
       ],
       sidebarCta: {
-        title: 'Pantau isu ini untuk brand Anda',
-        description: 'Lihat bagaimana percakapan tentang organisasi Anda berkembang secara real-time.',
+        title: 'Pantau isu ini untuk merek Anda',
+        description: 'Lihat perkembangan percakapan tentang organisasi Anda secara waktu nyata.',
       },
     },
   },

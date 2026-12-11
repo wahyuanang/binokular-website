@@ -36,9 +36,9 @@ export const jangkara: Product = {
         title: 'Behind the Scenes',
         description: 'Our researchers collect and verify the data by hand, then turn it into a narrative you can act on.',
         steps: [
-          {title: 'Collect data', description: 'Relevant data is collected and organized by our research team around your question.', tags: ['industry', 'policy', '"public opinion"', '#region', '#crisis', '#topic']},
-          {title: 'Analyze', description: 'Every data point is verified, then analyzed by the Jangkara research team, entirely by people.', tags: ['Positive', 'Neutral', 'Negative']},
-          {title: 'Report', description: 'Findings delivered as weekly, monthly, annual, or custom reports.', tags: ['Report sent', 'PDF or PPT']},
+          {title: 'Collect data', description: 'Our research team gathers and organizes data around your question and research scope.', tags: ['industry', 'policy', '"public opinion"', '#region', '#crisis', '#topic'], visual: 'tracking-list', visualLabel: 'Research scope'},
+          {title: 'Analyze', description: 'Researchers verify each data point, add industry context, and interpret the findings. The analysis is conducted by people, not AI.', tags: ['Verified data', 'Expert review', 'Industry context'], visual: 'research-analysis'},
+          {title: 'Report', description: 'We present the findings in weekly, monthly, annual, or custom reports, available in PDF or PowerPoint.', tags: [], visual: 'verified-report'},
         ],
       },
       audience: {

@@ -8,12 +8,12 @@ export const newstensity: Product = {
   content: {
     en: {
       category: 'AI News Monitoring',
-      description: 'Media monitoring powered by news-trained AI. Track online, print, TV, and radio coverage in one dashboard, at a cost that grows with you.',
+      description: 'Fast, AI-powered news monitoring. Track online, print, TV, and radio coverage in one dashboard, with a service that scales with your needs.',
       coverage: ['Online News', 'Newspapers', 'Magazines', 'Tabloids', 'Television', 'Radio', 'Archive since 2013'],
       hero: {cta: 'Start Monitoring Now', alert: '#YourBrand in headlines', exportLabel: 'Export Report'},
       difference: {
-        headline: [{text: 'Generic AI reads text.', accent: 'Newstensity reads the issue.'}],
-        description: 'Newstensity runs on AI trained on massive news datasets, so it understands headlines, quotes, and media context. You get sharper insight in less time, without the cost of a full analyst team.',
+        headline: [{text: 'Generic AI reads text.'}, {text: '', accent: 'Newstensity reads the issue.'}],
+        description: 'Newstensity uses AI trained on large news datasets to process headlines, quotes, and media context quickly. Get timely insight without the cost of a full analyst team.',
         metrics: [
           {value: '12,000+', label: 'Online media', detail: 'National, regional, and international news portals.', icon: 'infinity'},
           {value: '185', label: 'Print Sources', detail: '126 newspapers, 54 magazines, and 5 tabloids.', icon: 'grid'},
@@ -36,9 +36,9 @@ export const newstensity: Product = {
         title: 'From Data to Insight',
         description: 'Newstensity continuously gathers relevant media data and structures it, so you see the story behind the coverage.',
         steps: [
-          {title: 'Set your keywords', description: 'Define the brands, competitors, people, or issues to follow across all media.', tags: ['#topic', '@competitor', '#keyword', '"product launch"', '#ceoName']},
-          {title: 'Collect & tag', description: 'AI gathers articles from online, print, TV, and radio, then tags sentiment, spokespeople, and quotes.', tags: ['Positive', 'Neutral', 'Negative']},
-          {title: 'Measure & visualize', description: 'Dashboards and reports turn coverage into numbers your leadership can read at a glance.', tags: ['Report sent', 'PDF, PPT, Excel & Word']},
+          {title: 'Set your keywords', description: 'Define the brands, competitors, people, or issues to follow across all media.', tags: ['#topic', '@competitor', '#keyword', '"product launch"', '#ceoName'], visual: 'tracking-list'},
+          {title: 'Collect & tag', description: 'News-trained AI quickly processes articles from online, print, TV, and radio, tagging sentiment, spokespeople, and quotes.', tags: ['Positive', 'Neutral', 'Negative'], visual: 'ai-processing'},
+          {title: 'Measure & visualize', description: 'Dashboards and reports turn monitored coverage into clear metrics your team can review and share. Export reports in PDF, PPT, Excel, or Word.', tags: [], visual: 'export-report'},
         ],
       },
       audience: {
