@@ -1,13 +1,15 @@
-import {ArrowRight, BarChart3, Globe2, Newspaper, type LucideIcon} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import type { Solution, SolutionContent } from "@/types/solution";
 
-const solutionIcons: Record<string, LucideIcon> = {
-  chart: BarChart3,
-  globe: Globe2,
-  newspaper: Newspaper,
+/** Laptop + tablet mockups exported from Figma ("Devices / <solution>"), 1410x1140 each. */
+const deviceImages: Record<Solution["slug"], string> = {
+  "news-monitoring": "/images/solutions/cta-devices-news-monitoring.webp",
+  "social-media-monitoring": "/images/solutions/cta-devices-social-media-monitoring.webp",
+  "digital-research": "/images/solutions/cta-devices-digital-research.webp",
 };
 
 export function SolutionContactSection({
@@ -17,11 +19,11 @@ export function SolutionContactSection({
   solution: Solution;
   content: SolutionContent;
 }) {
-  const HeroIcon = solutionIcons[solution.icon];
+  const deviceImage = deviceImages[solution.slug];
   return (
     <section className="pb-8 pt-8">
       <Container>
-        <div className="relative overflow-hidden rounded-4xl bg-linear-to-r from-[#a71920] via-[#a52b30] to-[#d39394] p-8 text-white sm:p-12 lg:p-14">
+        <div className="relative grid overflow-hidden rounded-4xl bg-linear-to-r from-[#a71920] via-[#a52b30] to-[#d39394] p-8 text-white sm:p-12 lg:grid-cols-[1fr_.8fr] lg:items-center lg:p-14">
           <div className="relative max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/75">
               {content.details.sections.footerEyebrow}
@@ -39,9 +41,19 @@ export function SolutionContactSection({
               </Link>
             </Button>
           </div>
-          <div className="pointer-events-none absolute -bottom-16 -right-5 hidden size-64 items-center justify-center rounded-full border border-white/20 text-white/15 md:flex">
-            <HeroIcon className="size-28" aria-hidden="true" />
-          </div>
+          {deviceImage ? (
+            <div className="relative mx-auto mt-8 w-full max-w-[470px] lg:-my-6 lg:mt-0">
+              <Image
+                src={deviceImage}
+                alt={content.products.map((product) => product.title).join(", ")}
+                width={1410}
+                height={1140}
+                quality={90}
+                sizes="(min-width: 1024px) 470px, 90vw"
+                className="h-auto w-full"
+              />
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>

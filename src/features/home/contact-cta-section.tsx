@@ -18,9 +18,9 @@ export async function ContactCtaSection() {
             <p className="mt-3 max-w-[590px] text-sm leading-5 text-white/85 sm:text-base sm:leading-[1.4]">{t('description')}</p>
             <Button asChild variant="white" className="mt-5 px-5 font-semibold"><Link href="/trial-submission">{t('join')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
           </div>
-          <div className="relative mx-auto -mb-16 mt-8 flex h-[250px] w-full max-w-[400px] translate-y-5 items-end justify-center overflow-hidden sm:h-[290px] lg:mb-[-72px] lg:mt-0 lg:h-[290px] lg:translate-y-7">
-            <Image src="/images/home/phone-socindex.webp" alt={t('phoneScreensAlt')} width={1040} height={2140} quality={90} className="relative z-10 h-[255px] w-auto translate-x-7 rotate-[-7deg] rounded-[24px] object-cover shadow-2xl sm:h-[310px]" />
-            <Image src="/images/home/phone-newstensity.webp" alt="" width={1040} height={2140} quality={90} className="relative h-[225px] w-auto -translate-x-2 rotate-[8deg] rounded-[24px] object-cover shadow-2xl sm:h-[275px]" />
+          {/* Laptop + tablets for all five products, exported from Figma ("Devices / Home"). */}
+          <div className="relative mx-auto mt-8 w-full max-w-[480px] lg:-my-4 lg:mt-0">
+            <Image src="/images/home/cta-devices-home.webp" alt={t('deviceScreensAlt')} width={1440} height={1149} quality={90} sizes="(min-width: 1024px) 480px, 90vw" className="h-auto w-full" />
           </div>
         </div>
       </Container>
