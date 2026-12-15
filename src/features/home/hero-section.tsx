@@ -9,7 +9,7 @@ import {HeroVisual} from './hero-visual';
 export async function HeroSection() {
   const t = await getTranslations('home.hero');
   const titleSecond = t('titleSecond').split(' ');
-  const notificationItems = ['newsTrending', 'socialVolume', 'earlyWarning', 'audienceInsight', 'sentimentShift', 'mediaMonitoring', 'competitorMention', 'reportReady'].map((key) => t(`notifications.${key}`));
+  const notificationItems = ['newsTrending', 'socialVolume', 'earlyWarning', 'audienceInsight', 'sentimentShift', 'mediaMonitoring', 'competitorMention', 'reportReady', 'keywordSpike', 'crisisRisk'].map((key) => t(`notifications.${key}`));
 
   return (
     <section id="home" className="hero-grid relative isolate overflow-hidden bg-surface-blush pb-0 pt-8 sm:pt-10">

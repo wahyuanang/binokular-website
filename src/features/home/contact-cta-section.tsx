@@ -20,7 +20,7 @@ export async function ContactCtaSection() {
           </div>
           {/* Laptop + tablets for all five products, exported from Figma ("Devices / Home"). */}
           <div className="relative mx-auto mt-8 w-full max-w-[480px] lg:-my-4 lg:mt-0">
-            <Image src="/images/home/cta-devices-home.webp" alt={t('deviceScreensAlt')} width={1440} height={1149} quality={90} sizes="(min-width: 1024px) 480px, 90vw" className="h-auto w-full" />
+            <Image src="/images/home/cta-devices-home.webp" alt={t('deviceScreensAlt')} width={1440} height={1149} quality={100} sizes="(min-width: 1024px) 960px, 100vw" className="h-auto w-full" />
           </div>
         </div>
       </Container>

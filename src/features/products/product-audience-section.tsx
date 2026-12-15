@@ -13,7 +13,7 @@ export async function ProductAudienceSection({ product, audience }: ProductAudie
   const items = audience.cases.map((item, index) => ({
     ...item,
     number: String(index + 1).padStart(2, "0"),
-    image: product.visual,
+    image: item.image ?? product.visual,
     imageAlt: audience.imageAlt,
   }));
 

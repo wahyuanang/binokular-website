@@ -49,10 +49,10 @@ export const socindex: Product = {
         description: 'For corporations and brands that want to stay ahead of public perception. See how each team uses Socindex.',
         imageAlt: 'Socindex dashboard preview',
         cases: [
-          {navTitle: 'Campaign & Marketing Teams', title: 'Campaign & Marketing Teams', description: 'Shape campaign strategy with audience insight and influencer mapping.', points: ['Follow campaign hashtags as they trend', 'Track audience response in real time', 'Spot influencers already talking about you']},
-          {navTitle: 'Social Media Strategists', title: 'Social Media Strategists', description: 'Identify key players and the narratives worth responding to.', points: ['Understand audience sentiment', 'Find conversations gaining momentum', 'Benchmark your share of voice']},
-          {navTitle: 'Researchers & Analysts', title: 'Researchers & Analysts', description: 'Turn large-scale social conversations into structured, useful insight.', points: ['Explore topics across platforms', 'Compare audience groups and periods', 'Use verified data in your analysis']},
-          {navTitle: 'PR & Crisis Teams', title: 'PR & Crisis Teams', description: 'Catch reputational shifts early and coordinate a confident response.', points: ['Get alerts for emerging issues', 'Track conversation volume and sentiment', 'Share clear reports with stakeholders']},
+          {navTitle: 'Campaign & Marketing Teams', title: 'Campaign & Marketing Teams', description: 'Boost your marketing ROI by tracking audience reactions, engagement, and trends to refine messaging and targeting.', points: ['Follow campaign keywords and hashtags in real time', 'Track audience reactions and engagement', 'Spot influencers driving the conversation'], image: '/images/products/audience/socindex-campaign-marketing.webp'},
+          {navTitle: 'Social Media Strategists', title: 'Social Media Strategists', description: 'See which conversations gain momentum and which voices drive them, across 10+ platforms in one dashboard.', points: ['AI-labeled sentiment, verified by human experts', 'Track conversation spikes and top authors', 'Monitor 10+ platforms from one dashboard'], image: '/images/products/audience/socindex-social-strategists.webp'},
+          {navTitle: 'Researchers & Analysts', title: 'Researchers & Analysts', description: 'Rich, real-time social media data for studying opinions, trends, and behavior, vetted by both AI and human experts.', points: ['Real-time data from 10+ platforms', 'Study opinions, trends, and behavior', 'Data vetted by AI and human experts'], image: '/images/products/audience/socindex-researchers-analysts.webp'},
+          {navTitle: 'PR & Crisis Teams', title: 'PR & Crisis Teams', description: 'Monitor media buzz and social chatter in real time, measure campaign impact, and detect potential crises early.', points: ['Real-time monitoring of social conversations', 'Identify influencers driving the conversation', 'Detect potential crises before they escalate'], image: '/images/products/audience/socindex-pr-crisis.webp'},
         ],
       },
       family: {
@@ -64,6 +64,66 @@ export const socindex: Product = {
         description: 'Try Socindex free and get your first report from real conversations.',
         primary: 'Start Free Trial',
         secondary: 'Talk to Sales',
+      },
+    },
+    id: {
+      category: 'Pemantauan Media Sosial',
+      description: 'Ketahui apa yang sebenarnya dikatakan media sosial tentang brand Anda. Setiap penyebutan, setiap platform, dan artinya bagi Anda, dalam satu dashboard.',
+      coverage: ['X (Twitter)', 'Facebook', 'Instagram', 'Threads', 'TikTok', 'YouTube', 'LinkedIn', 'Blog', 'Forum', 'Ulasan Google'],
+      hero: {cta: 'Mulai Pantau Sekarang', alert: '#MerekAnda trending', exportLabel: 'Ekspor Laporan'},
+      difference: {
+        headline: [
+          {text: 'Data tanpa manusia hanyalah', accent: 'angka.'},
+          {text: 'Manusia tanpa data hanyalah', accent: 'menebak.'},
+        ],
+        description: 'Socindex memadukan analisis AI yang cepat dengan keahlian manusia. AI mendeteksi tren dan sentimen, dan analis kami memverifikasi akurasinya. Anda mendapat yang terbaik dari keduanya: teknologi dan penilaian.',
+        metrics: [
+          {value: 'Tanpa batas', label: 'Kata kunci, akun, hashtag', detail: 'Pantau data per akun, kata kunci, dan hashtag. Tanpa kuota yang perlu diatur.', icon: 'infinity'},
+          {value: '10', label: 'Platform, satu dashboard', detail: 'X, Facebook, Instagram, Threads, TikTok, YouTube, LinkedIn, blog, forum, Ulasan Google.', icon: 'grid'},
+          {value: '24/7', label: 'Pemantauan real-time', detail: 'Tak ada percakapan penting yang terlewat. Dashboard dapat diakses kapan saja.', icon: 'clock'},
+        ],
+      },
+      features: {
+        title: 'Cakupan menyeluruh, insight yang dapat ditindaklanjuti',
+        description: 'Socindex memantau setiap platform utama sepanjang waktu dan mengubah keramaian menjadi laporan yang bisa ditindaklanjuti, baik soal reputasi brand, buzz kompetitor, maupun umpan balik kampanye.',
+        cards: [
+          {title: 'Sentimen akurat, AI + NLP', description: 'AI dan NLP buatan kami melabeli setiap data sebagai positif, netral, atau negatif, lalu analis memeriksa kasus-kasus yang meragukan.', icon: 'trend', tone: 'dark'},
+          {title: 'Pantau per akun, kata kunci, hashtag', description: 'Daftarkan sebanyak yang Anda butuhkan. Tidak ada kuota yang perlu diatur.', icon: 'chart', tags: ['#merekanda', '@kompetitor', '"peluncuran produk"']},
+          {title: 'Real-time, 24/7', description: 'Satu dashboard yang bisa dibuka seluruh tim kapan saja, dari perangkat apa pun.', icon: 'live'},
+          {title: 'Database influencer', description: 'Temukan influencer nano, mikro, dan mega yang sudah membicarakan industri Anda.', icon: 'users', tone: 'red'},
+          {title: 'Social Networking', description: 'Temukan orang dan komunitas yang membentuk percakapan seputar brand Anda.', icon: 'chart'},
+          {title: 'Laporan khusus yang dapat ditindaklanjuti', description: 'Laporan yang disusun sesuai pertanyaan Anda, ditinjau analis sebelum sampai kepada Anda.', icon: 'file'},
+        ],
+      },
+      process: {
+        title: 'Metode Socindex',
+        description: 'Kami menebar jaring luas di setiap platform utama, lalu menyaring hasilnya, sehingga Anda mendapat gambaran menyeluruh tentang percakapan.',
+        steps: [
+          {title: 'Pilih yang dipantau', description: 'Tentukan kata kunci, hashtag, akun, atau topik. Tambahkan sebanyak yang dibutuhkan tim Anda.', tags: ['merekanda', '@kompetitor', '#kampanye2026', '+ Tambah kata kunci'], visual: 'tracking-list'},
+          {title: 'Kumpulkan & beri label', description: 'AI memproses penyebutan dari 10+ platform dan secara otomatis mengklasifikasikan setiap percakapan berdasarkan sentimen secara real-time.', tags: ['Positif', 'Netral', 'Negatif'], visual: 'ai-processing'},
+          {title: 'Verifikasi & laporkan', description: 'Analis menyempurnakan hasil dan menyajikan laporan khusus tentang reputasi, kompetitor, dan kampanye. Ekspor laporan dalam Excel, PDF, atau PowerPoint.', tags: [], visual: 'verified-report'},
+        ],
+      },
+      audience: {
+        title: 'Siapa yang dapat menggunakan Socindex?',
+        description: 'Untuk korporasi dan brand yang ingin selangkah lebih maju dari persepsi publik. Lihat bagaimana setiap tim memakai Socindex.',
+        imageAlt: 'Pratinjau dashboard Socindex',
+        cases: [
+          {navTitle: 'Tim Kampanye & Marketing', title: 'Tim Kampanye & Marketing', description: 'Tingkatkan ROI marketing dengan memantau reaksi audiens, engagement, dan tren untuk menyempurnakan pesan dan targeting.', points: ['Ikuti kata kunci dan hashtag kampanye secara real-time', 'Pantau reaksi audiens dan engagement', 'Temukan influencer yang menggerakkan percakapan'], image: '/images/products/audience/socindex-campaign-marketing.webp'},
+          {navTitle: 'Social Media Strategist', title: 'Social Media Strategist', description: 'Lihat percakapan mana yang menguat dan siapa yang menggerakkannya, di 10+ platform dalam satu dashboard.', points: ['Sentimen berlabel AI, diverifikasi pakar manusia', 'Pantau lonjakan percakapan dan penulis teratas', 'Pantau 10+ platform dari satu dashboard'], image: '/images/products/audience/socindex-social-strategists.webp'},
+          {navTitle: 'Peneliti & Analis', title: 'Peneliti & Analis', description: 'Data media sosial real-time yang kaya untuk mempelajari opini, tren, dan perilaku, diperiksa oleh AI sekaligus pakar manusia.', points: ['Data real-time dari 10+ platform', 'Pelajari opini, tren, dan perilaku', 'Data diperiksa AI dan pakar manusia'], image: '/images/products/audience/socindex-researchers-analysts.webp'},
+          {navTitle: 'Tim PR & Krisis', title: 'Tim PR & Krisis', description: 'Pantau buzz media dan percakapan sosial secara real-time, ukur dampak kampanye, dan deteksi potensi krisis sejak dini.', points: ['Pemantauan percakapan sosial secara real-time', 'Identifikasi influencer yang menggerakkan percakapan', 'Deteksi potensi krisis sebelum membesar'], image: '/images/products/audience/socindex-pr-crisis.webp'},
+        ],
+      },
+      family: {
+        titleLines: ['Butuh lebih dari media sosial? Lengkapi gambarannya.'],
+        description: 'Padukan Socindex dengan pemantauan berita atau riset pakar. Tim yang sama, pengalaman dashboard yang sama, satu mitra untuk semua kebutuhan media.',
+      },
+      cta: {
+        title: 'Lihat apa kata orang tentang brand Anda, mulai hari ini',
+        description: 'Coba Socindex gratis dan dapatkan laporan pertama dari percakapan nyata.',
+        primary: 'Mulai Uji Coba Gratis',
+        secondary: 'Hubungi Sales',
       },
     },
   },

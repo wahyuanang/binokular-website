@@ -1,7 +1,7 @@
 import type {Product, ProductContent} from '@/types/product';
 
 const metrics: ProductContent['difference']['metrics'] = [
-  {value: '12,000+', label: 'Media outlets', detail: 'Online, newspapers, magazines, tabloids, TV, and radio.', icon: 'infinity'},
+  {value: '10,000+', label: 'Media outlets', detail: 'Online, newspapers, magazines, tabloids, TV, and radio.', icon: 'infinity'},
   {value: '200', label: 'Print titles', detail: 'Newspapers, magazines, and tabloids.', icon: 'grid'},
   {value: '34', label: 'TV & radio channels', detail: 'Broadcast media monitored every day.', icon: 'clock'},
 ];
@@ -27,12 +27,12 @@ export const binoPremium: Product = {
   content: {
     en: {
       category: 'Premium Media Monitoring',
-      description: 'Premium news monitoring with analyst-verified coverage from 12,000+ media outlets, tailored to the issues that matter to your organization.',
+      description: 'Premium news monitoring with analyst-verified coverage from 10,000+ media outlets, tailored to the issues that matter to your organization.',
       coverage,
       hero: {cta: 'Start Monitoring Now', alert: 'Critical issue alert', exportLabel: 'Export Report'},
       difference: {
         headline: [{text: 'Speed from AI.'}, {text: '', accent: 'Reliability from people.'}],
-        description: 'AI processes coverage from more than 12,000 media outlets in real time. Our analysts check every result and decide what it means for you, so you can rely on it when quality matters most.',
+        description: 'AI processes coverage from more than 10,000 media outlets in real time. Our analysts check every result and decide what it means for you, so you can rely on it when quality matters most.',
         metrics,
       },
       features: {
@@ -54,28 +54,28 @@ export const binoPremium: Product = {
         description: 'For corporations and institutions that cannot afford to miss a single headline. See how each team uses it.',
         imageAlt,
         cases: [
-          {navTitle: 'PR & Communications', title: 'PR & Communications', description: 'Real-time updates on the coverage that matters to your brand.', points: ['Daily clipping from 12,000+ media outlets', 'Personalized alerts for critical issues', 'Reports ready for leadership briefings']},
-          {navTitle: 'Crisis Management', title: 'Crisis Management', description: 'Spot emerging issues early and coordinate your response with verified coverage.', points: ['Early warnings for critical topics', 'Track coverage across regions and channels', 'Keep stakeholders aligned with clear reports']},
-          {navTitle: 'Marketing & Brand', title: 'Marketing & Brand', description: 'Measure how campaigns and brand stories travel across the media.', points: ['Compare brand and competitor visibility', 'Understand sentiment and share of voice', 'See campaign coverage in one dashboard']},
-          {navTitle: 'Government Relations', title: 'Government Relations', description: 'Follow public issues and policy conversations across national and local media.', points: ['Monitor relevant issues and institutions', 'Follow coverage from national to regional outlets', 'Build a reliable record for briefings']},
+          {navTitle: 'PR & Communications', title: 'PR & Communications', description: 'Real-time updates on the coverage that matters to your brand.', points: ['Daily clipping from 10,000+ media outlets', 'Real-time monitoring across TV, radio, print, and online', 'Reports ready for leadership briefings'], image: '/images/products/audience/bino-premium-pr-communications.webp'},
+          {navTitle: 'Crisis Management', title: 'Crisis Management', description: 'Spot emerging issues early and respond with verified coverage from national to local media.', points: ['Real-time insights as coverage develops', 'Coverage from tier 1 national to tier 3 local outlets', 'Analyst-reviewed reports to align stakeholders'], image: '/images/products/audience/bino-premium-crisis-management.webp'},
+          {navTitle: 'Marketing & Brand', title: 'Marketing & Brand', description: 'See how campaigns and brand stories travel across newspapers, TV, radio, and online media.', points: ['Compare brand and competitor visibility', 'Understand sentiment across media types', 'Custom dashboards for campaign coverage'], image: '/images/products/audience/bino-premium-marketing-brand.webp'},
+          {navTitle: 'Government Relations', title: 'Government Relations', description: 'Follow public issues and policy coverage from national headlines to regional news.', points: ['Monitor the issues and institutions you follow', 'Filter coverage by region, media type, or metric', 'Build a reliable coverage record for briefings'], image: '/images/products/audience/bino-premium-government-relations.webp'},
         ],
       },
       family: {titleLines: familyTitleLines},
       cta: {
         title: 'Never miss a headline that matters',
-        description: 'Try Bino Premium and see your brand coverage across 12,000+ media outlets.',
+        description: 'Try Bino Premium and see your brand coverage across 10,000+ media outlets.',
         primary: 'Start Free Trial',
         secondary: 'Talk to Sales',
       },
     },
     id: {
       category: 'Pemantauan Media Premium',
-      description: 'Pemantauan berita premium dengan pemberitaan dari lebih dari 12.000 media yang diverifikasi analis dan disesuaikan dengan isu penting bagi organisasi Anda.',
+      description: 'Pemantauan berita premium dengan pemberitaan dari lebih dari 10.000 media yang diverifikasi analis dan disesuaikan dengan isu penting bagi organisasi Anda.',
       coverage,
       hero: {cta: 'Mulai Monitoring', alert: 'Peringatan isu penting', exportLabel: 'Ekspor Laporan'},
       difference: {
         headline: [{text: 'Kecepatan dari AI.'}, {text: '', accent: 'Keandalan dari manusia.'}],
-        description: 'AI memproses pantauan dari lebih dari 12.000 media secara real-time. Analis kami memeriksa setiap hasil agar Anda dapat mengandalkannya.',
+        description: 'AI memproses pantauan dari lebih dari 10.000 media secara real-time. Analis kami memeriksa setiap hasil agar Anda dapat mengandalkannya.',
         metrics,
       },
       features: {
@@ -97,16 +97,16 @@ export const binoPremium: Product = {
         description: 'Untuk perusahaan dan institusi yang tidak ingin melewatkan satu pun berita penting. Lihat kebutuhan setiap tim.',
         imageAlt,
         cases: [
-          {navTitle: 'PR & Komunikasi', title: 'PR & Komunikasi', description: 'Pembaruan real-time tentang pemberitaan yang penting bagi brand Anda.', points: ['Kliping harian dari 12.000+ media', 'Notifikasi khusus untuk isu penting', 'Laporan siap untuk pengarahan pimpinan']},
-          {navTitle: 'Manajemen Krisis', title: 'Manajemen Krisis', description: 'Temukan isu sejak dini dan koordinasikan respons dengan pantauan media terverifikasi.', points: ['Peringatan dini untuk topik penting', 'Pantau pemberitaan lintas wilayah dan kanal', 'Selaraskan pemangku kepentingan melalui laporan']},
-          {navTitle: 'Marketing & Brand', title: 'Marketing & Brand', description: 'Ukur jangkauan kampanye dan cerita brand di berbagai media.', points: ['Bandingkan visibilitas brand dan kompetitor', 'Pahami sentimen dan share of voice', 'Lihat pemberitaan kampanye dalam satu dashboard']},
-          {navTitle: 'Hubungan Pemerintah', title: 'Hubungan Pemerintah', description: 'Pantau isu publik dan kebijakan di media nasional maupun lokal.', points: ['Pantau isu dan institusi terkait', 'Ikuti berita nasional hingga daerah', 'Susun arsip yang tepercaya untuk pengarahan']},
+          {navTitle: 'PR & Komunikasi', title: 'PR & Komunikasi', description: 'Pembaruan real-time tentang pemberitaan yang penting bagi brand Anda.', points: ['Kliping harian dari 10.000+ media', 'Pemantauan real-time di TV, radio, cetak, dan daring', 'Laporan siap untuk pengarahan pimpinan'], image: '/images/products/audience/bino-premium-pr-communications.webp'},
+          {navTitle: 'Manajemen Krisis', title: 'Manajemen Krisis', description: 'Temukan isu sejak dini dan tanggapi dengan pemberitaan terverifikasi dari media nasional hingga lokal.', points: ['Insight real-time seiring berkembangnya pemberitaan', 'Pemberitaan dari media nasional tier 1 hingga lokal tier 3', 'Laporan yang ditinjau analis untuk menyelaraskan pemangku kepentingan'], image: '/images/products/audience/bino-premium-crisis-management.webp'},
+          {navTitle: 'Marketing & Brand', title: 'Marketing & Brand', description: 'Lihat bagaimana kampanye dan cerita brand menyebar di koran, TV, radio, dan media daring.', points: ['Bandingkan visibilitas brand dan kompetitor', 'Pahami sentimen di berbagai jenis media', 'Dashboard khusus untuk pemberitaan kampanye'], image: '/images/products/audience/bino-premium-marketing-brand.webp'},
+          {navTitle: 'Hubungan Pemerintah', title: 'Hubungan Pemerintah', description: 'Ikuti isu publik dan pemberitaan kebijakan dari berita nasional hingga media daerah.', points: ['Pantau isu dan institusi yang Anda ikuti', 'Saring pemberitaan menurut wilayah, jenis media, atau metrik', 'Susun arsip pemberitaan yang tepercaya untuk pengarahan'], image: '/images/products/audience/bino-premium-government-relations.webp'},
         ],
       },
       family: {titleLines: familyTitleLines},
       cta: {
         title: 'Jangan lewatkan berita yang penting',
-        description: 'Coba Bino Premium dan lihat pantauan brand Anda di lebih dari 12.000 media.',
+        description: 'Coba Bino Premium dan lihat pantauan brand Anda di lebih dari 10.000 media.',
         primary: 'Mulai Uji Coba Gratis',
         secondary: 'Hubungi Sales',
       },

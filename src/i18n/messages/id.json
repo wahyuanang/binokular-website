@@ -29,7 +29,9 @@
         "sentimentShift": "Perubahan sentimen terdeteksi",
         "mediaMonitoring": "Pemberitaan media terpantau",
         "competitorMention": "Penyebutan kompetitor terpantau",
-        "reportReady": "Laporan harian siap"
+        "reportReady": "Laporan harian siap",
+        "keywordSpike": "Penyebutan kata kunci melonjak",
+        "crisisRisk": "Risiko krisis sedang dipantau"
       },
       "showcaseAlt": "Dasbor Binokular, Newstensity, Socindex, Jangkara, dan Jasvara",
       "slides": {
@@ -258,42 +260,45 @@
       "title": "Dari Insight ke Dampak: Kendalikan Pasar, Perjelas Keputusan",
       "description": "Angka memberi tahu apa yang terjadi. Kami membantu memahami artinya bagi bisnis Anda dan langkah berikutnya.",
       "cases": {
-        "campaignManagers": {
-          "title": "Semua orang membicarakan AI. Namun, apakah AI cukup untuk menyelesaikan masalah Anda?",
-          "description": "Kami berfokus pada dampak, bukan sekadar angka. Sentimen dalam laporan hanyalah angka sampai seseorang menjelaskan artinya bagi bisnis Anda. AI mempercepat analisis, dan para ahli kami membantu menentukan keputusan yang tepat.",
+        "controlMarket": {
+          "navTitle": "Kendalikan Pasar",
+          "title": "Kendalikan Pasar dengan Pemantauan Media Berbasis AI",
+          "description": "Dengan pengalaman lebih dari 10 tahun, kecerdasan buatan (AI) kami dilatih dengan data spesifik sehingga Anda dapat memperoleh insight dengan kecepatan, akurasi, dan kedalaman analisis yang belum pernah ada sebelumnya. Berikut cara AI meningkatkan insight dan menyederhanakan proses pemantauan melalui:",
           "points": {
-            "aiLabeling": "Label AI diverifikasi manusia",
-            "businessImpact": "Dampak, bukan sekadar sentimen",
-            "earlyWarning": "Peringatan dini isu",
-            "expertRecommendations": "Rekomendasi ahli",
-            "independentReview": "Sudut pandang independen"
+            "nlpSentiment": "Natural language processing untuk analisis sentimen",
+            "predictiveAnalytics": "Analitik prediktif",
+            "automatedAnalysis": "Analisis otomatis",
+            "automatedRecommendation": "Rekomendasi otomatis",
+            "anomalyDetection": "Deteksi anomali"
           },
-          "imageAlt": "Dasbor intelijen media berbantuan AI",
-          "navTitle": "Manajer Kampanye"
+          "imageAlt": "Dasbor analitik berbasis AI pada monitor dengan pemandangan kota di malam hari"
         },
-        "socialStrategists": {
-          "title": "Ubah asumsi menjadi insight dan tentukan keputusan yang tepat",
-          "description": "Saat satu unggahan dapat memengaruhi brand, Anda membutuhkan lebih dari sekadar asumsi. Pahami arti percakapan media dan sosial untuk langkah berikutnya.",
+        "turnAssumption": {
+          "navTitle": "Ubah Asumsi",
+          "title": "Ubah asumsi menjadi insight, buat keputusan Anda lebih tepat",
+          "description": "Di era ketika satu cuitan bisa membangun atau menjatuhkan brand Anda, pemantauan media dan media sosial bukan lagi kemewahan, melainkan kebutuhan. Pemantauan ini membantu bisnis Anda untuk:",
           "points": {
-            "audienceSentiment": "Pahami sentimen audiens",
-            "trendingTopics": "Temukan topik yang mulai berkembang",
-            "shareOfVoice": "Pantau porsi percakapan brand",
-            "competitorBenchmark": "Bandingkan dengan kompetitor"
+            "protectReputation": "Melindungi dan mengelola reputasi",
+            "emergingTrends": "Mengidentifikasi tren dan peluang yang sedang berkembang",
+            "publicSentiment": "Mengukur sentimen publik",
+            "strategicDecisions": "Mendukung pengambilan keputusan strategis"
           },
-          "imageAlt": "Grafik analisis sentimen audiens",
-          "navTitle": "Strategi Media Sosial"
+          "imageAlt": "Dua profesional berdiskusi tentang grafik data di ruang rapat"
         },
-        "digitalMarketers": {
-          "title": "Ketahui pesan berikutnya dan kanal yang tepat",
-          "description": "Lihat narasi dan kanal yang menggerakkan audiens agar setiap kampanye dimulai dari bukti, bukan dugaan.",
+        "boostImpact": {
+          "navTitle": "Tingkatkan Dampak PR",
+          "title": "Tingkatkan dampak Anda sebagai PR, pemasar digital, & peneliti",
+          "description": "Solusi kami membantu Anda memantau data dari berita, TV, radio, media sosial, e-commerce, dan banyak lagi untuk membentuk narasi, mengelola krisis, dan mengukur dampak kampanye Anda. Kami menawarkan:",
           "points": {
-            "campaignPerformance": "Ukur performa kampanye",
-            "bestChannel": "Temukan kanal yang paling efektif",
-            "audienceSegment": "Jangkau segmen audiens yang tepat",
-            "contentTiming": "Tentukan waktu publikasi yang tepat"
+            "realtimeFeedback": "Umpan balik pelanggan secara real-time",
+            "competitiveIntelligence": "Competitive intelligence",
+            "crisisManagement": "Manajemen krisis",
+            "influencerIdentification": "Identifikasi influencer",
+            "contentInspiration": "Inspirasi konten",
+            "reputationManagement": "Manajemen reputasi",
+            "productPenetration": "Penetrasi produk"
           },
-          "imageAlt": "Word cloud percakapan audiens digital",
-          "navTitle": "Pemasar Digital"
+          "imageAlt": "Profesional menganalisis data pada layar digital transparan"
         }
       }
     },

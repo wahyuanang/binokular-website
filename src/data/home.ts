@@ -1,21 +1,21 @@
 export const homeUseCases = [
   {
     number: '01',
-    key: 'campaignManagers',
-    points: ['aiLabeling', 'businessImpact', 'earlyWarning', 'expertRecommendations', 'independentReview'],
-    image: '/images/home/ai-dashboard.webp',
+    key: 'controlMarket',
+    points: ['nlpSentiment', 'predictiveAnalytics', 'automatedAnalysis', 'automatedRecommendation', 'anomalyDetection'],
+    image: '/images/home/action-control-market.webp',
   },
   {
     number: '02',
-    key: 'socialStrategists',
-    points: ['audienceSentiment', 'trendingTopics', 'shareOfVoice', 'competitorBenchmark'],
-    image: '/images/elements/sentiment-chart.svg',
+    key: 'turnAssumption',
+    points: ['protectReputation', 'emergingTrends', 'publicSentiment', 'strategicDecisions'],
+    image: '/images/home/action-turn-assumption.webp',
   },
   {
     number: '03',
-    key: 'digitalMarketers',
-    points: ['campaignPerformance', 'bestChannel', 'audienceSegment', 'contentTiming'],
-    image: '/images/home/word-cloud.webp',
+    key: 'boostImpact',
+    points: ['realtimeFeedback', 'competitiveIntelligence', 'crisisManagement', 'influencerIdentification', 'contentInspiration', 'reputationManagement', 'productPenetration'],
+    image: '/images/home/action-boost-impact.webp',
   },
 ] as const;
 

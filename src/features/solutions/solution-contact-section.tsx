@@ -48,8 +48,8 @@ export function SolutionContactSection({
                 alt={content.products.map((product) => product.title).join(", ")}
                 width={1410}
                 height={1140}
-                quality={90}
-                sizes="(min-width: 1024px) 470px, 90vw"
+                quality={100}
+                sizes="(min-width: 1024px) 940px, 100vw"
                 className="h-auto w-full"
               />
             </div>

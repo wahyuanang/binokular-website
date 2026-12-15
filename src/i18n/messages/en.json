@@ -29,7 +29,9 @@
         "sentimentShift": "Sentiment shift detected",
         "mediaMonitoring": "Media coverage monitored",
         "competitorMention": "Competitor mentions tracked",
-        "reportReady": "Daily report is ready"
+        "reportReady": "Daily report is ready",
+        "keywordSpike": "Keyword mentions are spiking",
+        "crisisRisk": "Crisis risk is being monitored"
       },
       "showcaseAlt": "Binokular, Newstensity, Socindex, Jangkara and Jasvara dashboards",
       "slides": {
@@ -258,42 +260,45 @@
       "title": "From Insight to Impact: Control Your Market, Clarify Your Decisions",
       "description": "Numbers tell you what happened. We show you what it means for your business, and what to do next.",
       "cases": {
-        "campaignManagers": {
-          "title": "Everybody talks about AI. But is it enough to solve your problem?",
-          "description": "While others talk about numbers, we talk about impact. Sentiment in a report is just a number until someone explains what it means for your business next month. AI gives you the fastest analysis, and our experts turn it into the right decision.",
+        "controlMarket": {
+          "navTitle": "Control Market",
+          "title": "Control Market with AI-Powered Media Monitoring",
+          "description": "With more than 10 years of experience, our artificial intelligence is trained with specific data, ensuring you to boost your capabilities in gaining insights at unprecedented speed, accuracy, and depth of analysis. We'll explore how AI is enhancing insights and streamlining the monitoring process through:",
           "points": {
-            "aiLabeling": "AI labeling, human-verified",
-            "businessImpact": "Impact, not just sentiment",
-            "earlyWarning": "Early warning on issues",
-            "expertRecommendations": "Expert recommendations",
-            "independentReview": "Independent second opinion"
+            "nlpSentiment": "Natural language processing for sentiment analysis",
+            "predictiveAnalytics": "Predictive analytics",
+            "automatedAnalysis": "Automated analysis",
+            "automatedRecommendation": "Automated recommendation",
+            "anomalyDetection": "Anomaly detection"
           },
-          "imageAlt": "AI-assisted media intelligence dashboard",
-          "navTitle": "Campaign Managers"
+          "imageAlt": "AI-powered analytics dashboard on a monitor overlooking a city at night"
         },
-        "socialStrategists": {
-          "title": "Turn assumptions into insights and make the right decisions",
-          "description": "In an era where a single post can make or break your brand, you need more than assumptions. See what media and social conversations really mean for your next move.",
+        "turnAssumption": {
+          "navTitle": "Turn Assumption",
+          "title": "Turn assumption into insight, make your decisions just right",
+          "description": "In an era where a single tweet can make or break your brand, media & social media monitoring is no longer a luxury – it's a necessity. It empowers your business to:",
           "points": {
-            "audienceSentiment": "Understand audience sentiment",
-            "trendingTopics": "Spot emerging topics",
-            "shareOfVoice": "Track share of voice",
-            "competitorBenchmark": "Benchmark competitors"
+            "protectReputation": "Protect and manage reputation",
+            "emergingTrends": "Identify emerging trends and opportunities",
+            "publicSentiment": "Gauge public sentiment",
+            "strategicDecisions": "Inform strategic decision-making"
           },
-          "imageAlt": "Audience sentiment analysis chart",
-          "navTitle": "Social Media Strategists"
+          "imageAlt": "Two business professionals discussing data charts in a meeting room"
         },
-        "digitalMarketers": {
-          "title": "Know what to say next, and where",
-          "description": "See which narratives and channels move your audience, so every campaign starts from evidence, not guesswork.",
+        "boostImpact": {
+          "navTitle": "Boost Impact PR",
+          "title": "Boost your impact as a PR, digital marketer, & researcher",
+          "description": "Our tools specifically assist you to monitor data from news, TV, radio, social media, e-commerce, and many more to shape narratives, manage crises, and measure the impact of your campaigns. We offer you:",
           "points": {
-            "campaignPerformance": "Measure campaign performance",
-            "bestChannel": "Find the best channels",
-            "audienceSegment": "Reach the right audience segments",
-            "contentTiming": "Choose the right time to publish"
+            "realtimeFeedback": "Real-time customer feedback",
+            "competitiveIntelligence": "Competitive intelligence",
+            "crisisManagement": "Crisis management",
+            "influencerIdentification": "Influencer identification",
+            "contentInspiration": "Content inspiration",
+            "reputationManagement": "Reputation management",
+            "productPenetration": "Product penetration"
           },
-          "imageAlt": "Digital audience conversation word cloud",
-          "navTitle": "Digital Marketers"
+          "imageAlt": "Professional analyzing data on a transparent digital screen"
         }
       }
     },

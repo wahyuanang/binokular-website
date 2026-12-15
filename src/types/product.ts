@@ -33,6 +33,8 @@ export type ProductUseCase = {
   title: string;
   description: string;
   points: readonly string[];
+  /** Optional illustration for this card; falls back to the product visual. */
+  image?: string;
 };
 
 /** All text shown on a product page, in one language. */
