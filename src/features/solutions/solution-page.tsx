@@ -15,12 +15,14 @@ type SolutionPageProps = {
 /** Template shared by every solution page. All text comes from `data/solutions/<slug>.ts`. */
 export function SolutionPage({ solution, locale }: SolutionPageProps) {
   const content = getSolutionContent(solution, locale);
+  const newsMonitoringLayout = solution.slug === "news-monitoring";
+  const processLayout = newsMonitoringLayout || solution.slug === "social-media-monitoring";
 
   return (
     <div className="overflow-hidden pb-20">
       <SolutionHero content={content} />
-      <SolutionProcessSection content={content} />
-      <SolutionWhySection content={content} />
+      <SolutionProcessSection content={content} newsMonitoringLayout={processLayout} />
+      <SolutionWhySection content={content} newsMonitoringLayout={newsMonitoringLayout} />
       <SolutionAudienceSection content={content} />
       <SolutionProductsSection content={content} />
       <SolutionContactSection solution={solution} content={content} />

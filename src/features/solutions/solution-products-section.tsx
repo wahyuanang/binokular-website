@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
@@ -33,16 +33,14 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                     {product.description}
                   </p>
                   <div className="mt-5 flex items-start gap-3 rounded-2xl bg-primary p-4 text-white">
-                    <Check
+                    <Sparkles
                       className="mt-0.5 size-5 shrink-0"
                       aria-hidden="true"
                     />
                     <div>
-                      <h4 className="font-semibold">
-                        {content.details.sections.confidentDecisions}
-                      </h4>
+                      <h4 className="font-semibold">{product.highlightTitle ?? content.details.sections.confidentDecisions}</h4>
                       <p className="mt-1 text-sm leading-5 text-white/80">
-                        {content.details.sections.confidentDescription}
+                        {product.highlightDescription ?? content.details.sections.confidentDescription}
                       </p>
                     </div>
                   </div>
@@ -54,7 +52,7 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                   </Button>
                 </div>
                 <dl className="divide-y divide-border rounded-2xl border border-primary/70 bg-surface-muted px-5">
-                  {content.details.productFacts.map(({ label, value }) => (
+                  {(product.facts ?? content.details.productFacts).map(({ label, value }) => (
                     <div key={label} className="py-4">
                       <dt className="text-xs font-semibold uppercase tracking-wide text-primary">
                         {label}

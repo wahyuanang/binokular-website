@@ -12,7 +12,20 @@
     "about": "Tentang Kami",
     "contact": "Kontak",
     "contactUs": "Hubungi Kami",
-    "chooseLanguage": "Pilih bahasa, bahasa saat ini Indonesia"
+    "chooseLanguage": "Pilih bahasa, bahasa saat ini Indonesia",
+    "homeLink": "Beranda Binokular",
+    "submenu": {
+      "newsMonitoring": "Pemantauan Berita",
+      "socialMediaMonitoring": "Pemantauan Media Sosial",
+      "digitalResearch": "Riset Digital",
+      "binoPremium": "Bino Premium",
+      "newstensity": "Newstensity",
+      "socindex": "Socindex",
+      "jangkara": "Jangkara",
+      "aboutUs": "Tentang Kami",
+      "client": "Klien",
+      "career": "Karier"
+    }
   },
   "home": {
     "hero": {
@@ -83,7 +96,7 @@
       "dashboardAlt": "Pratinjau dasbor intelijen media"
     },
     "clients": {
-      "eyebrow": "DIPERCAYA ORGANISASI TERKEMUKA",
+      "eyebrow": "MITRA KAMI",
       "title": "Dipercaya Organisasi Terkemuka",
       "description": "Kami membantu organisasi lintas industri mengubah intelijen media menjadi wawasan bisnis yang bermakna.",
       "clientNumber": "Logo klien {number}",
@@ -129,7 +142,49 @@
         "mediaAudience": "Tanggapan audiens menunjukkan campuran dukungan, pertanyaan, dan kekhawatiran. Pahami isu di balik reaksi terkuat untuk menentukan respons berikutnya.",
         "mediaCompetitor": "Penyebutan kompetitor berkumpul di sekitar pengalaman pelanggan dan perbandingan produk. Pantau keunggulan yang diakui serta kebutuhan audiens yang belum terpenuhi."
       },
-      "description": "Lihat bagaimana percakapan membentuk persepsi terhadap merek, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin."
+      "description": "Lihat bagaimana percakapan membentuk persepsi terhadap merek, temukan hal yang perlu ditindaklanjuti, dan tentukan langkah berikutnya dengan yakin.",
+      "graph": {
+        "badge": "Grafik sosial",
+        "groups": "{count} kelompok",
+        "pan": "Geser jaringan",
+        "up": "Geser ke atas",
+        "down": "Geser ke bawah",
+        "left": "Geser ke kiri",
+        "right": "Geser ke kanan",
+        "reset": "Kembalikan posisi",
+        "zoom": "Perbesar atau perkecil jaringan",
+        "zoomIn": "Perbesar",
+        "zoomOut": "Perkecil",
+        "topic": "Topik",
+        "audience": "Audiens",
+        "creator": "Kreator / media"
+      },
+      "nodes": {
+        "Brand": "Brand",
+        "Campaign": "Kampanye",
+        "Audience": "Audiens",
+        "Creators": "Kreator",
+        "Customers": "Pelanggan",
+        "Followers": "Pengikut",
+        "News": "Berita",
+        "Community": "Komunitas",
+        "Retail": "Ritel",
+        "Reviews": "Ulasan",
+        "Fans": "Penggemar",
+        "Partners": "Mitra",
+        "Hashtags": "Tagar",
+        "Media": "Media",
+        "Events": "Acara",
+        "Shares": "Dibagikan",
+        "Positive": "Positif",
+        "Neutral": "Netral",
+        "Concerned": "Khawatir",
+        "Topics": "Topik",
+        "Competitor A": "Kompetitor A",
+        "Competitor B": "Kompetitor B",
+        "Industry": "Industri",
+        "Influencers": "Influencer"
+      }
     },
     "impact": {
       "eyebrow": "Binokular dalam aksi",
@@ -195,7 +250,10 @@
           "quote": "Kami dapat melihat hal yang penting dan bertindak sebelum masalah kecil menjadi besar.",
           "name": "Tim hubungan masyarakat"
         }
-      }
+      },
+      "feature": "Tampilkan testimoni dari {name}",
+      "position": "Testimoni {current} dari {total}",
+      "show": "Tampilkan testimoni {number}"
     },
     "products": {
       "eyebrow": "Produk kami",
@@ -291,7 +349,7 @@
           "description": "Solusi kami membantu Anda memantau data dari berita, TV, radio, media sosial, e-commerce, dan banyak lagi untuk membentuk narasi, mengelola krisis, dan mengukur dampak kampanye Anda. Kami menawarkan:",
           "points": {
             "realtimeFeedback": "Umpan balik pelanggan secara real-time",
-            "competitiveIntelligence": "Competitive intelligence",
+            "competitiveIntelligence": "Intelijen kompetitif",
             "crisisManagement": "Manajemen krisis",
             "influencerIdentification": "Identifikasi influencer",
             "contentInspiration": "Inspirasi konten",
@@ -324,7 +382,9 @@
           "title": "Intelijen Krisis",
           "description": "Deteksi isu yang berkembang lebih awal dan bantu tim merespons dengan konteks yang tepat."
         }
-      }
+      },
+      "previous": "Solusi sebelumnya",
+      "next": "Solusi berikutnya"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -359,11 +419,12 @@
     }
   },
   "footer": {
-    "description": "Binokular membantu organisasi memantau media online dan percakapan sosial agar tim dapat memahami isu dan mengambil tindakan dengan jelas.",
+    "description": "Binokular menyaring dan memantau informasi dari media daring maupun media sosial, lalu menyampaikannya kepada klien kami agar mereka dapat menangani berbagai masalah sejak dini.",
     "jakartaOffice": "Kantor Jakarta",
     "yogyakartaOffice": "Kantor Yogyakarta",
     "maps": "Google Maps",
-    "copyright": "© {year} Binokular. Hak cipta dilindungi."
+    "copyright": "© {year} Binokular. Hak cipta dilindungi.",
+    "tagline": "pemantauan media"
   },
   "product": {
     "trustedBy": {
@@ -388,6 +449,11 @@
       "explore": "Jelajahi",
       "currentlyViewing": "Sedang dilihat",
       "exploreProduct": "Jelajahi {name}"
+    },
+    "coverageLabel": "Jenis cakupan media",
+    "process": {
+      "trackingList": "Daftar pantauan",
+      "articles": "Artikel"
     }
   },
   "notFound": {
@@ -447,5 +513,10 @@
   },
   "loader": {
     "label": "Memuat halaman…"
+  },
+  "pagination": {
+    "previous": "Ke halaman sebelumnya",
+    "next": "Ke halaman berikutnya",
+    "label": "Navigasi halaman"
   }
 }

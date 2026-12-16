@@ -12,6 +12,9 @@ export type SolutionProduct = {
   label: string;
   image: string;
   imageAlt: string;
+  highlightTitle?: string;
+  highlightDescription?: string;
+  facts?: { label: string; value: string }[];
 };
 
 /** Metrics, steps, audiences and section labels of a solution page. */

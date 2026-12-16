@@ -19,7 +19,7 @@ const solutionIcons: Record<string, LucideIcon> = {
   "trending-up": TrendingUp,
 };
 
-export function SolutionWhySection({ content }: { content: SolutionContent }) {
+export function SolutionWhySection({ content, newsMonitoringLayout = false }: { content: SolutionContent; newsMonitoringLayout?: boolean }) {
   return (
     <section className="py-16 sm:py-20">
       <Container>
@@ -29,7 +29,7 @@ export function SolutionWhySection({ content }: { content: SolutionContent }) {
           description={content.details.sections.whyDescription}
         />
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <article className="relative flex min-h-64 flex-col justify-between overflow-hidden rounded-3xl bg-linear-to-br from-[#a71920] to-[#a43a3e] p-7 text-white shadow-lg sm:p-9">
+          <article className={`relative flex min-h-64 flex-col justify-between overflow-hidden rounded-3xl bg-linear-to-br from-[#a71920] to-[#a43a3e] p-7 text-white shadow-lg sm:p-9 ${newsMonitoringLayout ? "lg:min-h-[312px]" : ""}`}>
             <SolutionCircleRings className="-right-28 -top-40 opacity-70" />
             <p className="relative z-10 flex items-center gap-3 font-semibold">
               <span className="rounded-xl border border-white/20 bg-white/10 p-3">
@@ -52,9 +52,9 @@ export function SolutionWhySection({ content }: { content: SolutionContent }) {
               return (
                 <article
                   key={title}
-                  className="flex items-center gap-5 rounded-3xl border border-border bg-white p-6 shadow-sm"
+                  className={`flex items-center gap-5 rounded-3xl border border-border bg-white p-6 shadow-sm ${newsMonitoringLayout ? "min-h-[145px]" : ""}`}
                 >
-                  <span className="rounded-xl bg-primary p-3 text-white">
+                  <span className="shrink-0 rounded-xl bg-primary p-3.5 text-white">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>

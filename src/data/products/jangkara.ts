@@ -9,7 +9,7 @@ export const jangkara: Product = {
     en: {
       category: 'Digital Research',
       description: 'The story behind the data, told by experts. Research reports built on carefully verified data and expert industry analysis.',
-      coverage: ['Weekly Reports', 'Monthly Reports', 'Annual Reports', 'Industry Spotlight', 'Trending Issues', 'Custom Research'],
+      coverage: ['News Media', 'Social Media'],
       hero: {cta: 'Consult Our Team', alert: 'Trending Issue', exportLabel: 'Create Report'},
       difference: {
         headline: [{text: 'Numbers meet', accent: 'narratives.'}],
@@ -66,7 +66,7 @@ export const jangkara: Product = {
     id: {
       category: 'Riset Digital',
       description: 'Cerita di balik data, disampaikan oleh pakar. Laporan riset yang disusun dari data terverifikasi dan analisis industri oleh ahli.',
-      coverage: ['Laporan Mingguan', 'Laporan Bulanan', 'Laporan Tahunan', 'Industry Spotlight', 'Isu Terkini', 'Riset Khusus'],
+      coverage: ['Media Berita', 'Media Sosial'],
       hero: {cta: 'Konsultasi dengan Tim Kami', alert: 'Isu Terkini', exportLabel: 'Buat Laporan'},
       difference: {
         headline: [{text: 'Angka bertemu', accent: 'narasi.'}],

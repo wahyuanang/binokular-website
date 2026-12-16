@@ -80,15 +80,23 @@ export const aboutContent = {
   },
 } as const;
 
-export const aboutProducts = Object.values(products).map((product) => ({
-  name: product.name,
-  slug: product.slug,
-  visual: product.visual,
-  gradient: product.heroGradient,
-  description: product.content.en.description,
-}));
+export function getAboutProducts(locale: string) {
+  return Object.values(products).map((product) => ({
+    name: product.name,
+    slug: product.slug,
+    visual: product.visual,
+    gradient: product.heroGradient,
+    description: getLocalized(product.content, locale).description,
+  }));
+}
 
-export const leaders = [
+const leaderBiosId: Record<string, string> = {
+  'Sapto Anggoro': 'Memulai karier sebagai jurnalis muda di Surabaya Post, lalu pindah ke Jakarta sebagai jurnalis Republika dan melanjutkan karier di Detik.com. Di sana ia menjadi jurnalis kunci dan wakil kepala jurnalis, kemudian mengasah kemampuan bisnis sebagai GM Sales dan Direktur Operasional (2011). Berbekal jaringan yang luas serta pengalaman di dunia usaha dan organisasi, ia menjabat Sekretaris Jenderal APJII pada 2012–2015. Pada 2016, ia turut mendirikan Tirto.ID.',
+  'Nur Samsi': 'Lulusan Politeknik Komputer IPB yang memulai karier di Detik.com dan dalam waktu singkat menjadi programmer utama. Untuk memperluas pengalaman, ia kemudian bekerja di berbagai perusahaan multinasional di bidang pengembangan dan penerapan perangkat lunak. Sebagian besar waktunya dihabiskan menggarap proyek luar negeri, hingga ia kembali untuk membesarkan Binokular.',
+  'Teguh Budi Santoso': 'Berkarier sebagai jurnalis sejak 1999, pria yang akrab disapa TBS ini memiliki pengalaman redaksi di hampir semua bidang liputan, mulai dari berita hiburan, peristiwa politik, olahraga, ekonomi, hingga teknologi informasi. Di akhir kariernya di Detik.com, ia dipercaya menangani lini bisnis utama pengembangan konten. Ia lalu memulai tantangan baru dengan merintis Binokular hingga sekarang. Pada 2016, ia menjadi salah satu pendiri Tirto.ID.',
+};
+
+const leaders = [
   {
     name: 'Sapto Anggoro', role: 'Chief Executive Officer (CEO)', image: '/images/sapto-anggoro.webp', initials: 'SA',
     description: 'Starting his career as a young journalist in Surabaya Post, he moved to Jakarta as a journalist at Republika and continued his career at Detik.com. He became a key journalist and deputy chief journalist, then sharpened his business skills as GM of Sales and Director of Operations (2011). With an extensive network and experience in business and organizational activities, he served as Secretary General of APJII from 2012 to 2015. In 2016, he co-founded Tirto.ID.',
@@ -102,6 +110,12 @@ export const leaders = [
     description: 'Started career as journalist since 1999, TBS - his famously known nickname, is full with editorial experience in almost all areas of reportage. Started from Entertainment news, Political events, Sports, Economy and Information Technology. At the end of his career at Detik.com, he was trusted to handle their content development business core. Then, he started a new challenge to initiate Binokular until now On 2016, he was became co-founder of Tirto.ID',
   },
 ] as const;
+
+export type Leader = {name: string; role: string; image: string; initials: string; description: string};
+
+export function getLeaders(locale: string): readonly Leader[] {
+  return locale === 'id' ? leaders.map((leader) => ({...leader, description: leaderBiosId[leader.name] ?? leader.description})) : leaders;
+}
 
 export type AboutContent = (typeof aboutContent)[keyof typeof aboutContent];
 

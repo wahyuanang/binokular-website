@@ -3,7 +3,7 @@ import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {Container} from '@/components/layout/container';
 import {Button} from '@/components/ui/button';
-import {getInsightArticleContent, insightArticle, insightArticlePath} from '@/data/insights';
+import {getInsightArticleMeta, getInsightArticleContent, insightArticlePath} from '@/data/insights';
 import {InsightArticleCard} from './insight-article-card';
 import {InsightArticleHero} from './insight-article-hero';
 import {InsightArticleToc} from './insight-article-toc';
@@ -30,17 +30,18 @@ function InsightPlatformSentiment({data}: {data: PlatformSentiment}) {
 export async function InsightArticlePage({locale}: {locale: string}) {
   const t = await getTranslations('insight');
   const content = getInsightArticleContent(locale);
+  const meta = getInsightArticleMeta(locale);
 
   return (
     <>
       <section className="bg-surface-blush pb-12 pt-7 sm:pb-16 sm:pt-10">
         <Container>
-          <nav aria-label={t('breadcrumb')} className="mb-7 flex flex-wrap items-center gap-2 text-xs text-content-subtle sm:text-sm"><Link href="/insight" className="font-medium text-primary">Insight</Link><span>›</span><Link href="/insight" className="font-medium text-primary">{insightArticle.category}</Link><span>›</span><span className="line-clamp-1">{content.title}</span></nav>
-          <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-primary px-3 py-1 text-xs text-primary">{insightArticle.category}</span><span className="rounded-full border border-palette-grey-light bg-white px-3 py-1 text-xs text-[#5f5c60]">{insightArticle.readTime}</span></div>
+          <nav aria-label={t('breadcrumb')} className="mb-7 flex flex-wrap items-center gap-2 text-xs text-content-subtle sm:text-sm"><Link href="/insight" className="font-medium text-primary">Insight</Link><span>›</span><Link href="/insight" className="font-medium text-primary">{meta.category}</Link><span>›</span><span className="line-clamp-1">{content.title}</span></nav>
+          <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-primary px-3 py-1 text-xs text-primary">{meta.category}</span><span className="rounded-full border border-palette-grey-light bg-white px-3 py-1 text-xs text-[#5f5c60]">{meta.readTime}</span></div>
           <h1 className="mt-6 max-w-5xl font-heading text-4xl font-bold leading-tight tracking-tight text-heading sm:text-5xl lg:text-5xl">{content.title}</h1>
           <p className="mt-5 max-w-4xl text-lg leading-7 text-content">{content.description}</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-5">
-            <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-full bg-primary text-lg font-semibold text-white">B</span><div><p className="text-sm font-semibold text-content-strong">{insightArticle.author}</p><p className="mt-0.5 text-xs text-content-subtle">{content.published}</p></div></div>
+            <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-full bg-primary text-lg font-semibold text-white">B</span><div><p className="text-sm font-semibold text-content-strong">{meta.author}</p><p className="mt-0.5 text-xs text-content-subtle">{content.published}</p></div></div>
             <div className="flex flex-wrap items-center gap-2"><InsightShareLinks title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /><InsightShareDialog title={content.title} description={content.description} articlePath={`/${locale}${insightArticlePath}`} /></div>
           </div>
           <div className="mt-9"><InsightArticleHero snapshot={content.snapshot} /></div>
@@ -64,12 +65,12 @@ export async function InsightArticlePage({locale}: {locale: string}) {
                 {content.sections.map((section) => <section key={section.id} id={section.id} className="scroll-mt-24">
                   <h2 className="font-heading text-2xl font-semibold tracking-tight text-[#211f22] sm:text-3xl">{section.title}</h2>
                   {'paragraphs' in section && section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-base leading-7 text-content">{paragraph}</p>)}
-                  {'quote' in section && <blockquote className="mt-6 border-l-4 border-primary py-1 pl-5"><p className="font-heading text-lg font-medium leading-7 text-content-strong sm:text-xl">{section.quote}</p><cite className="mt-3 block text-sm not-italic text-primary">{insightArticle.author}</cite></blockquote>}
+                  {'quote' in section && <blockquote className="mt-6 border-l-4 border-primary py-1 pl-5"><p className="font-heading text-lg font-medium leading-7 text-content-strong sm:text-xl">{section.quote}</p><cite className="mt-3 block text-sm not-italic text-primary">{meta.author}</cite></blockquote>}
                   {'bullets' in section && <ul className="mt-5 space-y-4">{section.bullets.map((bullet) => <li key={bullet} className="flex gap-3 text-base leading-7 text-content"><span className="mt-3 size-2 shrink-0 rounded-full bg-primary" />{bullet}</li>)}</ul>}
                   {'platformSentiment' in section && <InsightPlatformSentiment data={section.platformSentiment} />}
                 </section>)}
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-content-muted">{t('tags')}{insightArticle.tags.map((tag) => <span key={tag} className="rounded-full bg-palette-red-light px-3 py-1.5 text-primary">{tag}</span>)}</div>
+              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-content-muted">{t('tags')}{meta.tags.map((tag) => <span key={tag} className="rounded-full bg-palette-red-light px-3 py-1.5 text-primary">{tag}</span>)}</div>
             </article>
             <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
               <InsightArticleToc sections={content.sections} />
@@ -80,7 +81,7 @@ export async function InsightArticlePage({locale}: {locale: string}) {
       </section>
 
       <section className="bg-surface-muted py-14 sm:py-16">
-        <Container><div className="mb-7 flex flex-wrap items-center justify-between gap-4"><h2 className="font-heading text-2xl font-bold sm:text-3xl">{t('relatedTitle')}</h2><Button asChild><Link href="/insight">{t('viewAll')} <ArrowRight aria-hidden="true" /></Link></Button></div><div className="grid gap-5 md:grid-cols-3">{insightArticle.related.map((item, index) => <InsightArticleCard key={item.title} article={item} index={index} href={insightArticlePath} />)}</div></Container>
+        <Container><div className="mb-7 flex flex-wrap items-center justify-between gap-4"><h2 className="font-heading text-2xl font-bold sm:text-3xl">{t('relatedTitle')}</h2><Button asChild><Link href="/insight">{t('viewAll')} <ArrowRight aria-hidden="true" /></Link></Button></div><div className="grid gap-5 md:grid-cols-3">{meta.related.map((item, index) => <InsightArticleCard key={item.title} article={item} index={index} href={insightArticlePath} />)}</div></Container>
       </section>
     </>
   );

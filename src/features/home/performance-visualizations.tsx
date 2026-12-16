@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {ForceGraphMethods} from "react-force-graph-2d";
 import {
@@ -56,7 +57,7 @@ const newsCloudWords: Record<string, {text: string; value: number}[]> = {
 };
 
 const topicKeys = ["newsPolitics", "newsEconomy", "newsTechnology", "newsPublicPolicy", "mediaBrand", "mediaCampaign", "mediaAudience", "mediaCompetitor"];
-const days = ["Dec 03", "Dec 04", "Dec 05", "Dec 06", "Dec 07", "Dec 08", "Dec 09"];
+const days = [3, 4, 5, 6, 7, 8, 9].map((day) => Date.UTC(2026, 11, day));
 
 export function getSentimentSamples(topic: string) {
   const topicOffset = Math.max(0, topicKeys.indexOf(topic));
@@ -80,7 +81,11 @@ export function SentimentTrendChart({
   neutralLabel: string;
   negativeLabel: string;
 }) {
-  const data = useMemo(() => getSentimentSamples(topic), [topic]);
+  const locale = useLocale();
+  const data = useMemo(() => {
+    const formatter = new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {month: "short", day: "2-digit", timeZone: "UTC"});
+    return getSentimentSamples(topic).map((sample) => ({...sample, day: formatter.format(sample.day)}));
+  }, [topic, locale]);
 
   return (
     <div className="rounded-2xl bg-[#f7f7f8] p-4 sm:p-5">
@@ -182,7 +187,7 @@ const networkProfiles: Record<string, {subject: string; nodes: string[]}> = {
   mediaCompetitor: {subject: "Brand", nodes: ["Competitor A", "Competitor B", "Customers", "Media", "Creators", "Reviews", "Industry", "Community", "Topics"]},
 };
 
-function makeNetwork(topic: string) {
+function makeNetwork(topic: string, translate: (label: string) => string) {
   const profile = networkProfiles[topic] ?? networkProfiles.mediaBrand;
   const clusters = [
     {id: "topic", label: profile.subject, color: "#b72d35", size: 17, members: profile.nodes},
@@ -214,7 +219,7 @@ function makeNetwork(topic: string) {
     {source: "audience-3", target: "creators-2", value: 1},
     {source: "creators-4", target: "topic-6", value: 1},
   );
-  return {nodes, links};
+  return {nodes: nodes.map((node) => ({...node, label: translate(node.label)})), links};
 }
 
 export function SocialNetworkGraph({title, topic}: {title: string; topic: string}) {
@@ -223,7 +228,8 @@ export function SocialNetworkGraph({title, topic}: {title: string; topic: string
   const [width, setWidth] = useState(0);
   const [pan, setPan] = useState({x: 0, y: 0});
   const zoomLevel = useRef(1);
-  const graphData = useMemo(() => makeNetwork(topic), [topic]);
+  const t = useTranslations("home.performance");
+  const graphData = useMemo(() => makeNetwork(topic, (label) => t(`nodes.${label}`)), [topic, t]);
 
   useEffect(() => {
     const element = wrapperRef.current;
@@ -245,10 +251,10 @@ export function SocialNetworkGraph({title, topic}: {title: string; topic: string
     <div className="overflow-hidden rounded-[24px] border border-[#eceef2] bg-gradient-to-br from-white via-white to-[#f7f9fc] p-4 shadow-[0_12px_36px_-28px_rgba(28,39,60,.35)] sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
-          <span className="mb-1.5 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#8a8f9b]"><i className="size-1.5 rounded-full bg-[#d68452]" />Social graph</span>
+          <span className="mb-1.5 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#8a8f9b]"><i className="size-1.5 rounded-full bg-[#d68452]" />{t("graph.badge")}</span>
           <h4 className="text-sm font-semibold tracking-tight text-[#171923]">{title}</h4>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e9ebef] bg-white/80 px-2.5 py-1 text-[10px] font-medium text-[#777d89]"><i className="size-1.5 rounded-full bg-emerald-500" />3 groups</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e9ebef] bg-white/80 px-2.5 py-1 text-[10px] font-medium text-[#777d89]"><i className="size-1.5 rounded-full bg-emerald-500" />{t("graph.groups", {count: 3})}</span>
       </div>
       <div ref={wrapperRef} className="relative h-[244px] w-full overflow-hidden rounded-[18px] border border-[#edf0f4] bg-[radial-gradient(ellipse_at_center,#ffffff_0%,#f7f9fc_72%,#f2f5f9_100%)]">
         {width > 0 && <ForceGraph2D ref={graphRef} graphData={graphData} width={width} height={244} backgroundColor="rgba(0,0,0,0)" nodeId="id" nodeLabel="label" nodeColor="color" nodeVal="size" nodeRelSize={1} linkColor={() => "rgba(124,139,160,.30)"} linkWidth="value" warmupTicks={60} cooldownTicks={90} enableNodeDrag={false} nodeCanvasObjectMode={() => "after"} nodeCanvasObject={(node, ctx, globalScale) => {
@@ -268,26 +274,26 @@ export function SocialNetworkGraph({title, topic}: {title: string; topic: string
           ctx.fillStyle = isHub ? "#303543" : "#687080";
           ctx.fillText(node.label, node.x, node.y + (isHub ? 13 : 11) / globalScale);
         }} />}
-        <div className="absolute bottom-3 left-3 grid grid-cols-3 gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label="Geser jaringan">
+        <div className="absolute bottom-3 left-3 grid grid-cols-3 gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label={t("graph.pan")}>
           <span />
-          <GraphControl label="Geser ke atas" onClick={() => moveGraph(0, -45)}>↑</GraphControl>
+          <GraphControl label={t("graph.up")} onClick={() => moveGraph(0, -45)}>↑</GraphControl>
           <span />
-          <GraphControl label="Geser ke kiri" onClick={() => moveGraph(-45, 0)}>←</GraphControl>
-          <GraphControl label="Kembalikan posisi" onClick={() => {setPan({x: 0, y: 0}); zoomLevel.current = 1; graphRef.current?.centerAt(0, 0, 250); graphRef.current?.zoom(1, 250);}}>•</GraphControl>
-          <GraphControl label="Geser ke kanan" onClick={() => moveGraph(45, 0)}>→</GraphControl>
+          <GraphControl label={t("graph.left")} onClick={() => moveGraph(-45, 0)}>←</GraphControl>
+          <GraphControl label={t("graph.reset")} onClick={() => {setPan({x: 0, y: 0}); zoomLevel.current = 1; graphRef.current?.centerAt(0, 0, 250); graphRef.current?.zoom(1, 250);}}>•</GraphControl>
+          <GraphControl label={t("graph.right")} onClick={() => moveGraph(45, 0)}>→</GraphControl>
           <span />
-          <GraphControl label="Geser ke bawah" onClick={() => moveGraph(0, 45)}>↓</GraphControl>
+          <GraphControl label={t("graph.down")} onClick={() => moveGraph(0, 45)}>↓</GraphControl>
           <span />
         </div>
-        <div className="absolute bottom-3 right-3 flex flex-col gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label="Perbesar atau perkecil jaringan">
-          <GraphControl label="Perbesar" onClick={() => {zoomLevel.current = Math.min(20, zoomLevel.current * 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>+</GraphControl>
-          <GraphControl label="Perkecil" onClick={() => {zoomLevel.current = Math.max(0.35, zoomLevel.current / 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>−</GraphControl>
+        <div className="absolute bottom-3 right-3 flex flex-col gap-1 rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-[0_8px_22px_-14px_rgba(25,35,50,.45)] backdrop-blur" role="group" aria-label={t("graph.zoom")}>
+          <GraphControl label={t("graph.zoomIn")} onClick={() => {zoomLevel.current = Math.min(20, zoomLevel.current * 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>+</GraphControl>
+          <GraphControl label={t("graph.zoomOut")} onClick={() => {zoomLevel.current = Math.max(0.35, zoomLevel.current / 1.6); graphRef.current?.zoom(zoomLevel.current, 250);}}>−</GraphControl>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[10px] font-medium text-content-muted">
-        <LegendItem color="#b72d35" label="Topic" />
-        <LegendItem color="#4c82c3" label="Audience" />
-        <LegendItem color="#d68452" label="Creator / media" />
+        <LegendItem color="#b72d35" label={t("graph.topic")} />
+        <LegendItem color="#4c82c3" label={t("graph.audience")} />
+        <LegendItem color="#d68452" label={t("graph.creator")} />
       </div>
     </div>
   );

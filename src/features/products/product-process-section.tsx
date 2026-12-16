@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import type { ProductContent } from "@/types/product";
 
@@ -36,10 +37,34 @@ export async function ProductProcessSection({ process }: ProductProcessSectionPr
                 <div className="mb-4 flex min-h-[112px] items-center rounded-[18px] bg-white px-3.5 py-3 shadow-[0_16px_36px_-28px_rgba(22,21,24,.45)]">
                   {step.visual === "tracking-list" ? (
                     <div className="w-full">
-                      <p className="mb-2 text-[10px] font-medium text-content-muted">{step.visualLabel ?? "Tracking list"}</p>
+                      <p className="mb-2 text-[10px] font-medium text-content-muted">{step.visualLabel ?? t("process.trackingList")}</p>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {step.tags.map((tag, index) => (
-                          <span key={tag} className={`rounded-full px-2.5 py-1 text-[10px] leading-3.5 ${index === 0 ? "bg-palette-red-light text-primary" : "bg-surface-muted text-content"}`}>
+                          <span key={tag} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] leading-3.5 ${index === 0 ? "bg-palette-red-light text-primary" : "bg-surface-muted text-content"}`}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : step.visual === "ai-processing" && step.visualLabel ? (
+                    <div aria-hidden="true" className="flex w-full items-center justify-between gap-2">
+                      <div className="min-w-0 flex-1 rounded-xl bg-surface-muted p-3">
+                        <p className="mb-2 text-[9px] font-semibold uppercase tracking-wide text-content-muted">{t("process.articles")}</p>
+                        <div className="space-y-1.5">
+                          <span className="block h-1.5 w-full rounded-full bg-[#d9d9d9]" />
+                          <span className="block h-1.5 w-4/5 rounded-full bg-[#e3e3e3]" />
+                          <span className="block h-1.5 w-3/5 rounded-full bg-[#e3e3e3]" />
+                        </div>
+                      </div>
+                      <ArrowRight className="size-4 shrink-0 text-primary/60" />
+                      <div className="flex shrink-0 flex-col items-center gap-1 rounded-xl bg-palette-red-light px-3 py-2 text-primary">
+                        <Sparkles className="size-5" />
+                        <span className="text-[9px] font-bold uppercase tracking-wide">{step.visualLabel}</span>
+                      </div>
+                      <ArrowRight className="size-4 shrink-0 text-primary/60" />
+                      <div className="flex shrink-0 flex-col gap-1">
+                        {step.tags.map((tag, index) => (
+                          <span key={tag} className={`rounded-full px-2 py-1 text-[9px] leading-3 ${index === 0 ? "bg-palette-red-light text-primary" : index === 2 ? "bg-primary text-white" : "bg-surface-muted text-content"}`}>
                             {tag}
                           </span>
                         ))}

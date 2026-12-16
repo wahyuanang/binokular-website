@@ -8,7 +8,7 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger 
 
 type NavItem = { key: string; href: string; label: string; children: readonly { label: string; href: string }[] };
 
-export function NavbarMenu({ items, navigationLabel }: { items: readonly NavItem[]; navigationLabel: string }) {
+export function NavbarMenu({ items, navigationLabel, homeLabel }: { items: readonly NavItem[]; navigationLabel: string; homeLabel: string }) {
   const [openItem, setOpenItem] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const pathname = usePathname();
@@ -36,7 +36,7 @@ export function NavbarMenu({ items, navigationLabel }: { items: readonly NavItem
         <SheetContent className="w-[min(88vw,380px)] overflow-y-auto overscroll-contain border-l-0 bg-white px-4 pb-10 pt-4 sm:px-6">
           <SheetHeader className="mb-6 flex h-10 flex-row items-center px-3 text-left">
             <SheetTitle className="sr-only">{navigationLabel}</SheetTitle>
-            <SheetClose asChild><Link href="/" aria-label="Binokular home" className="inline-flex"><Image src="/images/home/binokular-logo.webp" alt="Binokular" width={446} height={89} className="h-9 w-auto" /></Link></SheetClose>
+            <SheetClose asChild><Link href="/" aria-label={homeLabel} className="inline-flex"><Image src="/images/home/binokular-logo.webp" alt="Binokular" width={446} height={89} className="h-9 w-auto" /></Link></SheetClose>
           </SheetHeader>
           <nav aria-label={navigationLabel} className="flex flex-col gap-1">
             {items.map((item) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type Testimonial = { quote: string; name: string };
@@ -10,6 +11,7 @@ const AUTO_ADVANCE_MS = 8500;
 const TRANSITION_DURATION = 0.8;
 
 export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] }) {
+  const t = useTranslations("home.testimonials");
   const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
 
@@ -54,7 +56,7 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
                 layout
                 type="button"
                 onClick={() => setActiveIndex(items.indexOf(item))}
-                aria-label={`Feature testimonial from ${item.name}`}
+                aria-label={t("feature", { name: item.name })}
                 initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
@@ -69,8 +71,8 @@ export function TestimonialsCarousel({ items }: { items: readonly Testimonial[] 
           </AnimatePresence>
         </div>
       </div>
-      <div className="mt-5 flex items-center gap-2" aria-label={`Testimonial ${activeIndex + 1} of ${items.length}`}>
-        {items.map((item, index) => <button key={`${index}-${item.name}`} type="button" aria-label={`Show testimonial ${index + 1}`} aria-current={index === activeIndex} onClick={() => setActiveIndex(index)} className={`h-1.5 rounded-full transition-all ${index === activeIndex ? "w-8 bg-primary" : "w-1.5 bg-primary/25"}`} />)}
+      <div className="mt-5 flex items-center gap-2" aria-label={t("position", { current: activeIndex + 1, total: items.length })}>
+        {items.map((item, index) => <button key={`${index}-${item.name}`} type="button" aria-label={t("show", { number: index + 1 })} aria-current={index === activeIndex} onClick={() => setActiveIndex(index)} className={`h-1.5 rounded-full transition-all ${index === activeIndex ? "w-8 bg-primary" : "w-1.5 bg-primary/25"}`} />)}
       </div>
     </>
   );
