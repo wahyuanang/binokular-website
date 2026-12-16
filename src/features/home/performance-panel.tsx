@@ -61,12 +61,12 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
   return (
     <article className="rounded-3xl border border-[#f1a4a8] bg-white p-5 sm:p-8 lg:p-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h3 className="font-heading text-2xl font-semibold sm:text-3xl">
+        <h3 className="font-heading text-xl font-semibold sm:text-3xl">
           {isMedia ? copy.mediaTitle : copy.newsTitle}
         </h3>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           <div
-            className="inline-flex rounded-xl bg-surface-muted p-1"
+            className="inline-flex w-full rounded-xl bg-surface-muted sm:w-auto p-1"
             role="group"
             aria-label={copy.filterLabel}
           >
@@ -74,7 +74,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
               type="button"
               onClick={() => changeType("news")}
               aria-pressed={!isMedia}
-              className={`rounded-[10px] px-4 py-2 text-xs font-medium ${!isMedia ? "bg-primary text-white" : "text-[#404040]"}`}
+              className={`min-h-11 flex-1 rounded-[10px] px-3 py-2 sm:min-h-0 sm:flex-none sm:px-4 text-xs font-medium ${!isMedia ? "bg-primary text-white" : "text-[#404040]"}`}
             >
               {copy.newsOption}
             </button>
@@ -82,7 +82,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
               type="button"
               onClick={() => changeType("media")}
               aria-pressed={isMedia}
-              className={`rounded-[10px] px-4 py-2 text-xs font-medium ${isMedia ? "bg-primary text-white" : "text-[#404040]"}`}
+              className={`min-h-11 flex-1 rounded-[10px] px-3 py-2 sm:min-h-0 sm:flex-none sm:px-4 text-xs font-medium ${isMedia ? "bg-primary text-white" : "text-[#404040]"}`}
             >
               {copy.mediaOption}
             </button>
@@ -105,7 +105,7 @@ export function PerformancePanel({ copy }: { copy: PerformanceCopy }) {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <SentimentTrendChart
           title={`${isMedia ? copy.mediaChart : copy.newsChart} | ${selectedTopic}`}
           topic={topic}

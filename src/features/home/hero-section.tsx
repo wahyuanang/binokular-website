@@ -25,12 +25,12 @@ export async function HeroSection() {
       <Container>
         <div className="mx-auto max-w-[1165px] text-center">
           <p className="mx-auto w-fit rounded-full border border-[#d0d0d1] bg-white/85 px-3 py-2 text-xs font-medium tracking-[0.06em] text-primary sm:text-sm">{t('eyebrow')}</p>
-          <h1 className="mt-5 font-heading text-3xl font-bold leading-tight tracking-[-0.035em] text-palette-grey-normal sm:text-4xl lg:text-5xl lg:leading-14">
+          <h1 className="mt-5 font-heading text-[28px] font-bold leading-tight tracking-[-0.035em] text-palette-grey-normal sm:text-4xl lg:text-5xl lg:leading-14">
             {t('titleLead')} <span className="text-primary">{t('titleAccent')}</span>
             <br className="hidden sm:block" /> <span className="text-primary">{titleSecond.slice(0, 2).join(' ')}</span>{' '}{titleSecond.slice(2).join(' ')}
           </h1>
           <p className="mx-auto mt-4 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-lg sm:leading-[27px]">{t('description')}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mx-auto mt-6 flex max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
             <Button asChild size="md" className="px-6 font-heading font-semibold"><Link href="/trial-submission">{t('primaryCta')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
             <Button asChild variant="outline-primary" size="md" className="px-6 font-heading font-semibold"><Link href="/product/bino-premium">{t('secondaryCta')}</Link></Button>
           </div>

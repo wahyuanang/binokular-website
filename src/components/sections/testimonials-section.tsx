@@ -15,7 +15,10 @@ export async function TestimonialsSection() {
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#3b0808] sm:text-[42px]">{t('title')}</h2>
             <p className="mt-3 max-w-[650px] text-sm leading-5 text-muted-foreground sm:text-lg sm:leading-6">{t('description')}</p>
           </div>
-          <div className="text-right"><p className="font-heading text-4xl font-bold text-primary sm:text-[42px]">300+</p><p className="mt-1 text-sm text-primary sm:text-base">{t('clientCount')}</p></div>
+          <div className="flex w-full items-center gap-4 rounded-2xl bg-primary/5 p-4 text-left lg:block lg:w-auto lg:rounded-none lg:bg-transparent lg:p-0 lg:text-right">
+            <p className="shrink-0 font-heading text-3xl font-bold text-primary lg:text-[42px]">300+</p>
+            <p className="max-w-40 text-sm leading-5 text-primary sm:max-w-none sm:text-base lg:mt-1">{t('clientCount')}</p>
+          </div>
         </div>
         <TestimonialsCarousel items={homeTestimonialKeys.map((key) => ({quote: t(`items.${key}.quote`), name: t(`items.${key}.name`)}))} />
       </Container>

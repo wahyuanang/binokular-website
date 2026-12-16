@@ -64,8 +64,8 @@ export function InsightExplorer({articles, detailHref}: InsightExplorerProps) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1">
+        <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-1">
             {categories.map((item) => {
               const active = category === item;
               const count = item === ALL ? articles.length : articles.filter((article) => article.category === item).length;

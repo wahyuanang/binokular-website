@@ -81,12 +81,12 @@ export function ClientsShowcaseSection({content}: {content: ClientPageContent}) 
 
           <div className="mt-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-content-faint">{content.otherSectorsLabel}</p>
-            <ul className="mt-2.5 flex flex-wrap gap-2">
+            <ul className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {otherIndustries.map((industry) => {
                 const Icon = industryIcons[industry.id];
                 return (
-                  <li key={industry.id} className="inline-flex items-center gap-2 rounded-full border border-palette-grey-light bg-white px-3 py-1.5 text-sm font-medium text-heading">
-                    <Icon className="size-4 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                  <li key={industry.id} className="flex min-w-0 items-start gap-2 rounded-xl border border-palette-grey-light bg-white px-3 py-3 text-xs leading-5 font-medium text-heading sm:inline-flex sm:items-center sm:rounded-full sm:py-1.5 sm:text-sm">
+                    <Icon className="mt-0.5 size-4 shrink-0 text-primary sm:mt-0" strokeWidth={1.8} aria-hidden="true" />
                     {content.industries[industry.id]}
                   </li>
                 );

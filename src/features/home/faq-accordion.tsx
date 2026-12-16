@@ -25,7 +25,7 @@ export function FaqAccordion({items}: {items: readonly FaqItem[]}) {
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-lg font-medium leading-7 text-palette-grey-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-base font-medium leading-6 sm:text-lg sm:leading-7 text-palette-grey-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span>{item.question}</span>
                 <ChevronDown className={`size-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />

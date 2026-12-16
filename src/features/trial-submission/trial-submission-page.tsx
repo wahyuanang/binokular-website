@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import { getTrialSubmissionContent } from "@/data/trial-submission";
 import { TrialRequestForm } from "./trial-request-form";
 
@@ -22,13 +23,13 @@ export function TrialSubmissionPage({ locale }: { locale: string }) {
             {hero.description}
           </p>
           <ol
-            className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:mt-10 sm:gap-3"
+            className="mx-auto mt-8 flex max-w-4xl flex-col items-center sm:flex-row sm:flex-wrap justify-center gap-2 sm:mt-10 sm:gap-3"
             aria-label={hero.stepsLabel}
           >
             {hero.steps.map((step, index) => (
               <li
                 key={step}
-                className="flex items-center gap-2 text-sm sm:gap-3 sm:text-base"
+                className="flex flex-col items-center gap-2 text-sm sm:flex-row sm:gap-3 sm:text-base"
               >
                 <span className="inline-flex min-h-11 items-center gap-3 rounded-full border border-white/15 bg-white/[.07] py-1.5 pl-2 pr-4 text-white/90">
                   <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-bold text-white">
@@ -37,12 +38,10 @@ export function TrialSubmissionPage({ locale }: { locale: string }) {
                   {step}
                 </span>
                 {index < hero.steps.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="px-0.5 text-xl text-white/45"
-                  >
-                    ›
-                  </span>
+                  <>
+                    <ArrowDown aria-hidden="true" className="size-4 text-white/45 sm:hidden" />
+                    <span aria-hidden="true" className="hidden px-0.5 text-xl text-white/45 sm:inline">›</span>
+                  </>
                 ) : null}
               </li>
             ))}
