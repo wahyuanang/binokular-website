@@ -39,7 +39,7 @@ export const defaultSolutionDetails: SolutionDetails = {
     howItWorks: 'How it works',
     whyBinokular: 'Why Binokular',
     whyTitle: 'Complete Data, Verified by Analysts',
-    whyDescription: 'Media coverage from Indonesia and around the world.',
+    whyDescription: 'News coverage from Indonesia and around the world.',
     trackedTitle: 'News items tracked every day',
     trackedValue: '12,000+',
     archiveDescription: 'Archives back to 2010 help you compare periods and spot long-term trends.',

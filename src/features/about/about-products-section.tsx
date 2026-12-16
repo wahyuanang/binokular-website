@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import {ArrowRight} from 'lucide-react';
+import {useLocale} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {Container} from '@/components/layout/container';
-import {aboutProducts} from '@/data/about';
+import {getAboutProducts} from '@/data/about';
 import type {AboutContent} from '@/data/about';
 
 
 export function AboutProductsSection({content}: {content: AboutContent}) {
+  const aboutProducts = getAboutProducts(useLocale());
   return (
     <section className="pb-16 pt-4 sm:pb-24">
       <Container>

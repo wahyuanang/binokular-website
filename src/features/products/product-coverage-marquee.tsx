@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 
 type ProductCoverageMarqueeProps = {
   items: readonly string[];
@@ -10,13 +11,14 @@ type ProductCoverageMarqueeProps = {
 export function ProductCoverageMarquee({
   items,
 }: ProductCoverageMarqueeProps) {
+  const t = useTranslations("product");
   const coverageItems = items;
   const x = useMotionValue("0%");
   const animation = useRef<ReturnType<typeof animate> | null>(null);
   // Decorative marquee: intentionally ignores prefers-reduced-motion (slow, pausable on hover/focus).
 
   useEffect(() => {
-    animation.current = animate(x, ["0%", "-50%"], {
+    animation.current = animate(x, ["0%", "-12.5%"], {
       duration: 34,
       ease: "linear",
       repeat: Infinity,
@@ -33,7 +35,7 @@ export function ProductCoverageMarquee({
     <section
       className="product-coverage-marquee overflow-hidden bg-primary py-5 text-white"
       role="region"
-      aria-label="Media coverage types"
+      aria-label={t("coverageLabel")}
       tabIndex={0}
       onPointerEnter={pause}
       onPointerLeave={resume}
@@ -48,8 +50,8 @@ export function ProductCoverageMarquee({
           className={`product-coverage-track flex w-max items-center text-sm`}
           style={{ x }}
         >
-          {[false, true].map((isClone) => (
-            <div className="product-coverage-set flex shrink-0 items-center gap-5" key={isClone ? "clone" : "items"}>
+          {Array.from({length: 8}, (_, copyIndex) => (
+            <div className="product-coverage-set flex shrink-0 items-center gap-5" key={`copy-${copyIndex}`}>
               {coverageItems.map((item, index) => (
                 <span
                   key={`${index}-${item}`}

@@ -36,7 +36,7 @@ export async function Footer() {
             >
               Binokular{" "}
               <span className="text-lg font-medium text-primary">
-                media monitoring
+                {t("tagline")}
               </span>
             </a>
             <h2 className="mt-4 text-base font-semibold">

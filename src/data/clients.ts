@@ -57,7 +57,7 @@ export const clientPageContent = {
       mining: 'Smelters, downstreaming, and community issues',
       agriculture: 'Commodities, food security, and plantations',
     },
-    ctaTitle: 'Join 300+ companies that read the media with Binokular',
+    ctaTitle: 'Join 300+ companies that read the media\nwith Binokular',
     ctaDescription: 'Tell us what you want to monitor, and we will set up a demo around your brand.',
     ctaPrimary: 'Request a Demo', ctaSecondary: 'Talk to Sales',
   },

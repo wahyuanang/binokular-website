@@ -12,7 +12,20 @@
     "about": "About us",
     "contact": "Contact",
     "contactUs": "Contact us",
-    "chooseLanguage": "Choose language, current language English"
+    "chooseLanguage": "Choose language, current language English",
+    "homeLink": "Binokular home",
+    "submenu": {
+      "newsMonitoring": "News Monitoring",
+      "socialMediaMonitoring": "Social Media Monitoring",
+      "digitalResearch": "Digital Research",
+      "binoPremium": "Bino Premium",
+      "newstensity": "Newstensity",
+      "socindex": "Socindex",
+      "jangkara": "Jangkara",
+      "aboutUs": "About Us",
+      "client": "Client",
+      "career": "Career"
+    }
   },
   "home": {
     "hero": {
@@ -83,7 +96,7 @@
       "dashboardAlt": "Media intelligence dashboard preview"
     },
     "clients": {
-      "eyebrow": "TRUSTED BY LEADING ORGANIZATIONS",
+      "eyebrow": "OUR CLIENT PARTNERS",
       "title": "Trusted by Leading Organizations",
       "description": "We work with organizations across industries to turn media intelligence into meaningful business insights.",
       "clientNumber": "Client logo {number}",
@@ -129,7 +142,49 @@
         "mediaAudience": "Audience reactions show a mix of support, questions, and concern. Focus on the issues behind the strongest reactions to guide the next response.",
         "mediaCompetitor": "Competitor mentions cluster around customer experience and product comparisons. Track which strengths are being recognized and where audiences see unmet needs."
       },
-      "description": "See how conversations shape perception of your brand, spot what needs action early, and decide your next move with confidence."
+      "description": "See how conversations shape perception of your brand, spot what needs action early, and decide your next move with confidence.",
+      "graph": {
+        "badge": "Social graph",
+        "groups": "{count} groups",
+        "pan": "Move the network",
+        "up": "Move up",
+        "down": "Move down",
+        "left": "Move left",
+        "right": "Move right",
+        "reset": "Reset position",
+        "zoom": "Zoom the network",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "topic": "Topic",
+        "audience": "Audience",
+        "creator": "Creator / media"
+      },
+      "nodes": {
+        "Brand": "Brand",
+        "Campaign": "Campaign",
+        "Audience": "Audience",
+        "Creators": "Creators",
+        "Customers": "Customers",
+        "Followers": "Followers",
+        "News": "News",
+        "Community": "Community",
+        "Retail": "Retail",
+        "Reviews": "Reviews",
+        "Fans": "Fans",
+        "Partners": "Partners",
+        "Hashtags": "Hashtags",
+        "Media": "Media",
+        "Events": "Events",
+        "Shares": "Shares",
+        "Positive": "Positive",
+        "Neutral": "Neutral",
+        "Concerned": "Concerned",
+        "Topics": "Topics",
+        "Competitor A": "Competitor A",
+        "Competitor B": "Competitor B",
+        "Industry": "Industry",
+        "Influencers": "Influencers"
+      }
     },
     "impact": {
       "eyebrow": "Binokular in action",
@@ -195,7 +250,10 @@
           "quote": "We can see what matters and act before a small issue becomes a bigger one.",
           "name": "Public relations team"
         }
-      }
+      },
+      "feature": "Feature testimonial from {name}",
+      "position": "Testimonial {current} of {total}",
+      "show": "Show testimonial {number}"
     },
     "products": {
       "eyebrow": "Our products",
@@ -324,7 +382,9 @@
           "title": "Crisis Intelligence",
           "description": "Spot emerging issues earlier and give your team the context to respond with confidence."
         }
-      }
+      },
+      "previous": "Previous solution",
+      "next": "Next solution"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -359,11 +419,12 @@
     }
   },
   "footer": {
-    "description": "Binokular helps organizations monitor online media and social conversations so teams can understand issues and act with clarity.",
+    "description": "Binokular filters and monitors information from online and social media, delivering it to our clients so they can manage issues early.",
     "jakartaOffice": "Jakarta office",
     "yogyakartaOffice": "Yogyakarta office",
     "maps": "Google Maps",
-    "copyright": "© {year} Binokular. All rights reserved."
+    "copyright": "© {year} Binokular. All rights reserved.",
+    "tagline": "media monitoring"
   },
   "product": {
     "trustedBy": {
@@ -388,6 +449,11 @@
       "explore": "Explore",
       "currentlyViewing": "Currently viewing",
       "exploreProduct": "Explore {name}"
+    },
+    "coverageLabel": "Media coverage types",
+    "process": {
+      "trackingList": "Tracking list",
+      "articles": "Articles"
     }
   },
   "notFound": {
@@ -447,5 +513,10 @@
   },
   "loader": {
     "label": "Loading page…"
+  },
+  "pagination": {
+    "previous": "Go to previous page",
+    "next": "Go to next page",
+    "label": "Pagination"
   }
 }

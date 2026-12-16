@@ -78,9 +78,9 @@ export const insightArticle = {
         period: '13–20 Nov 2026 · Sumber: Binokular',
       },
       stats: [
-        {value: '18,240', label: 'penyebutan dalam 7 hari'},
+        {value: '18.240', label: 'penyebutan dalam 7 hari'},
         {value: '62%', label: 'sentimen negatif'},
-        {value: '3.4×', label: 'volume dibanding pekan lalu'},
+        {value: '3,4×', label: 'volume dibanding pekan lalu'},
       ],
       lead: 'Dukungan terhadap perampasan aset hasil tindak pidana korupsi bukan hal baru. Pekan ini, percakapan beralih pada pihak yang berwenang mengambil keputusan. Sehari setelah pemungutan suara dalam rapat paripurna, pembahasan bergeser dari isi undang-undang ke pihak yang akan menjalankannya.',
       sections: [
@@ -122,7 +122,7 @@ export const insightListingArticles = [
   {category: 'Business & Economy', date: 'Oct 9, 2026', readTime: '5 min read', title: 'Downgrade Lifestyle: Indonesia’s Real Economic Signal', description: 'Why a Threads trend about spending less says more than the official numbers.', mentions: '12.1K mentions'},
 ] as const;
 
-export type InsightListingArticle = (typeof insightListingArticles)[number];
+export type InsightListingArticle = {category: string; date: string; readTime: string; title: string; description: string};
 
 export const insightTrendingTags = ['#AssetForfeitureLaw', '#IndonesiaSadar', 'Downgrade Lifestyle', 'AI Agents'] as const;
 
@@ -146,6 +146,53 @@ export const insightListingContent = {
     cta: {title: 'Ubah percakapan hari ini menjadi langkah Anda berikutnya', description: 'Pantau isu di balik analisis ini untuk brand Anda, bersama tim yang menyusunnya.'},
   },
 } as const;
+
+const categoryId: Record<string, string> = {
+  'Law & Politics': 'Hukum & Politik',
+  'Business & Economy': 'Bisnis & Ekonomi',
+  'Science & Technology': 'Sains & Teknologi',
+};
+
+/** Indonesian title and summary of each listed article, keyed by its English title. */
+const articleTextId: Record<string, {title: string; description: string}> = {
+  'What Is Media Monitoring? Definition, How It Works, and Benefits': {title: 'Apa Itu Media Monitoring? Pengertian, Cara Kerja, dan Manfaatnya', description: 'Cara brand dan institusi memantau berita dan percakapan sosial, lalu mengubahnya menjadi keputusan.'},
+  [insightArticle.content.en.title]: {title: insightArticle.content.id.title, description: 'DPR mengesahkan UU Perampasan Aset pada 19 November. Publik merespons dengan kecurigaan, bukan tepuk tangan.'},
+  'ICW’s Findings on Raffi Ahmad: What Are Netizens Questioning?': {title: 'Temuan ICW soal Raffi Ahmad: Apa yang Dipertanyakan Warganet?', description: 'ICW menyoroti kontrak jasa influencer. Inilah yang terus dipertanyakan warganet.'},
+  'October 28 Protest Media Coverage: From Order to Chaos': {title: 'Liputan Media Aksi 28 Oktober: Dari Tertib Menjadi Ricuh', description: 'Bagaimana nada pemberitaan aksi #IndonesiaSadar berubah dalam satu hari.'},
+  'Downgrade Lifestyle: Indonesia’s Real Economic Signal': {title: 'Downgrade Lifestyle: Sinyal Ekonomi Indonesia yang Sebenarnya', description: 'Mengapa tren hemat di Threads berbicara lebih banyak daripada angka resmi.'},
+  'How AI Agents and Vibe Coding Affect Business in Indonesia': {title: 'Dampak AI Agent dan Vibe Coding bagi Bisnis di Indonesia', description: 'Membuat aplikasi dengan mengobrol bersama AI makin meluas. Apa artinya bagi bisnis lokal.'},
+};
+
+type ArticleSummary = {category: string; date: string; readTime: string; title: string; description: string};
+
+/** `date` stays in English so it can be sorted; format it with `formatDate` when showing it. */
+function localizeArticle<A extends ArticleSummary>(article: A, locale: string): ArticleSummary {
+  if (locale !== 'id') return article;
+  return {
+    ...article,
+    ...articleTextId[article.title],
+    category: categoryId[article.category] ?? article.category,
+    readTime: article.readTime.replace('min read', 'menit baca'),
+  };
+}
+
+export function getInsightArticles(locale: string): ArticleSummary[] {
+  return insightListingArticles.map((article) => localizeArticle(article, locale));
+}
+
+/** Language-dependent details of the featured article that are not part of its body. */
+export function getInsightArticleMeta(locale: string) {
+  const isId = locale === 'id';
+  return {
+    category: isId ? categoryId[insightArticle.category] : insightArticle.category,
+    readTime: isId ? insightArticle.readTime.replace('min read', 'menit baca') : insightArticle.readTime,
+    author: isId ? 'Tim Analis Binokular' : insightArticle.author,
+    tags: isId ? ['#UUPerampasanAset', '#DPR', 'Kepercayaan Publik', 'Sentimen'] : insightArticle.tags,
+    mentions: isId ? '18.240' : insightArticle.mentions,
+    peakPerDay: isId ? '4.180' : insightArticle.peakPerDay,
+    related: insightArticle.related.map((article) => localizeArticle(article, locale)),
+  };
+}
 
 export function getInsightListingContent(locale: string) {
   return getLocalized(insightListingContent, locale);

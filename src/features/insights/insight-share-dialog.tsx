@@ -2,12 +2,13 @@
 
 import {Facebook, Link2, Mail, Share2, X} from 'lucide-react';
 import {ThreadsIcon} from '@/components/icons/threads-icon';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
+import {formatDate} from '@/lib/locale';
 import {Button} from '@/components/ui/button';
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '@/components/ui/dialog';
 import {WhatsAppIcon} from '@/components/icons/whatsapp-icon';
 import {useCopyToClipboard} from '@/hooks/use-copy-to-clipboard';
-import {insightArticle} from '@/data/insights';
+import {getInsightArticleMeta, insightArticle} from '@/data/insights';
 import {openShareWindow, type ShareNetwork} from './insight-share-url';
 
 type InsightShareDialogProps = {
@@ -28,6 +29,9 @@ const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
 
 export function InsightShareDialog({title, description, articlePath, compact = false}: InsightShareDialogProps) {
   const t = useTranslations('insight');
+  const locale = useLocale();
+  const meta = getInsightArticleMeta(locale);
+  const tagline = useTranslations('footer')('tagline');
   const {copied, copy} = useCopyToClipboard({fallbackPrompt: t('copyPrompt')});
   const displayUrl = `binokular.net${articlePath}`;
 
@@ -58,11 +62,11 @@ export function InsightShareDialog({title, description, articlePath, compact = f
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px),radial-gradient(ellipse_at_100%_80%,#7d2229,transparent_60%)] bg-[size:56px_56px,56px_56px,cover]" />
             <div className="relative z-10 flex items-center gap-2 text-sm font-semibold sm:text-base">
               <span className="tracking-tight">binokular</span>
-              <span className="text-xs font-normal text-primary">media monitoring</span>
+              <span className="text-xs font-normal text-primary">{tagline}</span>
             </div>
-            <span className="relative mt-3 inline-flex max-w-[55%] truncate rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">{insightArticle.category}</span>
+            <span className="relative mt-3 inline-flex max-w-[55%] truncate rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">{meta.category}</span>
             <h3 className="relative mt-2 line-clamp-2 max-w-[58%] font-heading text-base font-semibold leading-tight sm:max-w-[62%] sm:text-2xl">{title}</h3>
-            <p className="relative mt-2 text-[9px] text-white/65">binokular.net/insight <span className="px-1">·</span> {insightArticle.date}</p>
+            <p className="relative mt-2 text-[9px] text-white/65">binokular.net/insight <span className="px-1">·</span> {formatDate(insightArticle.date, locale)}</p>
 
             <div className="absolute right-3 top-1/2 z-10 w-[38%] -translate-y-1/2 rounded-xl bg-white p-2.5 text-content-strong shadow-lg sm:right-6 sm:w-[32%] sm:p-3">
               <p className="text-[9px] font-semibold sm:text-xs">{t('shareDialog.publicSentiment')}</p>

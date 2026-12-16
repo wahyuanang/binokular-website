@@ -10,12 +10,10 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type FeatureCopy = { title: string; description: string };
 type FeatureCarouselProps = {
-  copy: { moreInformation: string; slides: Record<string, FeatureCopy> };
+  copy: { moreInformation: string; previous: string; next: string; slides: Record<string, FeatureCopy> };
 };
 
-function FeatureVisual({ featureKey, products }: { featureKey: string; products: readonly string[] }) {
-  // Same label as the caption under the slide dots.
-  const productName = products.join(" · ");
+function FeatureVisual({ featureKey }: { featureKey: string }) {
   // The orbit below is a plain CSS animation on purpose. As a motion `animate` loop it froze at its end
   // value (rotate 360deg) on the first slide after a refresh, because this visual is mounted inside
   // <AnimatePresence initial={false}>, which skips the first animation. CSS also runs before hydration.
@@ -31,11 +29,18 @@ function FeatureVisual({ featureKey, products }: { featureKey: string; products:
     <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-hidden="true">
       <div className="absolute inset-[12%] rounded-full border border-[#f4d5d7]" />
       <div className="absolute inset-[25%] rounded-full border border-[#f4d5d7] bg-[radial-gradient(circle,rgba(179,34,42,.18),rgba(179,34,42,.04)_60%,transparent_72%)]" />
-      <div className="relative z-10 flex h-16 min-w-36 items-center justify-center rounded-full bg-content-strong px-4 text-white shadow-lg">
-        {featureKey === "social" ? (
-          <Image src="/images/home/socindex-logo.webp" alt="Socindex" width={379} height={100} className="h-auto max-w-32" />
+      <div className={`relative z-10 flex h-16 w-[185px] items-center rounded-full bg-white shadow-lg ${featureKey === "social" ? "justify-start px-7" : "justify-center gap-2 px-5"}`}>
+        {featureKey === "news" ? (
+          <>
+            <Image src="/images/home/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[78px]" />
+            <Image src="/images/home/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[82px]" />
+          </>
+        ) : featureKey === "social" ? (
+          <span className="block size-8 overflow-hidden" aria-label="Socindex">
+            <Image src="/images/home/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-8 w-auto max-w-none" />
+          </span>
         ) : (
-          <span className="whitespace-nowrap font-heading text-sm font-bold">{productName}</span>
+          <Image src="/images/home/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-28" />
         )}
       </div>
       {/* Icons orbit the centre; each counter-rotates so the logo stays upright. */}
@@ -114,7 +119,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              aria-label="Previous solution"
+              aria-label={copy.previous}
               onClick={() =>
                 setActiveIndex(
                   (activeIndex + homeFeatureData.length - 1) %
@@ -127,7 +132,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
             </button>
             <button
               type="button"
-              aria-label="Next solution"
+              aria-label={copy.next}
               onClick={() =>
                 setActiveIndex((activeIndex + 1) % homeFeatureData.length)
               }
@@ -139,11 +144,11 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
         </div>
       </motion.div>
       <div className="lg:hidden">
-        <FeatureVisual featureKey={feature.key} products={feature.products} />
+        <FeatureVisual featureKey={feature.key} />
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={`${feature.key}-visual`} initial={reduceMotion ? {opacity: 0} : {opacity: 0, scale: 0.97}} animate={{opacity: 1, scale: 1}} exit={reduceMotion ? {opacity: 0} : {opacity: 0, scale: 0.97}} transition={{duration: reduceMotion ? 0.25 : 0.4}} className="hidden w-full lg:block">
-          <FeatureVisual featureKey={feature.key} products={feature.products} />
+          <FeatureVisual featureKey={feature.key} />
         </motion.div>
       </AnimatePresence>
     </div>

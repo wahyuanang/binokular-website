@@ -1,5 +1,5 @@
-import {useTranslations} from 'next-intl';
-import {insightArticle} from '@/data/insights';
+import {useLocale, useTranslations} from 'next-intl';
+import {getInsightArticleMeta, insightArticle} from '@/data/insights';
 
 type InsightArticleHeroProps = {
   snapshot: {ariaLabel: string; eyebrow: string; headline: string; period: string};
@@ -7,6 +7,7 @@ type InsightArticleHeroProps = {
 
 export function InsightArticleHero({snapshot}: InsightArticleHeroProps) {
   const t = useTranslations('insight');
+  const meta = getInsightArticleMeta(useLocale());
 
   return (
     <div
@@ -23,7 +24,7 @@ export function InsightArticleHero({snapshot}: InsightArticleHeroProps) {
       </div>
       <div className="absolute bottom-5 right-5 z-10 w-[38%] rounded-2xl bg-white p-3 text-content-strong shadow-xl sm:bottom-8 sm:right-8 sm:w-[28%] sm:p-5">
         <p className="text-[10px] text-content-subtle sm:text-xs">{t('totalMentions')}</p>
-        <strong className="mt-1 block font-heading text-2xl leading-none sm:text-4xl">{insightArticle.mentions}</strong>
+        <strong className="mt-1 block font-heading text-2xl leading-none sm:text-4xl">{meta.mentions}</strong>
         <p className="mt-2 text-[9px] font-semibold text-primary sm:text-xs">{t('vsLastWeek', {growth: insightArticle.growth})}</p>
       </div>
     </div>

@@ -56,7 +56,7 @@ export const socindex: Product = {
         ],
       },
       family: {
-        titleLines: ['Need more than social? Complete the picture.'],
+        titleLines: ['Need more than social?', 'Complete the picture.'],
         description: 'Pair Socindex with news monitoring or expert research. Same team, same dashboard experience, one partner for every media question.',
       },
       cta: {
@@ -116,7 +116,7 @@ export const socindex: Product = {
         ],
       },
       family: {
-        titleLines: ['Butuh lebih dari media sosial? Lengkapi gambarannya.'],
+        titleLines: ['Butuh lebih dari media sosial?', 'Lengkapi gambarannya.'],
         description: 'Padukan Socindex dengan pemantauan berita atau riset pakar. Tim yang sama, pengalaman dashboard yang sama, satu mitra untuk semua kebutuhan media.',
       },
       cta: {

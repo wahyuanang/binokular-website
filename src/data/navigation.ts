@@ -2,7 +2,8 @@
 export type NavItem = {
   key: 'home' | 'solutions' | 'product' | 'insight' | 'about';
   href: string;
-  children: readonly {label: string; href: string}[];
+  /** Each `key` is translated under `navigation.submenu.<key>`. */
+  children: readonly {key: string; href: string}[];
 };
 
 export const mainNavigation: readonly NavItem[] = [
@@ -11,19 +12,19 @@ export const mainNavigation: readonly NavItem[] = [
     key: 'solutions',
     href: '/solutions',
     children: [
-      {label: 'News Monitoring', href: '/solutions/news-monitoring'},
-      {label: 'Social Media Monitoring', href: '/solutions/social-media-monitoring'},
-      {label: 'Digital Research', href: '/solutions/digital-research'},
+      {key: 'newsMonitoring', href: '/solutions/news-monitoring'},
+      {key: 'socialMediaMonitoring', href: '/solutions/social-media-monitoring'},
+      {key: 'digitalResearch', href: '/solutions/digital-research'},
     ],
   },
   {
     key: 'product',
     href: '/product/bino-premium',
     children: [
-      {label: 'Bino Premium', href: '/product/bino-premium'},
-      {label: 'Newstensity', href: '/product/newstensity'},
-      {label: 'Socindex', href: '/product/socindex'},
-      {label: 'Jangkara', href: '/product/jangkara'},
+      {key: 'binoPremium', href: '/product/bino-premium'},
+      {key: 'newstensity', href: '/product/newstensity'},
+      {key: 'socindex', href: '/product/socindex'},
+      {key: 'jangkara', href: '/product/jangkara'},
     ],
   },
   {
@@ -35,9 +36,9 @@ export const mainNavigation: readonly NavItem[] = [
     key: 'about',
     href: '/about-us',
     children: [
-      {label: 'About Us', href: '/about-us'},
-      {label: 'Client', href: '/about-us/client'},
-      {label: 'Career', href: '/about-us/career'},
+      {key: 'aboutUs', href: '/about-us'},
+      {key: 'client', href: '/about-us/client'},
+      {key: 'career', href: '/about-us/career'},
     ],
   },
 ];

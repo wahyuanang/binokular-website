@@ -1,4 +1,4 @@
-import {getInsightListingContent, insightArticlePath, insightListingArticles} from '@/data/insights';
+import {getInsightListingContent, insightArticlePath, getInsightArticles} from '@/data/insights';
 import {InsightBrowser} from './insight-browser';
 import {InsightCtaSection} from './insight-cta-section';
 import {InsightFeaturedSection} from './insight-featured-section';
@@ -17,7 +17,7 @@ export function InsightListingPage({locale}: {locale: string}) {
 
   return (
     <>
-      <InsightBrowser intro={intro} featured={<InsightFeaturedSection locale={locale} />} articles={insightListingArticles} detailHref={insightArticlePath} />
+      <InsightBrowser intro={intro} featured={<InsightFeaturedSection locale={locale} />} articles={getInsightArticles(locale)} detailHref={insightArticlePath} />
       <InsightCtaSection title={content.cta.title} description={content.cta.description} />
     </>
   );

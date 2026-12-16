@@ -6,6 +6,8 @@ export async function FeaturesSection() {
   const t = await getTranslations('home.features');
   const copy = {
     moreInformation: t('moreInformation'),
+    previous: t('previous'),
+    next: t('next'),
     slides: {
       social: {title: t('slides.social.title'), description: t('slides.social.description')},
       news: {title: t('slides.news.title'), description: t('slides.news.description')},

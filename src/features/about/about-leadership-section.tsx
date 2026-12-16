@@ -4,12 +4,14 @@ import Image from 'next/image';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {useEffect, useState} from 'react';
+import {useLocale} from 'next-intl';
 import {Container} from '@/components/layout/container';
-import {leaders} from '@/data/about';
+import {getLeaders} from '@/data/about';
 import type {AboutContent} from '@/data/about';
 
 
 export function AboutLeadershipSection({content}: {content: AboutContent}) {
+  const leaders = getLeaders(useLocale());
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);

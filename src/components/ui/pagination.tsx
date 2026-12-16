@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
@@ -5,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function Pagination({ className, ...props }: ComponentProps<"nav">) {
   return (
     <nav
-      aria-label="pagination"
+      aria-label={useTranslations("pagination")("label")}
       role="navigation"
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
@@ -60,9 +61,10 @@ export function PaginationPrevious({
   className,
   ...props
 }: PaginationLinkProps) {
+  const t = useTranslations("pagination");
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={t("previous")}
       className={cn(
         "rounded-full border border-primary text-primary",
         className,
@@ -75,9 +77,10 @@ export function PaginationPrevious({
 }
 
 export function PaginationNext({ className, ...props }: PaginationLinkProps) {
+  const t = useTranslations("pagination");
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={t("next")}
       className={cn(
         "rounded-full border border-primary text-primary",
         className,

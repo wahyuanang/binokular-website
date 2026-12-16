@@ -9,11 +9,11 @@ export const newstensity: Product = {
     en: {
       category: 'AI News Monitoring',
       description: 'Fast, AI-powered news monitoring. Track online, print, TV, and radio coverage in one dashboard, with a service that scales with your needs.',
-      coverage: ['Online News', 'Newspapers', 'Magazines', 'Tabloids', 'Television', 'Radio', 'Archive since 2013'],
+      coverage: ['Newspapers', 'Magazines', 'Tabloids', 'Online Portals', 'Radio', 'Television', 'X (Twitter)', 'Facebook', 'Instagram', 'TikTok', 'Threads', 'LinkedIn'],
       hero: {cta: 'Start Monitoring Now', alert: '#YourBrand in headlines', exportLabel: 'Export Report'},
       difference: {
         headline: [{text: 'Generic AI reads text.'}, {text: '', accent: 'Newstensity reads the issue.'}],
-        description: 'Newstensity uses AI trained on large news datasets to process headlines, quotes, and media context quickly. Get timely insight without the cost of a full analyst team.',
+        description: 'Newstensity runs on AI trained on massive news datasets, so it understands headlines, quotes, and media context. You get sharper insight in less time, without the cost of a full analyst team.',
         metrics: [
           {value: '12,000+', label: 'Online media', detail: 'National, regional, and international news portals.', icon: 'infinity'},
           {value: '185', label: 'Print Sources', detail: '126 newspapers, 54 magazines, and 5 tabloids.', icon: 'grid'},
@@ -37,7 +37,7 @@ export const newstensity: Product = {
         description: 'Newstensity continuously gathers relevant media data and structures it, so you see the story behind the coverage.',
         steps: [
           {title: 'Set your keywords', description: 'Define the brands, competitors, people, or issues to follow across all media.', tags: ['#topic', '@competitor', '#keyword', '"product launch"', '#ceoName'], visual: 'tracking-list'},
-          {title: 'Collect & tag', description: 'News-trained AI quickly processes articles from online, print, TV, and radio, tagging sentiment, spokespeople, and quotes.', tags: ['Positive', 'Neutral', 'Negative'], visual: 'ai-processing'},
+          {title: 'AI processing & tagging', description: 'News-trained AI analyzes articles from online, print, TV, and radio, then automatically identifies sentiment, spokespeople, and quotes.', tags: ['Positive', 'Neutral', 'Negative'], visual: 'ai-processing', visualLabel: 'AI processing'},
           {title: 'Measure & visualize', description: 'Dashboards and reports turn monitored coverage into clear metrics your team can review and share. Export reports in PDF, PPT, Excel, or Word.', tags: [], visual: 'export-report'},
         ],
       },
@@ -54,7 +54,7 @@ export const newstensity: Product = {
         ],
       },
       family: {
-        titleLines: ['Need more than news? Complete the picture.'],
+        titleLines: ['Need more than news?', 'Complete the picture.'],
         description: 'Pair Newstensity with social listening or expert research. Same team, same dashboard experience, one partner for every media question.',
       },
       cta: {
@@ -67,7 +67,7 @@ export const newstensity: Product = {
     id: {
       category: 'Pemantauan Berita Berbasis AI',
       description: 'Pemantauan berita cepat berbasis AI. Pantau pemberitaan media daring, cetak, TV, dan radio dalam satu dashboard, dengan layanan yang menyesuaikan kebutuhan Anda.',
-      coverage: ['Berita Daring', 'Surat Kabar', 'Majalah', 'Tabloid', 'Televisi', 'Radio', 'Arsip sejak 2013'],
+      coverage: ['Surat Kabar', 'Majalah', 'Tabloid', 'Portal Daring', 'Radio', 'Televisi', 'X (Twitter)', 'Facebook', 'Instagram', 'TikTok', 'Threads', 'LinkedIn'],
       hero: {cta: 'Mulai Pantau Sekarang', alert: '#MerekAnda di berita utama', exportLabel: 'Ekspor Laporan'},
       difference: {
         headline: [{text: 'AI umum membaca teks.'}, {text: '', accent: 'Newstensity memahami isunya.'}],
@@ -95,7 +95,7 @@ export const newstensity: Product = {
         description: 'Newstensity terus mengumpulkan data media yang relevan dan menyusunnya, sehingga Anda melihat cerita di balik pemberitaan.',
         steps: [
           {title: 'Tentukan kata kunci', description: 'Tentukan brand, kompetitor, tokoh, atau isu yang ingin diikuti di seluruh media.', tags: ['#topik', '@kompetitor', '#katakunci', '"peluncuran produk"', '#namaCEO'], visual: 'tracking-list'},
-          {title: 'Kumpulkan & beri tag', description: 'AI terlatih berita memproses artikel dari media daring, cetak, TV, dan radio dengan cepat, lalu menandai sentimen, narasumber, dan kutipan.', tags: ['Positif', 'Netral', 'Negatif'], visual: 'ai-processing'},
+          {title: 'Pemrosesan & pelabelan oleh AI', description: 'AI yang dilatih dengan data berita menganalisis artikel dari media daring, cetak, TV, dan radio, lalu otomatis mengidentifikasi sentimen, narasumber, dan kutipan.', tags: ['Positif', 'Netral', 'Negatif'], visual: 'ai-processing', visualLabel: 'AI memproses berita'},
           {title: 'Ukur & visualisasikan', description: 'Dashboard dan laporan mengubah pemberitaan yang dipantau menjadi metrik jelas yang bisa ditinjau dan dibagikan tim Anda. Ekspor laporan dalam PDF, PPT, Excel, atau Word.', tags: [], visual: 'export-report'},
         ],
       },
@@ -112,7 +112,7 @@ export const newstensity: Product = {
         ],
       },
       family: {
-        titleLines: ['Butuh lebih dari berita? Lengkapi gambarannya.'],
+        titleLines: ['Butuh lebih dari berita?', 'Lengkapi gambarannya.'],
         description: 'Padukan Newstensity dengan social listening atau riset pakar. Tim yang sama, pengalaman dashboard yang sama, satu mitra untuk semua kebutuhan media.',
       },
       cta: {
