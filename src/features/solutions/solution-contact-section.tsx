@@ -23,18 +23,18 @@ export function SolutionContactSection({
   return (
     <section className="pb-8 pt-8">
       <Container>
-        <div className="relative grid overflow-hidden rounded-4xl bg-linear-to-r from-[#a71920] via-[#a52b30] to-[#d39394] p-8 text-white sm:p-12 lg:grid-cols-[1fr_.8fr] lg:items-center lg:p-14">
+        <div className="relative grid overflow-hidden rounded-2xl sm:rounded-4xl bg-linear-to-r from-[#a71920] via-[#a52b30] to-[#d39394] p-5 text-white sm:p-12 lg:grid-cols-[1fr_.8fr] lg:items-center lg:p-14">
           <div className="relative max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/75">
               {content.details.sections.footerEyebrow}
             </p>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
+            <h2 className="mt-4 text-2xl font-semibold leading-tight sm:text-4xl">
               {content.bannerTitle}
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-7 text-white/80">
+            <p className="mt-4 max-w-xl text-sm leading-6 sm:text-lg sm:leading-7 text-white/80">
               {content.bannerDescription}
             </p>
-            <Button asChild variant="outline-light" size="md" className="mt-6 h-auto border-white/60 py-3 font-semibold">
+            <Button asChild variant="outline-light" size="md" className="mt-6 h-auto whitespace-normal border-white/60 py-3 font-semibold">
               <Link href="/trial-submission">
                 {content.details.sections.trial}{" "}
                 <ArrowRight className="size-4" aria-hidden="true" />

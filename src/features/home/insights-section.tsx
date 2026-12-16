@@ -13,7 +13,7 @@ export async function InsightsSection() {
     <section id="insights" className="scroll-mt-24 py-12 sm:py-16 lg:py-20">
       <Container>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div><p className="w-fit rounded-full border border-[#d7d7d7] px-3 py-1.5 text-xs font-medium uppercase text-primary">{t('eyebrow')}</p><h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-heading sm:text-[42px]">{t('title')}</h2></div>
+          <div><p className="w-fit rounded-full border border-[#d7d7d7] px-3 py-1.5 text-xs font-medium uppercase text-primary">{t('eyebrow')}</p><h2 className="mt-4 font-heading text-2xl font-bold tracking-tight text-heading sm:text-[42px]">{t('title')}</h2></div>
           <Button asChild><Link href="/insight">{t('all')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
         </div>
         <article className="grid overflow-hidden rounded-[20px] border border-palette-grey-light bg-white p-3 sm:grid-cols-[.78fr_1fr] sm:gap-5 sm:p-4">

@@ -51,10 +51,12 @@ export async function ProductDifferenceSection({ difference }: ProductDifference
                 key={value}
                 className={`rounded-[22px] border border-white/10 p-6 sm:p-7 ${index === 0 ? "bg-primary" : "bg-white/5.5"}`}
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-white/15">
+                <div className="flex items-center gap-3 sm:block">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-heading text-4xl font-bold sm:text-5xl">{value}</p>
+                <p className="min-w-0 font-heading text-3xl font-bold sm:mt-5 sm:text-5xl">{value}</p>
+                </div>
                 <span className="mt-3 block h-0.5 w-7 bg-primary" />
                 <h3 className="mt-4 text-lg font-semibold">{label}</h3>
                 <p className="mt-2 text-sm leading-5 text-white/65">{detail}</p>

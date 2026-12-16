@@ -29,16 +29,14 @@ function FeatureVisual({ featureKey }: { featureKey: string }) {
     <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-hidden="true">
       <div className="absolute inset-[12%] rounded-full border border-[#f4d5d7]" />
       <div className="absolute inset-[25%] rounded-full border border-[#f4d5d7] bg-[radial-gradient(circle,rgba(179,34,42,.18),rgba(179,34,42,.04)_60%,transparent_72%)]" />
-      <div className={`relative z-10 flex h-16 w-[185px] items-center rounded-full bg-white shadow-lg ${featureKey === "social" ? "justify-start px-7" : "justify-center gap-2 px-5"}`}>
+      <div className={`relative z-10 flex h-16 w-[185px] items-center justify-center rounded-full bg-white shadow-lg ${featureKey === "social" ? "px-7" : "gap-2 px-5"}`}>
         {featureKey === "news" ? (
           <>
             <Image src="/images/home/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[78px]" />
             <Image src="/images/home/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[82px]" />
           </>
         ) : featureKey === "social" ? (
-          <span className="block size-8 overflow-hidden" aria-label="Socindex">
-            <Image src="/images/home/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-8 w-auto max-w-none" />
-          </span>
+          <Image src="/images/home/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-auto w-full object-contain" />
         ) : (
           <Image src="/images/home/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-28" />
         )}
@@ -74,7 +72,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
   const formattedIndex = String(activeIndex + 1).padStart(2, "0");
 
   return (
-    <div className="grid gap-8 rounded-[28px] border border-white bg-white p-6 shadow-[0_4px_32px_rgba(84,84,84,.14)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12">
+    <div className="grid gap-8 rounded-[28px] border border-white bg-white p-5 shadow-[0_4px_32px_rgba(84,84,84,.14)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12">
       <motion.div layout transition={{layout: {duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 0.36]}}} className="flex min-h-[300px] flex-col">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -88,7 +86,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
         <span className="inline-flex rounded-full bg-palette-red-light-hover px-3 py-1 text-xs font-bold text-primary">
           {formattedIndex} / {String(homeFeatureData.length).padStart(2, "0")}
         </span>
-        <h3 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
+        <h3 className="mt-4 font-heading text-2xl font-semibold leading-tight sm:text-4xl">
           {slideCopy.title}
         </h3>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
@@ -102,7 +100,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
         </Button>
           </motion.div>
         </AnimatePresence>
-        <div className="mt-7 flex items-center justify-between gap-4">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2" aria-hidden="true">
               {homeFeatureData.map((item, index) => (
@@ -116,7 +114,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               {feature.products.join(" · ")}
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               aria-label={copy.previous}
@@ -126,7 +124,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
                     homeFeatureData.length,
                 )
               }
-              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-11 place-items-center sm:size-9 rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft className="size-4" />
             </button>
@@ -136,7 +134,7 @@ export function FeatureCarousel({ copy }: FeatureCarouselProps) {
               onClick={() =>
                 setActiveIndex((activeIndex + 1) % homeFeatureData.length)
               }
-              className="grid size-9 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="grid size-11 place-items-center sm:size-9 rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowRight className="size-4" />
             </button>

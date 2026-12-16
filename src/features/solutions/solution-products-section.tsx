@@ -8,7 +8,7 @@ import { SolutionSectionHeading } from "./solution-section-heading";
 
 export function SolutionProductsSection({ content }: { content: SolutionContent }) {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-12 sm:py-20">
       <Container>
         <SolutionSectionHeading
           eyebrow={content.details.sections.ourProducts}
@@ -19,14 +19,14 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
           {content.products.map((product) => (
             <article
               key={product.title}
-              className="rounded-4xl border border-border bg-white p-5 shadow-sm sm:p-8"
+              className="rounded-2xl sm:rounded-4xl border border-border bg-white p-5 shadow-sm sm:p-8"
             >
               <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
                 <div>
                   <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
                     {product.label}
                   </span>
-                  <h3 className="mt-4 text-3xl font-semibold text-brand-ink">
+                  <h3 className="mt-4 text-2xl sm:text-3xl font-semibold text-brand-ink">
                     {product.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -38,7 +38,7 @@ export function SolutionProductsSection({ content }: { content: SolutionContent 
                       aria-hidden="true"
                     />
                     <div>
-                      <h4 className="font-semibold">{product.highlightTitle ?? content.details.sections.confidentDecisions}</h4>
+                      <h4 className="text-base leading-6 sm:text-xl sm:leading-7 font-semibold">{product.highlightTitle ?? content.details.sections.confidentDecisions}</h4>
                       <p className="mt-1 text-sm leading-5 text-white/80">
                         {product.highlightDescription ?? content.details.sections.confidentDescription}
                       </p>

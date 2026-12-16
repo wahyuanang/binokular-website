@@ -14,23 +14,23 @@ const solutionIcons: Record<string, LucideIcon> = {
 
 export function SolutionProcessSection({ content, newsMonitoringLayout = false }: { content: SolutionContent; newsMonitoringLayout?: boolean }) {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-12 sm:py-20">
       <Container>
         <SolutionSectionHeading
           eyebrow={content.title}
           title={content.sectionTitle}
           description={content.sectionDescription ?? content.description}
         />
-        <div className="relative mt-10 overflow-hidden rounded-4xl bg-linear-to-br from-[#a71920] via-[#9f1d22] to-[#a43a3e] p-7 text-white shadow-xl sm:p-10 lg:p-16">
+        <div className="relative mt-10 overflow-hidden rounded-2xl sm:rounded-4xl bg-linear-to-br from-[#a71920] via-[#9f1d22] to-[#a43a3e] p-5 text-white shadow-xl sm:p-10 lg:p-16">
           <SolutionCircleRings className="-right-36 -top-36" />
           <div className="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
               <SolutionEyebrow dark>{content.details.sections.howItWorks}</SolutionEyebrow>
-              <h3 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
+              <h3 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight sm:text-4xl">
                 {content.cardTitle}
               </h3>
             </div>
-            <p className="max-w-xl text-lg leading-7 text-white/75">
+            <p className="max-w-xl text-sm leading-6 sm:text-lg sm:leading-7 text-white/75">
               {content.cardDescription}
             </p>
           </div>
@@ -42,38 +42,27 @@ export function SolutionProcessSection({ content, newsMonitoringLayout = false }
                   key={title}
                   className="rounded-2xl border border-white/15 bg-white/8 p-5"
                 >
-                  {newsMonitoringLayout ? (
-                    <div className="flex items-start gap-4">
-                      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-white/65">
-                          {content.details.sections.step} 0{index + 1}
-                        </p>
-                        <h4 className="mt-1 text-lg font-semibold">{title}</h4>
-                        <p className="mt-2 text-sm leading-5 text-white/75">{description}</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      <span className="inline-flex size-10 items-center justify-center rounded-xl border border-white/20 bg-white/10">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-white/55">
+                  <div className={`grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 sm:grid-cols-1 sm:items-start ${newsMonitoringLayout ? "lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-4" : ""}`}>
+                    <span className={`inline-flex shrink-0 items-center justify-center rounded-xl border bg-white/10 ${newsMonitoringLayout ? "size-12 border-white/25" : "size-10 border-white/20"}`}>
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div className={`min-w-0 sm:mt-4 ${newsMonitoringLayout ? "lg:mt-0" : ""}`}>
+                      <p className={`text-xs font-semibold uppercase tracking-wide ${newsMonitoringLayout ? "text-white/65" : "text-white/55"}`}>
                         {content.details.sections.step} 0{index + 1}
                       </p>
-                      <h4 className="mt-1 text-lg font-semibold">{title}</h4>
-                      <p className="mt-2 text-sm leading-5 text-white/70">{description}</p>
-                    </>
-                  )}
+                      <h4 className="mt-1 text-base font-semibold sm:text-lg">{title}</h4>
+                    </div>
+                    <p className={`col-span-full mt-3 text-sm leading-5 lg:mt-2 ${newsMonitoringLayout ? "text-white/75 lg:col-start-2" : "text-white/70"}`}>
+                      {description}
+                    </p>
+                  </div>
                 </article>
               );
             })}
           </div>
           <div className="relative mt-8 grid gap-5 border-t border-white/20 pt-7 sm:grid-cols-3">
             {content.details.metrics.map((metric) => (
-              <div key={metric.value} className={`flex items-baseline gap-3 ${newsMonitoringLayout ? "justify-center" : ""}`}>
+              <div key={metric.value} className={`flex min-w-0 flex-col items-start gap-2 lg:flex-row lg:items-baseline lg:gap-3 ${newsMonitoringLayout ? "lg:justify-center" : ""}`}>
                 <strong className="text-2xl font-semibold sm:text-3xl">
                   {metric.value}
                 </strong>

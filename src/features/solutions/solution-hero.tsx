@@ -16,7 +16,7 @@ const heroElementPositions = {
 
 export function SolutionHero({ content }: { content: SolutionContent }) {
   return (
-    <section className="relative isolate flex min-h-[570px] items-center py-20 sm:min-h-[650px]">
+    <section className="relative isolate flex min-h-[420px] items-center py-14 sm:min-h-[650px] sm:py-20">
       <Image
         src="/images/elements/background-hero-solution.svg"
         alt=""
@@ -35,11 +35,11 @@ export function SolutionHero({ content }: { content: SolutionContent }) {
       ))}
       <Container className="relative z-10">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-[#982d23] sm:text-5xl lg:text-5xl">
+          <h1 className="text-[30px] font-semibold leading-tight tracking-tight text-[#982d23] sm:text-5xl lg:text-5xl">
             {content.heroTitle}
           </h1>
           {content.description && (
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-6 sm:mt-6 sm:text-lg sm:leading-7 text-muted-foreground">
               {content.description}
             </p>
           )}

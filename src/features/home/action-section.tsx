@@ -19,6 +19,7 @@ export async function BinokularInActionSection() {
     <section id="impact" className="bg-surface-muted py-12 sm:py-16 lg:py-20">
       <Container>
         <ActionUseCases
+          compactMobile
           eyebrow={t('eyebrow')}
           title={t('title')}
           description={t('description')}
