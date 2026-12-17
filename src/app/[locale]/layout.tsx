@@ -20,6 +20,7 @@ export async function generateMetadata({params}: LayoutProps<'/[locale]'>): Prom
     metadataBase: new URL(siteConfig.url),
     title: t('title'),
     description: t('description'),
+    icons: {icon: {url: '/images/logos/logo-browser.webp', type: 'image/webp', sizes: '256x256'}},
   };
 }
 

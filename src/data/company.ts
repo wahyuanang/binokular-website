@@ -17,22 +17,22 @@ export const offices: readonly Office[] = [
     phone: '(021) 227 68255',
     phoneHref: 'tel:+622122768255',
     whatsapp: {label: '0812 2511 8856', href: 'https://wa.me/6281225118856'},
-    mapsHref: 'https://maps.google.com/',
+    mapsHref: 'https://maps.app.goo.gl/CQMBQ4AeiboeFA966',
   },
   {
     key: 'yogyakarta',
     address: 'Jalan Matraman Ringinsari, RT 01 RW 49, Maguwoharjo, Depok, Sleman, Yogyakarta.',
     phone: '(0274) 433 3958',
     phoneHref: 'tel:+622744333958',
-    mapsHref: 'https://maps.google.com/',
+    mapsHref: 'https://maps.app.goo.gl/iRh5dXWibkYUdG39A',
   },
 ];
 
 export type SocialPlatform = 'threads' | 'instagram' | 'facebook' | 'tiktok';
 
 export const socialLinks: readonly {platform: SocialPlatform; label: string; href: string}[] = [
-  {platform: 'threads', label: 'Threads', href: 'https://www.threads.net/'},
-  {platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/'},
-  {platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/'},
-  {platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/'},
+  {platform: 'threads', label: 'Threads', href: 'https://www.threads.com/@binokularid?igshid=NTc4MTIwNjQ2YQ=='},
+  {platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/binokularid?hvrq=bTI1eWt6czVtNDIx'},
+  {platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/share/1Z5gZNykky/?mibextid=wwXIfr'},
+  {platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@binokular_id?_r=1&_t=ZS-9CI7bOmCP5O'},
 ];

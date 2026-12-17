@@ -1,5 +1,6 @@
-import {Mail, MessageCircle} from 'lucide-react';
+import {Mail} from 'lucide-react';
 import {getTranslations} from 'next-intl/server';
+import {WhatsAppIcon} from '@/components/icons/whatsapp-icon';
 import {Container} from '@/components/layout/container';
 import {Button} from '@/components/ui/button';
 import {homeFaqKeys} from '@/data/home';
@@ -21,8 +22,8 @@ export async function FaqSection() {
               <h3 className="font-heading text-xl font-semibold sm:text-2xl">{t('contactTitle')}</h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/80">{t('contactDescription')}</p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <Button asChild variant="light" size="md"><a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer">{t('whatsapp')} <MessageCircle className="size-4 text-[#399659]" aria-hidden="true" /></a></Button>
-                <Button asChild variant="light" size="md"><a href="mailto:hello@binokular.net">{t('email')} <Mail className="size-4 text-primary" aria-hidden="true" /></a></Button>
+                <Button asChild variant="light" size="md"><a href="https://wa.me/6281225118856" target="_blank" rel="noreferrer">{t('whatsapp')} <WhatsAppIcon className="size-5 text-[#399659]" aria-hidden="true" /></a></Button>
+                <Button asChild variant="light" size="md" className="[&_svg]:!size-5"><a href="mailto:hello@binokular.net">{t('email')} <Mail className="text-primary" aria-hidden="true" /></a></Button>
               </div>
             </div>
           </div>
