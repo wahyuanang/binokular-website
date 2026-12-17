@@ -9,9 +9,9 @@ export async function FeaturesSection() {
     previous: t('previous'),
     next: t('next'),
     slides: {
-      social: {title: t('slides.social.title'), description: t('slides.social.description')},
-      news: {title: t('slides.news.title'), description: t('slides.news.description')},
-      research: {title: t('slides.research.title'), description: t('slides.research.description')},
+      social: {title: t('slides.social.title'), description: t('slides.social.description'), coverage: t('slides.social.coverage')},
+      news: {title: t('slides.news.title'), description: t('slides.news.description'), coverage: t('slides.news.coverage')},
+      research: {title: t('slides.research.title'), description: t('slides.research.description'), coverage: t('slides.research.coverage')},
     },
   };
 

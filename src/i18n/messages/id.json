@@ -386,15 +386,18 @@
       "slides": {
         "social": {
           "title": "Pemantauan Media Sosial",
-          "description": "Pahami lebih dari sekadar positif dan negatif. Lihat respons audiens terhadap narasi tentang brand dan kompetitor Anda."
+          "description": "Pahami lebih dari sekadar positif dan negatif. Lihat respons audiens terhadap narasi tentang brand dan kompetitor Anda.",
+          "coverage": "Contoh platform: TikTok, YouTube, Instagram, Facebook, X, dan LinkedIn. Socindex juga mencakup Threads, blog, forum, dan Ulasan Google."
         },
         "news": {
           "title": "Pemantauan Berita",
-          "description": "Ikuti siklus berita, pahami isu yang berkembang, dan lihat pengaruh pemberitaan terhadap brand Anda."
+          "description": "Ikuti siklus berita, pahami isu yang berkembang, dan lihat pengaruh pemberitaan terhadap brand Anda.",
+          "coverage": "Bino Premium mencakup berita daring, cetak, radio, dan TV. Newstensity mencakup semuanya, ditambah Instagram, Facebook, dan platform sosial lainnya."
         },
         "research": {
           "title": "Riset Digital",
-          "description": "Temukan pola dalam percakapan publik dan ubah menjadi insight yang bermanfaat bagi organisasi."
+          "description": "Temukan pola dalam percakapan publik dan ubah menjadi insight yang bermanfaat bagi organisasi.",
+          "coverage": "Riset menggunakan data berita dan media sosial, survei, serta analisis pakar. Sumber disesuaikan dengan proyek."
         },
         "crisis": {
           "title": "Intelijen Krisis",

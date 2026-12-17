@@ -386,15 +386,18 @@
       "slides": {
         "social": {
           "title": "Social Media Monitoring",
-          "description": "Go beyond positive and negative. See how audiences really respond to the narratives around your brand, and what that means for you and your competitors."
+          "description": "Go beyond positive and negative. See how audiences really respond to the narratives around your brand, and what that means for you and your competitors.",
+          "coverage": "Examples shown: TikTok, YouTube, Instagram, Facebook, X, and LinkedIn. Socindex also covers Threads, blogs, forums, and Google Reviews."
         },
         "news": {
           "title": "News Monitoring",
-          "description": "Follow the news cycle, understand the issues gaining traction, and see what coverage means for your brand."
+          "description": "Follow the news cycle, understand the issues gaining traction, and see what coverage means for your brand.",
+          "coverage": "Bino Premium covers online, print, radio, and TV news. Newstensity covers those sources plus Instagram, Facebook, and other social platforms."
         },
         "research": {
           "title": "Digital Research",
-          "description": "Find patterns in public conversations and turn them into useful insight for your organization."
+          "description": "Find patterns in public conversations and turn them into useful insight for your organization.",
+          "coverage": "Research uses news and social media data, surveys, and expert analysis. Sources vary by project."
         },
         "crisis": {
           "title": "Crisis Intelligence",
