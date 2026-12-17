@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import {ArrowRight} from 'lucide-react';
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {Container} from '@/components/layout/container';
 import {Button} from '@/components/ui/button';
 import {HeroVisual} from './hero-visual';
+import {SubscribeDialog} from './subscribe-dialog';
 
 export async function HeroSection() {
   const t = await getTranslations('home.hero');
@@ -31,7 +31,7 @@ export async function HeroSection() {
           </h1>
           <p className="mx-auto mt-4 max-w-4xl text-sm leading-6 text-muted-foreground sm:text-lg sm:leading-[27px]">{t('description')}</p>
           <div className="mx-auto mt-6 flex max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
-            <Button asChild size="md" className="px-6 font-heading font-semibold"><Link href="/trial-submission">{t('primaryCta')} <ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
+            <SubscribeDialog />
             <Button asChild variant="outline-primary" size="md" className="px-6 font-heading font-semibold"><Link href="/product/bino-premium">{t('secondaryCta')}</Link></Button>
           </div>
         </div>

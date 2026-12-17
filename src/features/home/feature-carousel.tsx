@@ -32,13 +32,13 @@ function FeatureVisual({ featureKey }: { featureKey: string }) {
       <div className={`relative z-10 flex h-16 w-[185px] items-center justify-center rounded-full bg-white shadow-lg ${featureKey === "social" ? "px-7" : "gap-2 px-5"}`}>
         {featureKey === "news" ? (
           <>
-            <Image src="/images/home/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[78px]" />
-            <Image src="/images/home/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[82px]" />
+            <Image src="/images/logos/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[78px]" />
+            <Image src="/images/logos/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[82px]" />
           </>
         ) : featureKey === "social" ? (
-          <Image src="/images/home/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-auto w-full object-contain" />
+          <Image src="/images/logos/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-auto w-full object-contain" />
         ) : (
-          <Image src="/images/home/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-28" />
+          <Image src="/images/logos/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-28" />
         )}
       </div>
       {/* Icons orbit the centre; each counter-rotates so the logo stays upright. */}

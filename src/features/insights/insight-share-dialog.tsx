@@ -17,6 +17,9 @@ type InsightShareDialogProps = {
   /** Path including the locale, e.g. `/en/insight/2026/11/20/slug`. */
   articlePath: string;
   compact?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
 };
 
 const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
@@ -27,7 +30,7 @@ const networks: ReadonlyArray<{name: ShareNetwork; icon: React.ReactNode}> = [
   {name: 'Email', icon: <Mail className="size-4" />},
 ];
 
-export function InsightShareDialog({title, description, articlePath, compact = false}: InsightShareDialogProps) {
+export function InsightShareDialog({title, description, articlePath, compact = false, open, onOpenChange, hideTrigger = false}: InsightShareDialogProps) {
   const t = useTranslations('insight');
   const locale = useLocale();
   const meta = getInsightArticleMeta(locale);
@@ -36,8 +39,8 @@ export function InsightShareDialog({title, description, articlePath, compact = f
   const displayUrl = `binokular.net${articlePath}`;
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {!hideTrigger && <DialogTrigger asChild>
         {compact ? (
           <Button variant="outline-primary" aria-label={t('share')} title={t('share')} className="grid size-10 shrink-0 place-items-center rounded-full border-0 bg-primary p-0 text-white hover:bg-primary-hover">
             <Link2 aria-hidden="true" className="size-4" />
@@ -47,7 +50,7 @@ export function InsightShareDialog({title, description, articlePath, compact = f
             <Share2 aria-hidden="true" /> {t('share')}
           </Button>
         )}
-      </DialogTrigger>
+      </DialogTrigger>}
       <DialogContent
         aria-describedby={undefined}
         overlayClassName="bg-palette-grey-normal/95"

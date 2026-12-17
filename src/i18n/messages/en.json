@@ -95,6 +95,24 @@
       "liveStatus": "Monitoring your brand in real time",
       "dashboardAlt": "Media intelligence dashboard preview"
     },
+    "subscribe": {
+      "title": "Subscribe now",
+      "description": "Get our weekly media analysis, product updates, and insights straight to your inbox.",
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "company": "Company",
+      "companyPlaceholder": "Your company name",
+      "phone": "Phone number",
+      "phonePlaceholder": "e.g. 0812 3456 7890",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com",
+      "source": "How did you hear about us?",
+      "sourcePlaceholder": "Select an option",
+      "sources": {"social": "Social media", "search": "Search engine", "colleague": "Colleague or friend", "event": "Event", "other": "Other"},
+      "submit": "Subscribe",
+      "notConnected": "Subscription is not active yet. Your details have not been sent or saved.",
+      "privacy": "No spam. You can unsubscribe at any time."
+    },
     "clients": {
       "eyebrow": "OUR CLIENT PARTNERS",
       "title": "Trusted by Leading Organizations",

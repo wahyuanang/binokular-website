@@ -95,6 +95,24 @@
       "liveStatus": "Memantau merek Anda secara waktu nyata",
       "dashboardAlt": "Pratinjau dasbor intelijen media"
     },
+    "subscribe": {
+      "title": "Berlangganan sekarang",
+      "description": "Dapatkan analisis media mingguan, pembaruan produk, dan insight langsung di kotak masuk Anda.",
+      "name": "Nama",
+      "namePlaceholder": "Nama lengkap Anda",
+      "company": "Perusahaan",
+      "companyPlaceholder": "Nama perusahaan Anda",
+      "phone": "Nomor telepon",
+      "phonePlaceholder": "mis. 0812 3456 7890",
+      "email": "Email",
+      "emailPlaceholder": "nama@perusahaan.com",
+      "source": "Dari mana Anda mengetahui kami?",
+      "sourcePlaceholder": "Pilih salah satu",
+      "sources": {"social": "Media sosial", "search": "Mesin pencari", "colleague": "Rekan atau teman", "event": "Acara", "other": "Lainnya"},
+      "submit": "Berlangganan",
+      "notConnected": "Layanan berlangganan belum aktif. Data Anda belum dikirim atau disimpan.",
+      "privacy": "Tanpa spam. Anda dapat berhenti berlangganan kapan saja."
+    },
     "clients": {
       "eyebrow": "MITRA KAMI",
       "title": "Dipercaya Organisasi Terkemuka",
