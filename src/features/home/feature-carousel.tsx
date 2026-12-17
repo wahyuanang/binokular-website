@@ -61,16 +61,16 @@ function FeatureVisual({ featureKey, coverage }: { featureKey: string; coverage:
     <div className="relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-hidden="true">
       <div className="absolute inset-[12%] rounded-full border border-[#f4d5d7]" />
       <div className="absolute inset-[25%] rounded-full border border-[#f4d5d7] bg-[radial-gradient(circle,rgba(179,34,42,.18),rgba(179,34,42,.04)_60%,transparent_72%)]" />
-      <div className={`relative z-10 flex h-16 w-[185px] items-center justify-center rounded-full bg-white shadow-lg ${featureKey === "social" ? "px-7" : "gap-2 px-5"}`}>
+      <div className={`relative z-10 flex h-12 w-[145px] items-center justify-center rounded-full bg-white shadow-lg sm:h-16 sm:w-[185px] ${featureKey === "social" ? "px-5 sm:px-7" : "gap-1.5 px-3 sm:gap-2 sm:px-5"}`}>
         {featureKey === "news" ? (
           <>
-            <Image src="/images/logos/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[78px]" />
-            <Image src="/images/logos/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[82px]" />
+            <Image src="/images/logos/newstensity-logo.png" alt="Newstensity" width={200} height={58} className="h-auto max-w-[58px] sm:max-w-[78px]" />
+            <Image src="/images/logos/binokular-logo.webp" alt="Bino Premium" width={446} height={89} className="h-auto max-w-[62px] sm:max-w-[82px]" />
           </>
         ) : featureKey === "social" ? (
           <Image src="/images/logos/socindex-logo.png" alt="Socindex" width={379} height={100} className="h-auto w-full object-contain" />
         ) : (
-          <Image src="/images/logos/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-28" />
+          <Image src="/images/logos/jangkara-logo.png" alt="Jangkara" width={245} height={69} className="h-auto max-w-[92px] sm:max-w-28" />
         )}
       </div>
       {/* Icons orbit the centre; each counter-rotates so the logo stays upright. */}
