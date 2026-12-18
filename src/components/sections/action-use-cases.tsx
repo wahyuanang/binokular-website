@@ -89,7 +89,7 @@ export function ActionUseCases({
             <motion.article
               id={`use-case-${item.number}`}
               key={item.number}
-              initial={reduceMotion ? false : {opacity: 0, y: 20}}
+              initial={reduceMotion ? false : {y: 20}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.12}}
               transition={{duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1]}}
