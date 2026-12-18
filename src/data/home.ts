@@ -25,12 +25,14 @@ export const homeFeatureData = [
   {key: 'research', products: ['Jangkara', 'Jasvara'], solutionHref: '/solutions/digital-research'},
 ] as const;
 
-/** Platform icons shown on the Socindex slide of the feature carousel. */
+/** Example platform logos shown on the Socindex slide of the feature carousel. */
 export const homeSocialIcons = [
   {name: 'TikTok', src: '/images/elements/social-tiktok.svg', width: 24, height: 24},
   {name: 'YouTube', src: '/images/elements/social-youtube.svg', width: 16, height: 16},
   {name: 'Instagram', src: '/images/elements/social-instagram.svg', width: 20, height: 20},
   {name: 'Facebook', src: '/images/elements/social-facebook.svg', width: 20, height: 20},
+  {name: 'X', src: '/images/elements/social-x.svg', width: 24, height: 24},
+  {name: 'LinkedIn', src: '/images/elements/social-linkedin.svg', width: 24, height: 24},
 ] as const;
 
 export const homePartners = [
